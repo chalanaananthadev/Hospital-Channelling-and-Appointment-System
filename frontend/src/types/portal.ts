@@ -189,3 +189,20 @@ export interface ConsultationRecord {
   endedAt: string | null;
   updatedAt: string;
 }
+
+export interface PatientAppointment {
+  appointmentId: string;
+  bookingReference: string;
+  appointmentNumber: number;
+  doctorName: string;
+  specialisationName: string;
+  sessionDate: string;
+  startTime: string;
+  estimatedTime: string;
+  sessionType: SessionType;
+  fee: number;
+  roomName: string;
+  nowServing: number | null;
+  status: AppointmentStatus;
+  paymentStatus: PaymentStatus;
+}

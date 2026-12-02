@@ -3,6 +3,7 @@ package com.medichannel.service;
 
 import com.medichannel.dto.appointment.BookingRequest;
 import com.medichannel.dto.appointment.BookingResponse;
+import com.medichannel.dto.appointment.PatientAppointmentResponse;
 import com.medichannel.entity.Appointment;
 import com.medichannel.entity.ChannelSession;
 import com.medichannel.entity.Patient;
@@ -15,11 +16,14 @@ import com.medichannel.exception.ApiException;
 import com.medichannel.repository.AppointmentRepository;
 import com.medichannel.repository.ChannelSessionRepository;
 import com.medichannel.repository.PatientRepository;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.medichannel.dto.appointment.PatientAppointmentResponse;
+
+import java.time.Instant;
+
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
@@ -54,15 +58,14 @@ public class AppointmentService {
             BookingRequest request
     ) {
 
-        // 1. Find the logged-in patient.
+        // 1. Find logged-in patient.
         Patient patient = patientRepository.findByUserId(userId)
                 .orElseThrow(() -> new ApiException(
                         HttpStatus.NOT_FOUND,
                         "Patient record not found"
                 ));
 
-        // 2. Lock the session to prevent simultaneous bookings
-        // from receiving the same appointment number.
+        // 2. Lock session.
         ChannelSession session = sessionRepository
                 .findByIdForUpdate(request.sessionId())
                 .orElseThrow(() -> new ApiException(
@@ -70,7 +73,7 @@ public class AppointmentService {
                         "Session not found"
                 ));
 
-        // 3. Only OPEN sessions can accept bookings.
+        // 3. Check session status.
         if (session.getStatus() != SessionStatus.OPEN) {
             throw new ApiException(
                     HttpStatus.CONFLICT,
@@ -78,7 +81,7 @@ public class AppointmentService {
             );
         }
 
-        // 4. Check booking cutoff using Sri Lankan time.
+        // 4. Check booking deadline.
         LocalDateTime now = LocalDateTime.now(COLOMBO_ZONE);
 
         LocalDateTime sessionStart = session.getSessionDate()
@@ -98,8 +101,7 @@ public class AppointmentService {
             );
         }
 
-        // 5. Check whether the patient already has
-        // an active appointment in this session.
+        // 5. Check existing appointments.
         List<Appointment> existingAppointments =
                 appointmentRepository.findBySessionIdOrderByAppointmentNumberAsc(
                         session.getId()
@@ -108,7 +110,7 @@ public class AppointmentService {
         boolean alreadyBooked = existingAppointments.stream()
                 .anyMatch(a ->
                         a.getPatient().getId().equals(patient.getId())
-                        && a.getStatus() != AppointmentStatus.CANCELLED
+                                && a.getStatus() != AppointmentStatus.CANCELLED
                 );
 
         if (alreadyBooked) {
@@ -131,8 +133,7 @@ public class AppointmentService {
             );
         }
 
-        // 7. Generate the next appointment number.
-        // Cancelled numbers are never reused.
+        // 7. Generate appointment number.
         int appointmentNumber =
                 appointmentRepository.findMaxNumberBySessionId(
                         session.getId()
@@ -146,10 +147,6 @@ public class AppointmentService {
         }
 
         // 8. Calculate estimated consultation time.
-        // BR-06:
-        // start time + (number - 1) * minutes per patient
-        // + session delay.
-
         long estimatedMinutes =
                 (long) (appointmentNumber - 1)
                         * session.getMinutesPerPatient()
@@ -165,7 +162,9 @@ public class AppointmentService {
         appointment.setPatient(patient);
         appointment.setAppointmentNumber(appointmentNumber);
         appointment.setAppointmentType(session.getSessionType());
-        appointment.setReasonForVisit(request.reasonForVisit().trim());
+        appointment.setReasonForVisit(
+                request.reasonForVisit().trim()
+        );
         appointment.setEstimatedTime(estimatedTime);
         appointment.setStatus(AppointmentStatus.BOOKED);
         appointment.setPaymentStatus(PaymentStatus.PENDING);
@@ -185,7 +184,7 @@ public class AppointmentService {
                         session.getId()
                 );
 
-        // 12. Notify the existing live session event system.
+        // 12. Publish session update.
         eventPublisher.publishEvent(new SessionChangedEvent(
                 session.getId(),
                 SessionChangedEvent.ChangeType.UPDATED,
@@ -195,7 +194,7 @@ public class AppointmentService {
                 List.of()
         ));
 
-        // 13. Return booking confirmation.
+        // 13. Return booking response.
         return new BookingResponse(
                 saved.getId(),
                 saved.getBookingReference(),
@@ -212,6 +211,7 @@ public class AppointmentService {
         );
     }
 
+    // Generate booking reference.
     private String generateBookingReference() {
         return "MC-" + UUID.randomUUID()
                 .toString()
@@ -220,12 +220,15 @@ public class AppointmentService {
                 .toUpperCase();
     }
 
-
+    // Get logged-in patient's appointments.
     @Transactional(readOnly = true)
-    public List<PatientAppointmentResponse> getMyAppointments(UUID userId) {
+    public List<PatientAppointmentResponse> getMyAppointments(
+            UUID userId
+    ) {
 
+        // IMPORTANT: Matches AppointmentRepository method name.
         List<Appointment> appointments =
-                appointmentRepository.findAllForPatient(userId);
+                appointmentRepository.findMyAppointments(userId);
 
         return appointments.stream()
                 .map(appointment -> {
@@ -255,5 +258,68 @@ public class AppointmentService {
                 })
                 .toList();
     }
+
+   @Transactional
+public void cancelAppointment(
+        UUID userId,
+        UUID appointmentId
+) {
+
+    // 1. Find appointment.
+    Appointment appointment = appointmentRepository
+            .findWithDetailsById(appointmentId)
+            .orElseThrow(() -> new ApiException(
+                    HttpStatus.NOT_FOUND,
+                    "Appointment not found"
+            ));
+
+    // 2. Verify appointment belongs to logged-in patient.
+    if (!appointment.getPatient().getUser().getId().equals(userId)) {
+        throw new ApiException(
+                HttpStatus.NOT_FOUND,
+                "Appointment not found"
+        );
+    }
+
+    // 3. Check appointment status.
+    if (appointment.getStatus() != AppointmentStatus.BOOKED) {
+        throw new ApiException(
+                HttpStatus.CONFLICT,
+                "Only booked appointments can be cancelled"
+        );
+    }
+
+    // 4. Lock session.
+    UUID sessionId = appointment.getSession().getId();
+
+    ChannelSession session = sessionRepository
+            .findByIdForUpdate(sessionId)
+            .orElseThrow(() -> new ApiException(
+                    HttpStatus.NOT_FOUND,
+                    "Session not found"
+            ));
+
+    // 5. Cancel appointment.
+    appointment.setStatus(AppointmentStatus.CANCELLED);
+    appointment.setCancelledAt(Instant.now());
+
+    appointmentRepository.saveAndFlush(appointment);
+
+    // 6. Calculate remaining slots.
+    int numbersLeft = session.getMaxPatients()
+            - (int) appointmentRepository.countActiveBySessionId(
+                    sessionId
+            );
+
+    // 7. Notify session updates.
+    eventPublisher.publishEvent(new SessionChangedEvent(
+            sessionId,
+            SessionChangedEvent.ChangeType.UPDATED,
+            session.getStatus(),
+            session.getDelayMinutes(),
+            numbersLeft,
+            List.of()
+    ));
+}
 
 }

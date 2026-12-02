@@ -42,6 +42,21 @@ interface Session {
   numbersLeft: number;
 }
 
+interface BookingResponse {
+  id: string;
+  bookingReference: string;
+  appointmentNumber: number;
+  doctorName: string;
+  specialisationName: string;
+  sessionDate: string;
+  startTime: string;
+  estimatedTime: string;
+  sessionType: "PHYSICAL" | "ONLINE";
+  fee: number;
+  appointmentStatus: string;
+  paymentStatus: string;
+}
+
 export default function PublicDoctorSearch() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [specialisations, setSpecialisations] = useState<Specialisation[]>([]);
@@ -55,6 +70,19 @@ export default function PublicDoctorSearch() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
+
+  // Appointment booking states
+  const [bookingSessionId, setBookingSessionId] = useState<string | null>(null);
+
+  const [reasons, setReasons] = useState<Record<string, string>>({});
+
+  const [bookingResults, setBookingResults] = useState<
+    Record<string, BookingResponse>
+  >({});
+
+  const [bookingErrors, setBookingErrors] = useState<
+    Record<string, string>
+  >({});
 
   // Load doctors and specialisations when the page opens.
   useEffect(() => {
@@ -122,6 +150,78 @@ export default function PublicDoctorSearch() {
     }
   }
 
+  // Book an appointment.
+  async function handleBookAppointment(session: Session) {
+    const reason = reasons[session.id]?.trim();
+
+    if (!reason) {
+      setBookingErrors((prev) => ({
+        ...prev,
+        [session.id]: "Please enter a reason for your visit.",
+      }));
+      return;
+    }
+
+    if (reason.length > 1000) {
+      setBookingErrors((prev) => ({
+        ...prev,
+        [session.id]: "Reason must not exceed 1000 characters.",
+      }));
+      return;
+    }
+
+    setBookingSessionId(session.id);
+
+    setBookingErrors((prev) => ({
+      ...prev,
+      [session.id]: "",
+    }));
+
+    try {
+      const result = await portalRequest<BookingResponse>(
+        "/patient/appointments/book",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            sessionId: session.id,
+            reasonForVisit: reason,
+          }),
+        }
+      );
+
+      setBookingResults((prev) => ({
+        ...prev,
+        [session.id]: result,
+      }));
+
+      // Refresh available session information.
+      const sessionQuery = buildQuery({
+        doctorName: doctorName.trim(),
+        specialisationId,
+        date,
+        sessionType,
+      });
+
+      const updatedSessions = await portalRequest<Session[]>(
+        `/public/sessions${sessionQuery}`
+      );
+
+      setSessions(updatedSessions);
+    } catch (err) {
+      console.error("Appointment booking error:", err);
+
+      setBookingErrors((prev) => ({
+        ...prev,
+        [session.id]:
+          err instanceof Error
+            ? err.message
+            : "Unable to book appointment. Please try again.",
+      }));
+    } finally {
+      setBookingSessionId(null);
+    }
+  }
+
   // Clear all search filters.
   function clearFilters() {
     setDoctorName("");
@@ -131,6 +231,9 @@ export default function PublicDoctorSearch() {
     setSessions([]);
     setSearched(false);
     setError("");
+    setBookingResults({});
+    setBookingErrors({});
+    setReasons({});
   }
 
   // Select a doctor and prepare a new search.
@@ -138,6 +241,10 @@ export default function PublicDoctorSearch() {
     setDoctorName(name);
     setSearched(false);
     setSessions([]);
+
+    setBookingResults({});
+    setBookingErrors({});
+    setReasons({});
 
     window.scrollTo({
       top: 0,
@@ -330,6 +437,81 @@ export default function PublicDoctorSearch() {
                 <p>
                   Status: {session.status}
                 </p>
+
+                {/* Appointment booking */}
+                {bookingResults[session.id] ? (
+                  <div className="success" role="status">
+                    <h3>Appointment Booked Successfully!</h3>
+
+                    <p>
+                      Booking Reference:{" "}
+                      <strong>
+                        {bookingResults[session.id].bookingReference}
+                      </strong>
+                    </p>
+
+                    <p>
+                      Appointment Number:{" "}
+                      {bookingResults[session.id].appointmentNumber}
+                    </p>
+
+                    <p>
+                      Doctor: {bookingResults[session.id].doctorName}
+                    </p>
+
+                    <p>
+                      Date: {bookingResults[session.id].sessionDate}
+                    </p>
+
+                    <p>
+                      Status:{" "}
+                      {bookingResults[session.id].appointmentStatus}
+                    </p>
+
+                    <p>
+                      Payment: {bookingResults[session.id].paymentStatus}
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <label>
+                      Reason for visit
+
+                      <textarea
+                        value={reasons[session.id] ?? ""}
+                        onChange={(event) =>
+                          setReasons((prev) => ({
+                            ...prev,
+                            [session.id]: event.target.value,
+                          }))
+                        }
+                        placeholder="Enter reason for your appointment"
+                        maxLength={1000}
+                        rows={3}
+                      />
+                    </label>
+
+                    {bookingErrors[session.id] && (
+                      <p className="error" role="alert">
+                        {bookingErrors[session.id]}
+                      </p>
+                    )}
+
+                    <button
+                      type="button"
+                      disabled={
+                        bookingSessionId !== null ||
+                        session.status !== "OPEN" ||
+                        session.numbersLeft <= 0
+                      }
+                      onClick={() => handleBookAppointment(session)}
+                    >
+                      {bookingSessionId === session.id
+                        ? "Booking..."
+                        : "Book Appointment"}
+                    </button>
+                  </>
+                )}
               </article>
             ))}
           </div>
