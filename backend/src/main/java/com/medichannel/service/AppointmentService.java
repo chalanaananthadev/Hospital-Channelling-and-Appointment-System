@@ -22,6 +22,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
@@ -256,4 +258,68 @@ public class AppointmentService {
                 })
                 .toList();
     }
+
+   @Transactional
+public void cancelAppointment(
+        UUID userId,
+        UUID appointmentId
+) {
+
+    // 1. Find appointment.
+    Appointment appointment = appointmentRepository
+            .findWithDetailsById(appointmentId)
+            .orElseThrow(() -> new ApiException(
+                    HttpStatus.NOT_FOUND,
+                    "Appointment not found"
+            ));
+
+    // 2. Verify appointment belongs to logged-in patient.
+    if (!appointment.getPatient().getUser().getId().equals(userId)) {
+        throw new ApiException(
+                HttpStatus.NOT_FOUND,
+                "Appointment not found"
+        );
+    }
+
+    // 3. Check appointment status.
+    if (appointment.getStatus() != AppointmentStatus.BOOKED) {
+        throw new ApiException(
+                HttpStatus.CONFLICT,
+                "Only booked appointments can be cancelled"
+        );
+    }
+
+    // 4. Lock session.
+    UUID sessionId = appointment.getSession().getId();
+
+    ChannelSession session = sessionRepository
+            .findByIdForUpdate(sessionId)
+            .orElseThrow(() -> new ApiException(
+                    HttpStatus.NOT_FOUND,
+                    "Session not found"
+            ));
+
+    // 5. Cancel appointment.
+    appointment.setStatus(AppointmentStatus.CANCELLED);
+    appointment.setCancelledAt(Instant.now());
+
+    appointmentRepository.saveAndFlush(appointment);
+
+    // 6. Calculate remaining slots.
+    int numbersLeft = session.getMaxPatients()
+            - (int) appointmentRepository.countActiveBySessionId(
+                    sessionId
+            );
+
+    // 7. Notify session updates.
+    eventPublisher.publishEvent(new SessionChangedEvent(
+            sessionId,
+            SessionChangedEvent.ChangeType.UPDATED,
+            session.getStatus(),
+            session.getDelayMinutes(),
+            numbersLeft,
+            List.of()
+    ));
+}
+
 }
