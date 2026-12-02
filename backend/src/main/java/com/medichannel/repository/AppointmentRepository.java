@@ -39,6 +39,9 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
     })
     Optional<Appointment> findWithDetailsById(UUID id);
 
+   
+
+
     @EntityGraph(attributePaths = {
             "patient",
             "patient.user",
@@ -51,9 +54,14 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
     @Query("""
             SELECT a FROM Appointment a
             WHERE a.patient.user.id = :userId
-            ORDER BY a.session.sessionDate ASC,
-                     a.session.startTime ASC
+            ORDER BY a.session.sessionDate DESC,
+                     a.session.startTime DESC
             """)
-    List<Appointment> findAllForPatient(@Param("userId") UUID userId);
+    List<Appointment> findMyAppointments(
+            @Param("userId") UUID userId
+    );
+
+
+    
 
 }
