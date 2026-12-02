@@ -71,6 +71,8 @@ export default function PatientHome() {
   }, []);
 
   // Calculate appointment statistics.
+
+  const totalCount = appointments.length;
   const completedCount = appointments.filter(
     (appointment) =>
       appointment.status?.toUpperCase() === "COMPLETED"
@@ -82,7 +84,12 @@ export default function PatientHome() {
     )
   ).length;
 
-  const activeCount = appointments.length - completedCount - cancelledCount;
+const activeCount = appointments.filter(
+  (appointment) =>
+    ["BOOKED", "ARRIVED", "IN_CONSULTATION"].includes(
+      appointment.status?.toUpperCase()
+    )
+).length;
 
   return (
     <main>
@@ -96,7 +103,18 @@ export default function PatientHome() {
       </section>
 
       {/* Dashboard statistics */}
+
       <section className="grid" style={{ marginTop: 24 }}>
+
+        <article className="tile">
+  <h3>Total Appointments</h3>
+
+  <h1>{loading ? "..." : totalCount}</h1>
+
+  <p className="muted">
+    All your appointments
+  </p>
+</article>
         <article className="tile">
           <h3>My Appointments</h3>
 
