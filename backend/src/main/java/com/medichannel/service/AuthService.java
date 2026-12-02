@@ -96,40 +96,75 @@ public class AuthService {
         return toAuthResponse(user);
     }
 
-    @Transactional
-    public AuthResponse registerPatient(RegisterPatientRequest request, String ipAddress) {
-        String emailHmac = hmacSha256Hasher.hashEmail(request.email());
-        String nicHmac = hmacSha256Hasher.hashNic(request.nic());
+ 
+@Transactional
+public AuthResponse registerPatient(RegisterPatientRequest request, String ipAddress) {
 
-        if (userAccountRepository.existsByEmailHmac(emailHmac) || patientRepository.existsByNicHmac(nicHmac)) {
-            throw new ApiException(HttpStatus.CONFLICT, "An account with these details already exists");
-        }
+    String emailHmac = hmacSha256Hasher.hashEmail(request.email());
+    String nicHmac = hmacSha256Hasher.hashNic(request.nic());
 
-        try {
-            UserAccount user = new UserAccount();
-            user.setEmail(HmacSha256Hasher.normaliseEmail(request.email()));
-            user.setEmailHmac(emailHmac);
-            user.setFullName(request.fullName().trim());
-            user.setPasswordHash(passwordEncoder.encode(request.password()));
-            user.setRole(Role.CUSTOMER);
-            userAccountRepository.save(user);
+    boolean emailExists =
+            userAccountRepository.existsByEmailHmac(emailHmac);
 
-            Patient patient = new Patient();
-            patient.setUser(user);
-            patient.setNic(HmacSha256Hasher.normaliseNic(request.nic()));
-            patient.setNicHmac(nicHmac);
-            patient.setDateOfBirth(request.dateOfBirth().toString());
-            patient.setGender(request.gender());
-            patient.setPhone(request.phone().trim());
-            patient.setAddress(request.address().trim());
-            patientRepository.save(patient);
+    boolean nicExists =
+            patientRepository.existsByNicHmac(nicHmac);
 
-            auditService.record(user, AuditAction.ACCOUNT_CREATED, "USER", user.getId(), ipAddress);
-            return toAuthResponse(user);
-        } catch (DataIntegrityViolationException ex) {
-            throw new ApiException(HttpStatus.CONFLICT, "An account with these details already exists");
-        }
+    System.out.println("========== REGISTRATION DEBUG ==========");
+    System.out.println("Email exists: " + emailExists);
+    System.out.println("NIC exists: " + nicExists);
+    System.out.println("========================================");
+
+    if (emailExists || nicExists) {
+        throw new ApiException(
+                HttpStatus.CONFLICT,
+                "An account with these details already exists"
+        );
     }
+
+    try {
+        UserAccount user = new UserAccount();
+
+        user.setEmail(HmacSha256Hasher.normaliseEmail(request.email()));
+        user.setEmailHmac(emailHmac);
+        user.setFullName(request.fullName().trim());
+        user.setPasswordHash(passwordEncoder.encode(request.password()));
+        user.setRole(Role.CUSTOMER);
+
+        userAccountRepository.save(user);
+
+        Patient patient = new Patient();
+
+        patient.setUser(user);
+        patient.setNic(HmacSha256Hasher.normaliseNic(request.nic()));
+        patient.setNicHmac(nicHmac);
+        patient.setDateOfBirth(request.dateOfBirth().toString());
+        patient.setGender(request.gender());
+        patient.setPhone(request.phone().trim());
+        patient.setAddress(request.address().trim());
+
+        patientRepository.save(patient);
+
+        auditService.record(
+                user,
+                AuditAction.ACCOUNT_CREATED,
+                "USER",
+                user.getId(),
+                ipAddress
+        );
+
+        return toAuthResponse(user);
+
+    } catch (DataIntegrityViolationException ex) {
+
+        System.err.println("========== DATABASE ERROR ==========");
+        ex.printStackTrace();
+        System.err.println("====================================");
+
+        throw ex;
+    }
+}
+
+
 
     @Transactional(readOnly = true)
     public MeResponse me(UserAccount user) {
