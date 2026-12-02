@@ -3,49 +3,74 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { portalRequest } from "@/lib/portalClient";
 import type { PatientAppointment } from "@/types/portal";
 
 export default function MyAppointmentsPage() {
   const [appointments, setAppointments] = useState<PatientAppointment[]>([]);
   const [loading, setLoading] = useState(true);
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  async function loadAppointments() {
+    try {
+      setLoading(true);
+      setError("");
+
+      const data = await portalRequest<PatientAppointment[]>(
+        "/patient/appointments"
+      );
+      console.log("APPOINTMENTS RESPONSE:", data);
+      setAppointments(data);
+      
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to load appointments"
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
 
   useEffect(() => {
-    async function loadAppointments() {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await fetch(
-          "/api/proxy/patient/appointments",
-          {
-            method: "GET",
-            cache: "no-store",
-          }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(
-            data.message || "Failed to load appointments"
-          );
-        }
-
-        setAppointments(data);
-      } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Something went wrong"
-        );
-      } finally {
-        setLoading(false);
-      }
-    }
-
     loadAppointments();
   }, []);
+
+  async function handleCancel(appointmentId: string) {
+    const confirmed = window.confirm(
+      "Are you sure you want to cancel this appointment?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setCancellingId(appointmentId);
+      setError("");
+      setSuccess("");
+
+      await portalRequest<string>(
+        `/patient/appointments/${appointmentId}/cancel`,
+        {
+          method: "PATCH",
+        }
+      );
+
+      setSuccess("Appointment cancelled successfully.");
+
+      await loadAppointments();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to cancel appointment"
+      );
+    } finally {
+      setCancellingId(null);
+    }
+  }
 
   function formatDate(value: string) {
     return new Date(value + "T00:00:00").toLocaleDateString(
@@ -71,7 +96,7 @@ export default function MyAppointmentsPage() {
   }
 
   function formatMoney(value: number) {
-    return `LKR ${value.toLocaleString("en-LK", {
+    return `LKR ${Number(value).toLocaleString("en-LK", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
@@ -81,18 +106,20 @@ export default function MyAppointmentsPage() {
     <main>
       <section className="hero">
         <h1>My Appointments</h1>
+
         <p className="muted">
-          View your bookings and appointment details.
+          View and manage your bookings.
         </p>
+
         <Link href="/patient">
           <button type="button">Back to Dashboard</button>
         </Link>
       </section>
 
       <section style={{ marginTop: 24 }}>
-        {loading && (
+        {success && (
           <article className="tile">
-            <p>Loading your appointments...</p>
+            <p style={{ color: "green" }}>{success}</p>
           </article>
         )}
 
@@ -102,25 +129,30 @@ export default function MyAppointmentsPage() {
           </article>
         )}
 
-        {!loading && !error && appointments.length === 0 && (
+        {loading && (
+          <article className="tile">
+            <p>Loading your appointments...</p>
+          </article>
+        )}
+
+        {!loading && appointments.length === 0 && !error && (
           <article className="tile">
             <h2>No Appointments Yet</h2>
+
             <p className="muted">
               You haven't booked any appointments yet.
             </p>
+
             <Link href="/doctors">
               <button type="button">Find a Doctor</button>
             </Link>
           </article>
         )}
 
-        {!loading && !error && appointments.length > 0 && (
+        {!loading && appointments.length > 0 && (
           <div className="grid">
             {appointments.map((appointment) => (
-              <article
-                className="tile"
-                key={appointment.appointmentId}
-              >
+              <article className="tile" key={appointment.appointmentId}>
                 <h2>{appointment.doctorName}</h2>
 
                 <p className="muted">
@@ -183,6 +215,19 @@ export default function MyAppointmentsPage() {
                   <strong>Now Serving:</strong>{" "}
                   {appointment.nowServing ?? "Not started"}
                 </p>
+
+                {appointment.status === "BOOKED" && (
+                  <button
+                    type="button"
+                    onClick={() => handleCancel(appointment.appointmentId)}
+                    disabled={cancellingId !== null}
+                    style={{ background: "#dc2626", marginTop: 12 }}
+                  >
+                    {cancellingId === appointment.appointmentId
+                      ? "Cancelling..."
+                      : "Cancel Appointment"}
+                  </button>
+                )}
               </article>
             ))}
           </div>
