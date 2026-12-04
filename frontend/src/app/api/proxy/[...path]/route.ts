@@ -22,7 +22,9 @@ async function forward(request: NextRequest, path: string[]) {
   try {
     const upstream = await backendFetch(target, init, token, extraHeaders);
     const payload = await upstream.text();
-    const response = new NextResponse(payload, { status: upstream.status });
+    // Member 4 integration: successful mark-read returns 204, which forbids a response body.
+    const body = [204, 205, 304].includes(upstream.status) ? null : payload;
+    const response = new NextResponse(body, { status: upstream.status });
     response.headers.set("Content-Type", upstream.headers.get("Content-Type") ?? "application/json");
     // Member 4 integration: live snapshots and availability lists must bypass catalog caching.
     const cacheControl = proxyCacheControl(path);

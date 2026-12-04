@@ -40,3 +40,17 @@ export interface MonitorSession {
   delayMinutes: number;
   status: SessionStatus;
 }
+
+export type NotificationType = "CALLED" | "THREE_AWAY" | "SESSION_DELAYED" | "SESSION_CANCELLED" | "CONSULTATION_STARTED";
+export interface UserNotification {
+  id: string;
+  type: NotificationType;
+  title: string;
+  body: string;
+  read: boolean;
+  sessionId: string | null;
+  appointmentId: string | null;
+  createdAt: string;
+}
+export interface NotificationPage { items: UserNotification[]; unreadCount: number; }
+export interface NotificationChange { id: string; kind: "CREATED" | "READ"; }

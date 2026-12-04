@@ -8,3 +8,8 @@ export { useLiveSession } from "./useLiveSession";
 export { LiveQueueIndicator } from "./LiveQueueIndicator";
 export { ConnectionIndicator } from "./ConnectionIndicator";
 export { OperationalQueueMonitor } from "./OperationalQueueMonitor";
+export { NotificationProvider, useNotifications } from "./NotificationProvider";
+export { NotificationBell } from "./NotificationBell";
+export { NotificationDrawer } from "./NotificationDrawer";
+export { NotificationToast } from "./NotificationToast";
+export { NotificationSummary, AppointmentAlerts } from "./NotificationAlerts";
