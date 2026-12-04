@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test:realtime": "node --test tests/realtime.test.cjs tests/liveSession.test.cjs tests/notifications.test.cjs"
+    "test:realtime": "node --test tests/realtime.test.cjs tests/liveSession.test.cjs tests/notifications.test.cjs tests/chat.test.cjs"
   },
   "dependencies": {
     "@stomp/stompjs": "^7.5.0",

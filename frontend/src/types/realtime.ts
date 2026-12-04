@@ -54,3 +54,15 @@ export interface UserNotification {
 }
 export interface NotificationPage { items: UserNotification[]; unreadCount: number; }
 export interface NotificationChange { id: string; kind: "CREATED" | "READ"; }
+
+export interface ChatMessage {
+  id: string; appointmentId: string; senderId: string; senderName: string;
+  body: string; createdAt: string; clientId: string | null;
+}
+export interface ChatHistory {
+  appointmentId: string; sessionId: string; appointmentNumber: number;
+  doctorName: string; patientName: string; status: string; readOnly: boolean;
+  messages: ChatMessage[]; hasMore: boolean; nextCursor: string | null;
+}
+export interface ChatStateSignal { appointmentId: string; kind: "TYPING" | "REFRESH"; senderId: string | null; typing: boolean; }
+export interface ChatError { appointmentId: string | null; clientId: string | null; message: string; }
