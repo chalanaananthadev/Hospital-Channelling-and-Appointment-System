@@ -1,6 +1,7 @@
 
 "use client";
 
+import { ConsultationChatEntry } from "@/components/realtime";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { portalRequest } from "@/lib/portalClient";
@@ -226,6 +227,9 @@ export default function MyAppointmentsPage() {
                 <AppointmentAlerts appointmentId={appointment.appointmentId} sessionId={appointment.sessionId} />
                 <LiveQueueIndicator sessionId={appointment.sessionId}
                   appointmentNumber={appointment.appointmentNumber} appointmentStatus={appointment.status} />
+
+                {/* Member 4 integration: online-only, appointment-scoped chat; server controls eligibility. */}
+                {appointment.sessionType === "ONLINE" && <ConsultationChatEntry appointmentId={appointment.appointmentId} status={appointment.status} />}
 
                 {appointment.status === "BOOKED" && (
                   <button

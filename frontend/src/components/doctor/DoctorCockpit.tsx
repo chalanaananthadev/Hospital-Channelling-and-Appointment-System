@@ -3,6 +3,8 @@
 import "@/styles/portal.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
+import { ConsultationChat } from "@/components/realtime";
+import chatStyles from "@/components/realtime/consultation-chat.module.css";
 import { ConsultationPad } from "@/components/doctor/ConsultationPad";
 import {
   AlertBanner,
@@ -25,6 +27,7 @@ import type {
 } from "@/types/portal";
 
 export function DoctorCockpit() {
+  const [workspaceTab, setWorkspaceTab] = useState<"notes" | "chat">("notes");
   const [selectedDate, setSelectedDate] = useState(todayColomboIso());
   const [showAllSessions, setShowAllSessions] = useState(false);
   const [colomboTime, setColomboTime] = useState("");
@@ -693,7 +696,13 @@ export function DoctorCockpit() {
               </section>
             </div>
 
-            {/* RIGHT COLUMN: Encrypted Clinical Consultation Pad */}
+            {/* Member 4 integration: hide panels without unmounting the existing clinical editor. */}
+            <div>
+              <div className={chatStyles.tabs} aria-label="Consultation workspace views">
+                <button type="button" aria-pressed={workspaceTab === "notes"} onClick={() => setWorkspaceTab("notes")}>Clinical Notes</button>
+                {selectedAppointment?.appointmentType === "ONLINE" && <button type="button" aria-pressed={workspaceTab === "chat"} onClick={() => setWorkspaceTab("chat")}>Chat</button>}
+              </div>
+              <div className={workspaceTab === "chat" && selectedAppointment?.appointmentType === "ONLINE" ? chatStyles.hidden : undefined}>
             <ConsultationPad
               appointment={selectedAppointment}
               onConsultationEnded={async () => {
@@ -703,6 +712,11 @@ export function DoctorCockpit() {
                 }
               }}
             />
+              </div>
+              {selectedAppointment?.appointmentType === "ONLINE" && <div className={workspaceTab === "notes" ? chatStyles.hidden : undefined}>
+                <ConsultationChat key={selectedAppointment.appointmentId} appointmentId={selectedAppointment.appointmentId} />
+              </div>}
+            </div>
           </div>
         </>
       )}

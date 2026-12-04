@@ -39,6 +39,8 @@ export function ConsultationPad({
   const [ending, setEnding] = useState(false);
 
   const appointmentId = appointment?.appointmentId ?? null;
+  // Member 4 integration: a queue/lifecycle close disables writes without overwriting local clinical text.
+  const closedElsewhere = Boolean(appointment && ["COMPLETED", "NO_SHOW", "CANCELLED"].includes(appointment.status));
   const canLoadConsultation = Boolean(
     appointment &&
       (appointment.status === "IN_CONSULTATION" ||
@@ -84,7 +86,7 @@ export function ConsultationPad({
 
   async function handleSaveDraft(e: FormEvent) {
     e.preventDefault();
-    if (!appointmentId || !record || record.readOnly) {
+    if (!appointmentId || !record || record.readOnly || closedElsewhere) {
       return;
     }
 
@@ -134,7 +136,7 @@ export function ConsultationPad({
   }
 
   async function handleConfirmEnd() {
-    if (!appointmentId) {
+    if (!appointmentId || closedElsewhere || record?.readOnly) {
       return;
     }
 
@@ -396,12 +398,14 @@ export function ConsultationPad({
             </div>
           ) : (
             <form className="mc-form" onSubmit={handleSaveDraft}>
+              {closedElsewhere && <AlertBanner tone="info" message="This appointment has closed. Unsaved text remains in this view and has not been saved; further changes are locked." />}
               <div className="mc-field">
                 <label className="mc-label" htmlFor="clin-diagnosis">
                   Diagnosis Summary<span className="mc-required">*</span>
                 </label>
                 <textarea
                   id="clin-diagnosis"
+                  readOnly={closedElsewhere}
                   className={`mc-textarea${
                     fieldErrors.diagnosis ? " mc-input-error" : ""
                   }`}
@@ -421,6 +425,7 @@ export function ConsultationPad({
                 </label>
                 <textarea
                   id="clin-advice"
+                  readOnly={closedElsewhere}
                   className={`mc-textarea${
                     fieldErrors.advice ? " mc-input-error" : ""
                   }`}
@@ -440,6 +445,7 @@ export function ConsultationPad({
                 </label>
                 <textarea
                   id="clin-rx"
+                  readOnly={closedElsewhere}
                   className={`mc-textarea${
                     fieldErrors.prescription ? " mc-input-error" : ""
                   }`}
@@ -462,14 +468,14 @@ export function ConsultationPad({
                 <button
                   type="submit"
                   className="mc-btn mc-btn-secondary"
-                  disabled={saving || ending}
+                  disabled={saving || ending || closedElsewhere}
                 >
                   {saving ? "Saving..." : "Save Draft Notes"}
                 </button>
                 <button
                   type="button"
                   className="mc-btn mc-btn-success"
-                  disabled={saving || ending}
+                  disabled={saving || ending || closedElsewhere}
                   onClick={requestEndAndLock}
                 >
                   End &amp; Lock Consultation
@@ -497,7 +503,7 @@ export function ConsultationPad({
             <button
               type="button"
               className="mc-btn mc-btn-success"
-              disabled={ending}
+              disabled={ending || closedElsewhere}
               onClick={() => void handleConfirmEnd()}
             >
               {ending
