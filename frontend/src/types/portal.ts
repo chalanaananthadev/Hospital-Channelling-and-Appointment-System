@@ -191,6 +191,7 @@ export interface ConsultationRecord {
 }
 
 export interface PatientAppointment {
+  sessionId: string; // Member 4 integration: session topic correlation; see the integration guide.
   appointmentId: string;
   bookingReference: string;
   appointmentNumber: number;

@@ -82,12 +82,13 @@ public class RealtimeAccessPolicy implements ChannelInterceptor {
             if (connections.putIfAbsent(sessionId, connection) != null) throw denied();
             return message;
         }
-        Connection connection = connections.get(sessionId);
-        if (connection == null) throw denied();
+        // Transport cleanup may already have removed this record before a synthetic DISCONNECT.
         if (command == StompCommand.DISCONNECT) {
             connections.remove(sessionId);
             return message;
         }
+        Connection connection = connections.get(sessionId);
+        if (connection == null) throw denied();
         if (command == StompCommand.UNSUBSCRIBE) {
             if (headers.getSubscriptionId() == null) throw denied();
             connection.subscriptions.remove(headers.getSubscriptionId());

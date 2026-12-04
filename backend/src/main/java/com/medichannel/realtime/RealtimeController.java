@@ -5,20 +5,23 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import java.time.Instant;
-import java.util.Map;
+
+import java.time.*;
+import java.util.*;
 
 @RestController
 public class RealtimeController {
+    private final RealtimeService realtime;
     private final WebSocketTicketService tickets;
     private final JwtService jwt;
 
-    public RealtimeController(WebSocketTicketService tickets, JwtService jwt) {
-        this.tickets = tickets;
-        this.jwt = jwt;
+    public RealtimeController(RealtimeService realtime, WebSocketTicketService tickets, JwtService jwt) {
+        this.realtime = realtime; this.tickets = tickets; this.jwt = jwt;
     }
+
     @PostMapping("/api/realtime/ticket")
     public ResponseEntity<?> ticket(@AuthenticationPrincipal AuthenticatedUser actor, HttpServletRequest request) {
         if (actor == null || actor.getUser().isMustChangePassword())
@@ -38,7 +41,14 @@ public class RealtimeController {
         }
     }
 
-    private ResponseEntity<?> noStore(Object value) {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(value);
+    @GetMapping("/api/public/realtime/sessions/{sessionId}")
+    public ResponseEntity<?> snapshot(@PathVariable UUID sessionId) { return noStore(realtime.snapshot(sessionId)); }
+
+    @GetMapping("/api/manager/realtime/sessions")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
+    public ResponseEntity<?> monitor(@RequestParam(required = false) LocalDate date) {
+        return noStore(realtime.monitor(date == null ? LocalDate.now(ZoneId.of("Asia/Colombo")) : date));
     }
+
+    private ResponseEntity<?> noStore(Object value) { return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(value); }
 }

@@ -253,7 +253,8 @@ public class AppointmentService {
                             roomName,
                             session.getNowServing(),
                             appointment.getStatus(),
-                            appointment.getPaymentStatus()
+                            appointment.getPaymentStatus(),
+                            session.getId() // Member 4 integration: live queue correlation, not a booking-rule change.
                     );
                 })
                 .toList();

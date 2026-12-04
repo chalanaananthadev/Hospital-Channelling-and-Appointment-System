@@ -148,6 +148,7 @@ class RealtimeAccessPolicyTest {
         anonymous(); subscribe("a", "/topic/sessions");
         policy.disconnected(new SessionDisconnectEvent(this, delivery("s", "a", "/topic/sessions"), "s", CloseStatus.NORMAL));
         assertNull(policy.outbound(delivery("s", "a", "/topic/sessions")));
+        assertDoesNotThrow(() -> inbound(StompCommand.DISCONNECT, null, null, null));
     }
     @Test void duplicateConnectAndFramesBeforeConnectAreRejected() {
         deniedSubscribe("a", "/topic/sessions");

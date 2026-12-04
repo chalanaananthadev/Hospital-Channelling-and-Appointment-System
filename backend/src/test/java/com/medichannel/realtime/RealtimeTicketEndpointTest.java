@@ -48,7 +48,7 @@ class RealtimeTicketEndpointTest {
         AuthenticatedUser actor = new AuthenticatedUser(user);
         SecurityContextHolder.getContext().setAuthentication(
                 new UsernamePasswordAuthenticationToken(actor, null, actor.getAuthorities()));
-        mvc = MockMvcBuilders.standaloneSetup(new RealtimeController(tickets, jwt))
+        mvc = MockMvcBuilders.standaloneSetup(new RealtimeController(null, tickets, jwt))
                 .setCustomArgumentResolvers(new AuthenticationPrincipalArgumentResolver())
                 .build();
     }

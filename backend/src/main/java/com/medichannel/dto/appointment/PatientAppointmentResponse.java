@@ -24,5 +24,6 @@ public record PatientAppointmentResponse(
         String roomName,
         Integer nowServing,
         AppointmentStatus status,
-        PaymentStatus paymentStatus
+        PaymentStatus paymentStatus,
+        UUID sessionId // Member 4 integration: correlate this booking with its public live-session topic.
 ) {}
