@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { portalRequest } from "@/lib/portalClient";
 import type { PatientAppointment } from "@/types/portal";
-import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
+import { ConnectionIndicator, NotificationSummary, useRealtime, useSessionRefresh } from "@/components/realtime";
 
 
 export default function PatientHome() {
@@ -53,6 +53,8 @@ const activeCount = appointments.filter(
     <main>
       <section className="hero">
         <h1>Welcome to MediChannel</h1>
+        {/* Member 4 integration: private alert summary; booking statistics remain below. */}
+        <NotificationSummary />
         <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
 
         <p className="muted">

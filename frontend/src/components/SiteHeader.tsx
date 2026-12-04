@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LogoutButton } from "./LogoutButton";
+import { NotificationBell, useRealtime } from "@/components/realtime";
 
 interface UserProfile {
   userId: string;
@@ -22,33 +23,27 @@ const ROLE_LINKS: Record<string, { label: string; href: string }> = {
 export function SiteHeader() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const { userId, identityVersion } = useRealtime();
 
+  // Member 4 integration: account changes/logout refresh the header and cancel stale profile reads.
   useEffect(() => {
-    let active = true;
-    fetch("/api/auth/me")
-      .then((res) => {
-        if (!res.ok) {
-          return null;
+    if (!userId) {
+      setUser(null); setLoading(identityVersion === 0); return;
+    }
+    const controller = new AbortController();
+    setLoading(true);
+    fetch("/api/auth/me", { signal: controller.signal, cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(profile => {
+        if (!controller.signal.aborted) {
+          setUser(profile?.userId === userId ? profile : null); setLoading(false);
         }
-        return res.json();
-      })
-      .then((data) => {
-        if (active) {
-          setUser(data);
-          setLoading(false);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setUser(null);
-          setLoading(false);
-        }
+      }).catch(() => {
+        if (!controller.signal.aborted) { setUser(null); setLoading(false); }
       });
-
-    return () => {
-      active = false;
-    };
-  }, []);
+    return () => controller.abort();
+  }, [userId, identityVersion]);
+  const visibleUser = user?.userId === userId ? user : null;
 
   return (
     <header className="topbar">
@@ -57,18 +52,19 @@ export function SiteHeader() {
       </Link>
       <nav className="nav" style={{ display: "flex", alignItems: "center", gap: "16px" }}>
         <Link href="/doctors">Doctors</Link>
-        {loading ? (
+        {loading && (Boolean(userId) || identityVersion === 0) ? (
           <span style={{ fontSize: "0.9rem", opacity: 0.7 }}>Loading…</span>
-        ) : user ? (
+        ) : visibleUser ? (
           <>
-            {ROLE_LINKS[user.role] && (
-              <Link href={ROLE_LINKS[user.role].href} style={{ fontWeight: 600 }}>
-                {ROLE_LINKS[user.role].label}
+            {ROLE_LINKS[visibleUser.role] && (
+              <Link href={ROLE_LINKS[visibleUser.role].href} style={{ fontWeight: 600 }}>
+                {ROLE_LINKS[visibleUser.role].label}
               </Link>
             )}
             <span style={{ fontSize: "0.92rem", fontWeight: 500 }}>
-              {user.fullName}
+              {visibleUser.fullName}
             </span>
+            {!visibleUser.mustChangePassword && <NotificationBell />}
             <LogoutButton />
           </>
         ) : (

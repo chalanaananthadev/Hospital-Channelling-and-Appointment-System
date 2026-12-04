@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { portalRequest } from "@/lib/portalClient";
 import type { PatientAppointment } from "@/types/portal";
-import { ConnectionIndicator, LiveQueueIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
+import { AppointmentAlerts, ConnectionIndicator, LiveQueueIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
+import notificationStyles from "@/components/realtime/notifications.module.css";
 
 export default function MyAppointmentsPage() {
   const [appointments, setAppointments] = useState<PatientAppointment[]>([]);
@@ -161,7 +162,8 @@ export default function MyAppointmentsPage() {
         {!loading && appointments.length > 0 && (
           <div className="grid">
             {appointments.map((appointment) => (
-              <article className="tile" key={appointment.appointmentId}>
+              <article className={`tile ${notificationStyles.appointmentTarget}`} key={appointment.appointmentId}
+                id={`appointment-${appointment.appointmentId}`}>
                 <h2>{appointment.doctorName}</h2>
 
                 <p className="muted">
@@ -220,7 +222,8 @@ export default function MyAppointmentsPage() {
                   {appointment.paymentStatus}
                 </p>
 
-                {/* Member 4 integration: session-specific tracking; no booking action changes. */}
+                {/* Member 4 integration: private context and session-specific tracking. */}
+                <AppointmentAlerts appointmentId={appointment.appointmentId} sessionId={appointment.sessionId} />
                 <LiveQueueIndicator sessionId={appointment.sessionId}
                   appointmentNumber={appointment.appointmentNumber} appointmentStatus={appointment.status} />
 
