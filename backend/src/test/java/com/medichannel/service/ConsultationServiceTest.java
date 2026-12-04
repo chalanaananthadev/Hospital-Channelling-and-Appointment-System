@@ -64,7 +64,8 @@ class ConsultationServiceTest {
                 appointmentRepository,
                 new MedicalPrivacyGuard(),
                 auditService,
-                eventPublisher
+                eventPublisher,
+                org.mockito.Mockito.mock(com.medichannel.realtime.ConsultationChatLock.class)
         );
     }
 

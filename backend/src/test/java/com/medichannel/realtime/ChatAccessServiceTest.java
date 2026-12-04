@@ -37,7 +37,7 @@ class ChatAccessServiceTest {
         assertThrows(AccessDeniedException.class, () -> access.authorize(data.appointment.getId(), null));
     }
     @Test void chatServiceDelegatesToTheSameAccessRule() {
-        ChatService chat = new ChatService(access);
+        ChatService chat = new ChatService(data.bookings, null, null, access, null, null);
         assertSame(data.appointment, chat.authorize(data.appointment.getId(), data.patient));
         assertThrows(AccessDeniedException.class,
                 () -> chat.authorize(data.appointment.getId(), data.account(Role.MANAGER)));

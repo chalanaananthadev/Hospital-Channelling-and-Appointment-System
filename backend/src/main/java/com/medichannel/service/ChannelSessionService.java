@@ -25,6 +25,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import com.medichannel.realtime.ConsultationChatLock;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
@@ -47,6 +48,7 @@ public class ChannelSessionService {
     private final AppointmentRepository appointmentRepository;
     private final AuditService auditService;
     private final ApplicationEventPublisher eventPublisher;
+    private final ConsultationChatLock chatLock;
 
     public ChannelSessionService(
             ChannelSessionRepository sessionRepository,
@@ -54,7 +56,8 @@ public class ChannelSessionService {
             RoomRepository roomRepository,
             AppointmentRepository appointmentRepository,
             AuditService auditService,
-            ApplicationEventPublisher eventPublisher
+            ApplicationEventPublisher eventPublisher,
+            ConsultationChatLock chatLock
     ) {
         this.sessionRepository = sessionRepository;
         this.doctorRepository = doctorRepository;
@@ -62,6 +65,7 @@ public class ChannelSessionService {
         this.appointmentRepository = appointmentRepository;
         this.auditService = auditService;
         this.eventPublisher = eventPublisher;
+        this.chatLock = chatLock;
     }
 
     // ==================== MANAGER OPERATIONS ====================
@@ -173,6 +177,8 @@ public class ChannelSessionService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public SessionResponse updateSession(UUID id, SessionUpdateRequest request) {
+        // Member 4 integration: session state and chat sends share the same first lock.
+        chatLock.session(id);
         ChannelSession session = sessionRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Session not found"));
 
@@ -251,6 +257,8 @@ public class ChannelSessionService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public SessionResponse updateSessionStatus(UUID id, SessionStatus newStatus) {
+        // Member 4 integration: session state and chat sends share the same first lock.
+        chatLock.session(id);
         ChannelSession session = sessionRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Session not found"));
 
@@ -286,6 +294,8 @@ public class ChannelSessionService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public SessionResponse delaySession(UUID id, SessionDelayRequest request) {
+        // Member 4 integration: session state and chat sends share the same first lock.
+        chatLock.session(id);
         ChannelSession session = sessionRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Session not found"));
 
@@ -319,6 +329,8 @@ public class ChannelSessionService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public SessionResponse cancelSession(UUID id, UserAccount actor, String ipAddress) {
+        // Member 4 integration: session state and chat sends share the same first lock.
+        chatLock.session(id);
         ChannelSession session = sessionRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Session not found"));
 

@@ -12,6 +12,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID> {
+        // Member 4 integration: scalar lookup avoids loading stale lifecycle entities before locking.
+        @Query("select a.session.id from Appointment a where a.id = :id")
+        Optional<UUID> findSessionIdById(@Param("id") UUID id);
+
 
         @Query("select coalesce(max(a.appointmentNumber), 0) from Appointment a where a.session.id = :sessionId")
         int findMaxNumberBySessionId(@Param("sessionId") UUID sessionId);

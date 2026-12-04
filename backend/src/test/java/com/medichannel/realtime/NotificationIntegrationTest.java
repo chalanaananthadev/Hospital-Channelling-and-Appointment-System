@@ -179,7 +179,7 @@ class NotificationIntegrationTest {
         @Bean GlobalExceptionHandler errors() { return new GlobalExceptionHandler(); }
         @Bean ChannelSessionService sessions(Data d, org.springframework.context.ApplicationEventPublisher events) {
             AuditLogRepository audit = SessionRealtimeIntegrationTest.Data.proxy(AuditLogRepository.class, (name, args) -> args[0]);
-            return new ChannelSessionService(d.sessions(), null, null, d.appointments(), new AuditService(audit), events);
+            return new ChannelSessionService(d.sessions(), null, null, d.appointments(), new AuditService(audit), events, new ConsultationChatLock(d.sessions(), d.appointments()));
         }
         @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
             return http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(auth -> auth.anyRequest().authenticated()).build();
@@ -239,7 +239,7 @@ class NotificationIntegrationTest {
             default -> throw new UnsupportedOperationException(name);
         }); }
         ChannelSessionRepository sessions() { return SessionRealtimeIntegrationTest.Data.proxy(ChannelSessionRepository.class, (name, args) -> switch (name) {
-            case "findWithDetailsById" -> Optional.of(session);
+            case "findWithDetailsById", "findByIdForUpdate" -> Optional.of(session);
             case "save" -> args[0];
             default -> throw new UnsupportedOperationException(name);
         }); }

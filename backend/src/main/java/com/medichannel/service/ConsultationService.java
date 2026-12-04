@@ -19,6 +19,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import com.medichannel.realtime.ConsultationChatLock;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
@@ -32,23 +33,28 @@ public class ConsultationService {
     private final MedicalPrivacyGuard medicalPrivacyGuard;
     private final AuditService auditService;
     private final ApplicationEventPublisher eventPublisher;
+    private final ConsultationChatLock chatLock;
 
     public ConsultationService(
             ConsultationRepository consultationRepository,
             AppointmentRepository appointmentRepository,
             MedicalPrivacyGuard medicalPrivacyGuard,
             AuditService auditService,
-            ApplicationEventPublisher eventPublisher
+            ApplicationEventPublisher eventPublisher,
+            ConsultationChatLock chatLock
     ) {
         this.consultationRepository = consultationRepository;
         this.appointmentRepository = appointmentRepository;
         this.medicalPrivacyGuard = medicalPrivacyGuard;
         this.auditService = auditService;
         this.eventPublisher = eventPublisher;
+        this.chatLock = chatLock;
     }
 
     @Transactional
     public ConsultationResponse getByAppointmentId(UUID appointmentId, UserAccount actor, String ipAddress) {
+        // Member 4 integration: protects opening, draft saves and End & Lock from concurrent lifecycle writes.
+        chatLock.appointment(appointmentId);
         Appointment appointment = loadAppointment(appointmentId);
         enforceClinicalReadAccess(actor, appointment);
 
@@ -72,6 +78,8 @@ public class ConsultationService {
             ConsultationUpsertRequest request,
             UserAccount actor
     ) {
+        // Member 4 integration: protects opening, draft saves and End & Lock from concurrent lifecycle writes.
+        chatLock.appointment(appointmentId);
         Appointment appointment = loadAppointment(appointmentId);
         enforceTreatingDoctorWriteAccess(actor, appointment);
 
@@ -93,6 +101,8 @@ public class ConsultationService {
             ConsultationUpsertRequest request,
             UserAccount actor
     ) {
+        // Member 4 integration: protects opening, draft saves and End & Lock from concurrent lifecycle writes.
+        chatLock.appointment(appointmentId);
         Appointment appointment = loadAppointment(appointmentId);
         enforceTreatingDoctorWriteAccess(actor, appointment);
 

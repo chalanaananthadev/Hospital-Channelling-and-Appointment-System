@@ -69,7 +69,8 @@ class ChannelSessionServiceTest {
                 roomRepository,
                 appointmentRepository,
                 auditService,
-                eventPublisher
+                eventPublisher,
+                org.mockito.Mockito.mock(com.medichannel.realtime.ConsultationChatLock.class)
         );
     }
 

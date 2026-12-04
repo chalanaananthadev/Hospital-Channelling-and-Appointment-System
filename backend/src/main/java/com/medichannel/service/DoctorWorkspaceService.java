@@ -20,6 +20,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import com.medichannel.realtime.ConsultationChatLock;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
@@ -38,19 +39,22 @@ public class DoctorWorkspaceService {
     private final AppointmentRepository appointmentRepository;
     private final ConsultationRepository consultationRepository;
     private final ApplicationEventPublisher eventPublisher;
+    private final ConsultationChatLock chatLock;
 
     public DoctorWorkspaceService(
             DoctorRepository doctorRepository,
             ChannelSessionRepository sessionRepository,
             AppointmentRepository appointmentRepository,
             ConsultationRepository consultationRepository,
-            ApplicationEventPublisher eventPublisher
+            ApplicationEventPublisher eventPublisher,
+            ConsultationChatLock chatLock
     ) {
         this.doctorRepository = doctorRepository;
         this.sessionRepository = sessionRepository;
         this.appointmentRepository = appointmentRepository;
         this.consultationRepository = consultationRepository;
         this.eventPublisher = eventPublisher;
+        this.chatLock = chatLock;
     }
 
     @Transactional(readOnly = true)
@@ -79,6 +83,8 @@ public class DoctorWorkspaceService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public DoctorSessionQueueDto startSession(UUID doctorUserId, UUID sessionId) {
+        // Member 4 integration: serialize lifecycle changes with chat sends.
+        chatLock.session(sessionId);
         ChannelSession session = loadOwnedSession(doctorUserId, sessionId);
 
         if (session.getStatus() != SessionStatus.SCHEDULED && session.getStatus() != SessionStatus.OPEN) {
@@ -108,6 +114,8 @@ public class DoctorWorkspaceService {
 
     @Transactional
     public DoctorSessionQueueDto callNextPatient(UUID doctorUserId, UUID sessionId) {
+        // Member 4 integration: serialize lifecycle changes with chat sends.
+        chatLock.session(sessionId);
         ChannelSession session = loadOwnedSession(doctorUserId, sessionId);
         ensureSessionInProgress(session);
 
@@ -130,6 +138,8 @@ public class DoctorWorkspaceService {
 
     @Transactional
     public DoctorSessionQueueDto callAppointment(UUID doctorUserId, UUID sessionId, UUID appointmentId) {
+        // Member 4 integration: serialize lifecycle changes with chat sends.
+        chatLock.session(sessionId);
         ChannelSession session = loadOwnedSession(doctorUserId, sessionId);
         ensureSessionInProgress(session);
 
@@ -156,6 +166,8 @@ public class DoctorWorkspaceService {
 
     @Transactional
     public DoctorSessionQueueDto markCompleted(UUID doctorUserId, UUID sessionId, UUID appointmentId) {
+        // Member 4 integration: serialize lifecycle changes with chat sends.
+        chatLock.session(sessionId);
         ChannelSession session = loadOwnedSession(doctorUserId, sessionId);
         ensureSessionInProgress(session);
 
@@ -189,6 +201,8 @@ public class DoctorWorkspaceService {
 
     @Transactional
     public DoctorSessionQueueDto markNoShow(UUID doctorUserId, UUID sessionId, UUID appointmentId) {
+        // Member 4 integration: serialize lifecycle changes with chat sends.
+        chatLock.session(sessionId);
         ChannelSession session = loadOwnedSession(doctorUserId, sessionId);
         ensureSessionInProgress(session);
 
@@ -225,6 +239,8 @@ public class DoctorWorkspaceService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public DoctorSessionQueueDto endSession(UUID doctorUserId, UUID sessionId) {
+        // Member 4 integration: serialize lifecycle changes with chat sends.
+        chatLock.session(sessionId);
         ChannelSession session = loadOwnedSession(doctorUserId, sessionId);
         ensureSessionInProgress(session);
 
@@ -263,6 +279,7 @@ public class DoctorWorkspaceService {
             Appointment target,
             List<Appointment> queue
     ) {
+        chatLock.appointment(target.getId(), session.getId());
         target.setStatus(AppointmentStatus.IN_CONSULTATION);
         appointmentRepository.save(target);
 
@@ -327,6 +344,7 @@ public class DoctorWorkspaceService {
     }
 
     private Appointment loadSessionAppointment(ChannelSession session, UUID appointmentId) {
+        chatLock.appointment(appointmentId, session.getId());
         Appointment appointment = appointmentRepository.findWithDetailsById(appointmentId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Appointment not found"));
         if (!appointment.getSession().getId().equals(session.getId())) {

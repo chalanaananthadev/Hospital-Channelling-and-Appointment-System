@@ -98,7 +98,7 @@ class WebSocketConfigurationTest {
             return new RealtimeAccessPolicy(tickets, data.users, chat);
         }
         @Bean ChatService chat(RealtimeTestData data, SimpMessagingTemplate broker, ChatAccessService access) {
-            return new ChatService(access);
+            return new ChatService(data.bookings, null, null, access, null, null);
         }
     }
 }
