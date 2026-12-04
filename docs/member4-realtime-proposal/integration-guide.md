@@ -1,6 +1,6 @@
 # Shared realtime foundation — team integration guide
 
-Owner: Supun Jayawardana, Member 4. Contract introduced in Blocks 1–6. This guide covers queue/slot tracking and the operational monitor. Notifications and consultation chat have separate later acceptance blocks.
+Owner: Supun Jayawardana, Member 4. Contract introduced in Blocks 1–7. This guide covers queue/slot tracking, the operational monitor and private notifications. Consultation chat remains a later acceptance block.
 
 ## Start here
 
@@ -149,4 +149,30 @@ Development: `NEXT_PUBLIC_WS_URL=http://localhost:8080/ws`. Production requires 
 4. Run `npm run test:realtime`, TypeScript checks and the focused backend realtime tests. Run the frontend production build with the development server stopped if both use `.next`.
 5. Verify two views update after a successful change, remain isolated by session, and recover after reconnect. Document any contract change in this folder and the tracker.
 
-Current limits: targeted notifications, chat lifecycle, header account-label synchronization and hosted wss verification remain later work. This guide does not mark unfinished drafts as supported APIs.
+## Private notifications (Block 7)
+
+The root mounts one `NotificationProvider` inside `RealtimeProvider`, with the shared drawer and toast. Do not add a second notification provider or subscription on another screen. Import `useNotifications`, `NotificationSummary` and `AppointmentAlerts` from `@/components/realtime`.
+
+```tsx
+const { unreadCount, openDrawer, refresh, markRead } = useNotifications();
+// Call openDrawer() from your own navigation control.
+// markRead(notificationId) returns Promise<boolean>; errors remain visible in shared state.
+```
+
+`NotificationSummary` embeds the patient's unread summary. `AppointmentAlerts` accepts `appointmentId` and `sessionId` and shows the latest matching unread alert (falling back to the session only when an alert has no appointment link). Both reuse the shared state. Never render one account's data after an identity change or store private alert bodies in localStorage.
+
+| Contract | Behavior |
+| --- | --- |
+| `GET /api/realtime/notifications` | Current user's latest 50 rows plus total `unreadCount`, including unread rows older than that window; no-store |
+| `PATCH /api/realtime/notifications/{id}/read` | Owned row only; idempotent 204, foreign/missing row 404; no-store |
+| `/user/queue/notifications` | Authenticated private signal `{ "id": "notification UUID", "kind": "CREATED" }` or kind `READ`; no title/body/account IDs on the wire |
+
+From React use `portalRequest("realtime/notifications")` without `/api/`. `NotificationStore` validates signals/pages, coalesces reads, aborts stale work, refreshes on reconnect and synchronizes read counts across connected tabs. Initial saved history does not replay toasts. Only new live unread alerts enter the sequential toast queue. Links use the fixed My Appointments route and appointment anchor. The proxy must return a **null body** for HTTP 204; an empty string makes the Response constructor throw and incorrectly returns 502.
+
+Backend delivery is separate from public broadcasts. Existing committed `QueueUpdatedEvent.PATIENT_CALLED` generates CALLED, online CONSULTATION_STARTED, and active number `nowServing + 3` THREE_AWAY. Existing `SessionChangedEvent.DELAYED`/CANCELLED generates one alert per affected patient account. Same-value delay updates publish UPDATED, refreshing views without duplicate alerts. A changed delay of zero produces an updated-time alert too.
+
+For Member 5: keep calling the authorized existing session delay/cancellation services. Their events already drive public updates and private alerts; do not call both the listener and service or duplicate events. New reception check-in uses `RealtimeSessionEvents.refreshAfterCommit` for public refresh only; it does not invent a private alert. New notification business rules need an explicit event mapping and tests in `NotificationService` rather than browser-authored messages.
+
+Recipient IDs must be **UserAccount IDs**, not Patient record IDs. The service validates appointment ownership and active CUSTOMER recipients. It saves notifications in a new transaction after the original business commit; private signals follow the notification commit. A delivery failure leaves saved history available on reconnect. A storage failure is logged and leaves the original business action committed; there is no durable outbox/retry guarantee. Keep notification bodies generic and free of clinical notes or diagnoses.
+
+Current limits: chat lifecycle and hosted wss verification remain later work. This guide does not mark unfinished chat drafts as supported APIs.

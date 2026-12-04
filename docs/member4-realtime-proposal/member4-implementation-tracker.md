@@ -260,18 +260,73 @@ Remaining scope: targeted notifications, consultation chat lifecycle/UI, optiona
 
 Each scoped snapshot was checked for dependencies: commit 1 passed all 63 focused backend tests and frontend TypeScript checks without the unfinished chat/notification models or services; commit 2 passed all 44 frontend tests and TypeScript checks before any screen integration; commit 3 passed TypeScript checks with the integrated screens. The fourth commit adds documentation and comments only. The prior live checks and Supun's successful production build apply to the complete accepted implementation. Unaccepted backend drafts remain outside all four commits.
 
+## Block 7 Private notifications and alerts
+
+Accepted by Supun on 4 December 2026, including the recipient-ID fix and shared-header refresh fix. Supun subsequently approved the four local commits below. No push or deployment is included.
+
+### What changed and why
+
+- New `NotificationService.java`, `NotificationEventListener.java` and `NotificationController.java`: save all five required alert kinds, deliver private change signals after notification commit, list current-user history and mark owned alerts read. Existing `AppNotification` schema is reused; no migration. Repository queries and notification DTOs are now accepted; chat DTOs remain drafts.
+- `ChannelSessionService.java`: use patient **user-account IDs** in affected recipients, with deduplication. Patient-record IDs did not match private destinations. Repeating an unchanged delay still refreshes views through UPDATED but does not repeat a private alert. Existing booking/time/status rules remain authoritative.
+- `NotificationIntegrationTest.java`: real Spring transactions, MVC and security with in-memory repositories cover all five kinds, owner/account filtering, cancelled/gap cases, rollback, post-commit failure, unchanged delay/zero reset, no-store, idempotent owned reads, foreign 404 and latest-50/total unread behavior.
+- `frontend/src/lib/notifications.ts` and notification types: validated private signals/history, coalesced abortable reads, explicit account ownership, sequential new-alert toasts, idempotent writes and stale-callback protection.
+- `NotificationProvider.tsx`: one shared store and existing WebSocket subscription, reconnect refresh and logout cleanup. No second socket or browser-readable credentials are introduced.
+- `NotificationBell`, `NotificationDrawer`, `NotificationToast`, `NotificationAlerts` and scoped `notifications.module.css`: unread badge, accessible drawer with read actions, transient toast, dashboard summary and card-specific alert. Fixed appointment links target stable card anchors. The drawer shows the latest 50; the badge counts all unread rows.
+- Root layout, patient dashboard and appointment cards: small marked integrations; source files keep their existing business actions and layouts. Shared exports are in `@/components/realtime` for other members.
+- `SiteHeader.tsx`: reload and match the profile to the current realtime identity, cancel old fetches and clear stale names/role navigation on logout. This resolves the header issue recorded during Blocks 5–6.
+- Proxy `route.ts`: live cleanup exposed that constructing a Response with an empty-string body for a successful 204 throws and returns 502. Preserve null bodies for 204/205/304. Two route regression tests exercise the actual forwarding code. Read-count signals had visually hidden this HTTP error; corrected HTTP status was verified live afterward.
+
+### Team integration and boundaries
+
+Updated [integration-guide.md](integration-guide.md) and [integration-map.md](integration-map.md) with notification hooks, REST/private destination contracts, recipient semantics and extension instructions. Member 5 can call existing authorized delay/cancellation services and reuse the shared hooks/components; existing events already trigger alerts. Public refresh alone does not create a private notification. No clinical content is placed on public topics or new alert bodies. Chat drafts are preserved and remain uncommitted.
+
+### Verification on 4 December 2026
+
+```text
+Focused backend realtime suite: 78 passed (63 previous + 15 notification tests)
+Frontend npm run test:realtime: 60 passed (44 previous + 16 notification/proxy tests)
+TypeScript --noEmit --incremental false: passed after the proxy fix
+Production build: passed in Supun's normal VS Code terminal (user-supplied output),
+including compilation, lint/types, all 18 pages, build traces and final optimization.
+```
+
+The full existing Mockito suite was not rerun; these focused tests do not replace PostgreSQL concurrency/load testing. Supun supplied successful Block 7 `npm.cmd run build` output on 4 December 2026 from the repository's frontend folder using Next.js 15.5.29. This full-build evidence clears the earlier agent-environment Windows EPERM packaging blocker. The final source also passed TypeScript, the full frontend focused suite and live HTTP checks. No source/configuration workaround was introduced.
+
+Live PostgreSQL/REST/STOMP checks used a separate backend 8082 and frontend preview 3002 with seeding disabled. Normal VS Code 8080/3000 processes were not replaced. Actual doctor call-next generated CALLED and online CONSULTATION_STARTED for Amaya only, THREE_AWAY for number 4 (Saman), and no call alert for Kamal. Delay and cancellation reached all four affected account owners. Repeating the same delay generated no extra alert. Private frames contained only notification ID/kind. Another user could not mark Amaya's alert read (404).
+
+Browser walkthrough: badge increased 2→4 without reload after call-next; the toast and dashboard summary updated. Marking the new called alert read changed both tabs to 3 unread. A delay updated the appointment notice, estimated time and live queue; cancellation updated status and card alert automatically. Drawer links reached the matching appointment anchor. Patient→doctor→manager sign-ins displayed the correct names/role links without a reload. Cross-tab logout removed the notification badge/summary and private data. No browser console errors were captured. The browser was left signed out. These checks used browser SockJS connections as well as native STOMP observers; hosted wss remains unverified.
+
+Test data: one synthetic ONLINE Asanka session at 22:30–23:30 on 4 December 2026, capacity 6, fee LKR 100, with demo bookings 1 Amaya, 2 Kamal, 3 Dilani and 4 Saman. The synthetic session/bookings were cancelled and its notifications marked read through the corrected proxy (204). Audit-compatible test rows remain. Original demo bookings, notifications and saved clinical notes were not modified. No real password or clinical draft was changed.
+
+Remaining: separately explained/accepted Block 8 consultation chat. Optional homepage styling remains outside Member 4 scope. Notification persistence follows the business commit in a separate transaction; storage failures are logged, with no durable outbox/replay guarantee.
+
+### Approved Block 7 commit split
+
+Supun approved these four separate commits on `Supun-Jayawardana`, with unfinished chat changes kept uncommitted:
+
+| Order | Commit | Scope |
+| --- | --- | --- |
+| 1 | `2f1e74d` — `feat(notifications): add private appointment alerts and owned history` | Backend notifications, recipient-ID/unchanged-delay fixes, owned endpoints and 15 integration tests |
+| 2 | `8557a9c` — `feat(notifications): add shared frontend notification state and components` | Shared state, provider, reusable components, proxy response fix, contracts and tests |
+| 3 | `385f149` — `feat(ui): connect appointment alerts and refresh account navigation` | Root mounting, patient dashboard/cards and shared-header synchronization |
+| 4 | This documentation commit — `docs(realtime): record Block 7 delivery and notification integration` | Tracker, API/team integration guide and owner-file integration map |
+
+Commit snapshots were checked independently of unfinished chat: the first snapshot passed all 78 focused backend tests using the committed minimal ChatService and original constructor tests, with only notification records added to RealtimeModels. The second snapshot passed all 60 frontend tests and TypeScript checks before screen mounting. The third snapshot passed TypeScript with the integrated screens. The full accepted implementation additionally has the live walkthrough and Supun's successful production build recorded above. The fourth commit changes documentation only.
+
+ChatService, ChatMessagingController, ChatMessageRepository, chat constructor-test changes, and the chat records/validation imports in RealtimeModels remain uncommitted. Their working-file contents were preserved while staging only the notification portion of the mixed model file. No push, deployment, main/test branch update or commit of chat drafts is included.
+
 ## Remaining draft files and future review
 
 Some initial backend drafts were added before the learning/acceptance workflow was clarified. They are uncommitted and are not counted as completed or accepted features. They remain subject to explanation, revision and acceptance in later blocks:
 
-- `RealtimeModels.java`: notification/chat shapes remain drafts; public session and operational monitor records are accepted under Block 6.
-- Notification/history controller branches and notification-service methods: preserved from the earlier mixed draft outside the active Block 6 code, for later review. Ticket, snapshot and monitor endpoints are accepted.
+- `RealtimeModels.java`: chat shapes remain drafts; public session/monitor records are accepted under Block 6 and notification records under Block 7.
+- Earlier notification drafts were superseded by accepted Block 7 services/controllers. Chat history controller branches preserved outside the active code remain for later review. Ticket, snapshot and monitor endpoints are accepted.
 - `ChatMessagingController.java`: STOMP chat and typing entry points.
 - `ChatService.java`: lifecycle, encrypted persistence, history, typing and private message delivery. Shared ownership checks are accepted under Block 4.
-- Notification creation/private delivery and chat state event handlers: later blocks. Safe snapshot/monitor reads and queue/slot broadcasts are accepted under Block 6.
-- `ChatMessageRepository.java` and `AppNotificationRepository.java`: history and user-owned notification queries.
+- Chat state event handlers remain later work. Notification creation/private delivery are accepted under Block 7; safe snapshot/monitor reads and queue/slot broadcasts under Block 6.
+- `ChatMessageRepository.java`: chat history queries remain drafts. User-owned notification repository queries are accepted under Block 7.
 
-Queue/slot screen integration is implemented under Block 6. Notification/chat UI, complete end-to-end security checks and hosted `wss://` verification remain incomplete. No database migration, push or deployment was performed for Blocks 1–6; Block 6's synthetic test-data changes are explicitly recorded above. The local commit checkpoints are recorded below.
+Queue/slot integration is implemented under Block 6; notifications and header synchronization under Block 7. Notification-service/controller/event branches described above as earlier drafts are superseded by the accepted Block 7 implementation. Chat UI/lifecycle and hosted `wss://` verification remain incomplete. No database migration, push or deployment was performed for Blocks 1–7; synthetic test-data changes are recorded above. The local commit checkpoints are recorded below.
 
 ## Blocks 1–4 commit checkpoint
 
