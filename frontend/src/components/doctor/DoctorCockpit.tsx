@@ -1,7 +1,8 @@
 "use client";
 
 import "@/styles/portal.css";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
 import { ConsultationPad } from "@/components/doctor/ConsultationPad";
 import {
   AlertBanner,
@@ -44,6 +45,9 @@ export function DoctorCockpit() {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [actionBusy, setActionBusy] = useState(false);
   const [endModalOpen, setEndModalOpen] = useState(false);
+  const { userId, identityVersion } = useRealtime();
+  const selectedSession = useRef(selectedSessionId);
+  selectedSession.current = selectedSessionId;
 
   useEffect(() => {
     const updateClock = () => {
@@ -62,44 +66,51 @@ export function DoctorCockpit() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const loadSessions = useCallback(async () => {
-    setSessionsLoading(true);
-    setError(null);
+  const loadSessions = useCallback(async (background = false, signal?: AbortSignal) => {
+    if (!background) setSessionsLoading(true);
+    if (!background) setError(null);
     try {
       const qs = buildQuery({
         date: showAllSessions ? undefined : selectedDate,
         all: showAllSessions
       });
       const list = await portalRequest<DoctorSessionSummary[]>(
-        `/doctor/sessions${qs}`
+        `/doctor/sessions${qs}`, { signal }
       );
+      if (signal?.aborted) return;
       setSessions(list);
       setSelectedSessionId((prev) => {
+        if (background && prev) return prev;
         if (prev && list.some((s) => s.id === prev)) {
           return prev;
         }
         return list[0]?.id ?? null;
       });
     } catch (err) {
+      if (signal?.aborted) return;
+      if (background) throw err;
       setError(
         err instanceof Error ? err.message : "Failed to load your sessions"
       );
       setSessions([]);
       setSelectedSessionId(null);
     } finally {
-      setSessionsLoading(false);
+      if (!signal?.aborted) setSessionsLoading(false);
     }
   }, [selectedDate, showAllSessions]);
 
-  const loadQueue = useCallback(async (sessionId: string) => {
-    setQueueLoading(true);
-    setError(null);
+  const loadQueue = useCallback(async (sessionId: string, background = false, signal?: AbortSignal) => {
+    if (!background) setQueueLoading(true);
+    if (!background) setError(null);
     try {
       const data = await portalRequest<DoctorSessionQueue>(
-        `/doctor/sessions/${sessionId}/queue`
+        `/doctor/sessions/${sessionId}/queue`, { signal }
       );
+      if (signal?.aborted || selectedSession.current !== sessionId) return;
       setQueueData(data);
       setSelectedAppointmentId((prev) => {
+        // Member 4: background updates must not switch the doctor's clinical editor.
+        if (background && prev && data.queue.some(a => a.appointmentId === prev)) return prev;
         if (data.session.currentAppointmentId) {
           return data.session.currentAppointmentId;
         }
@@ -109,14 +120,31 @@ export function DoctorCockpit() {
         return null;
       });
     } catch (err) {
+      if (signal?.aborted) return;
+      if (background) throw err;
       setError(
         err instanceof Error ? err.message : "Failed to load patient queue"
       );
       setQueueData(null);
     } finally {
-      setQueueLoading(false);
+      if (!signal?.aborted) setQueueLoading(false);
     }
   }, []);
+
+  // Member 4 integration: background reads preserve selection and do not remount ConsultationPad.
+  const live = useSessionRefresh({ allSessions: true, enabled: Boolean(userId), initial: false,
+    resourceKey: `${selectedDate}:${showAllSessions}:${selectedSessionId ?? ""}`,
+    refresh: async signal => {
+      await loadSessions(true, signal);
+      if (selectedSessionId && !signal.aborted) await loadQueue(selectedSessionId, true, signal);
+    }
+  });
+  useEffect(() => {
+    if (!userId && identityVersion > 0) {
+      setSessions([]); setQueueData(null); setSelectedAppointmentId(null); setSelectedSessionId(null);
+      setError("Please sign in to view the doctor workspace.");
+    }
+  }, [userId, identityVersion]);
 
   useEffect(() => {
     void loadSessions();
@@ -177,6 +205,7 @@ export function DoctorCockpit() {
 
   return (
     <main className="mc-shell">
+      <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
       <header className="mc-hero mc-no-print">
         <div>
           <span className="mc-hero-kicker">

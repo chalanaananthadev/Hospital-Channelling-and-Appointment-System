@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { portalRequest } from "@/lib/portalClient";
 import type { PatientAppointment } from "@/types/portal";
+import { ConnectionIndicator, LiveQueueIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
 
 export default function MyAppointmentsPage() {
   const [appointments, setAppointments] = useState<PatientAppointment[]>([]);
@@ -12,32 +13,39 @@ export default function MyAppointmentsPage() {
   const [cancellingId, setCancellingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const { userId, identityVersion } = useRealtime();
 
-  async function loadAppointments() {
+  async function loadAppointments(signal?: AbortSignal, background = false) {
     try {
-      setLoading(true);
+      if (!background) setLoading(true);
       setError("");
 
       const data = await portalRequest<PatientAppointment[]>(
-        "/patient/appointments"
+        "/patient/appointments", { signal }
       );
-      console.log("APPOINTMENTS RESPONSE:", data);
+      if (signal?.aborted) return;
       setAppointments(data);
       
     } catch (err) {
+      if (signal?.aborted) return;
+      if (background) throw err;
       setError(
         err instanceof Error
           ? err.message
           : "Failed to load appointments"
       );
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }
 
+  // Member 4 integration: refresh this user's list on session updates/reconnect; keep cancellation flow below.
+  const live = useSessionRefresh({ allSessions: true, enabled: Boolean(userId),
+    refresh: signal => loadAppointments(signal, true) });
   useEffect(() => {
-    loadAppointments();
-  }, []);
+    if (!userId) setAppointments([]);
+    if (!userId && identityVersion > 0) { setLoading(false); setError("Please sign in to view appointments."); }
+  }, [userId, identityVersion]);
 
   async function handleCancel(appointmentId: string) {
     const confirmed = window.confirm(
@@ -106,6 +114,7 @@ export default function MyAppointmentsPage() {
     <main>
       <section className="hero">
         <h1>My Appointments</h1>
+        <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
 
         <p className="muted">
           View and manage your bookings.
@@ -123,9 +132,9 @@ export default function MyAppointmentsPage() {
           </article>
         )}
 
-        {error && (
+        {(error || live.error) && (
           <article className="tile">
-            <p style={{ color: "red" }}>{error}</p>
+            <p style={{ color: "red" }}>{error || live.error}</p>
           </article>
         )}
 
@@ -211,10 +220,9 @@ export default function MyAppointmentsPage() {
                   {appointment.paymentStatus}
                 </p>
 
-                <p>
-                  <strong>Now Serving:</strong>{" "}
-                  {appointment.nowServing ?? "Not started"}
-                </p>
+                {/* Member 4 integration: session-specific tracking; no booking action changes. */}
+                <LiveQueueIndicator sessionId={appointment.sessionId}
+                  appointmentNumber={appointment.appointmentNumber} appointmentStatus={appointment.status} />
 
                 {appointment.status === "BOOKED" && (
                   <button

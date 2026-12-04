@@ -1,8 +1,9 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { buildQuery, portalRequest } from "@/lib/portalClient";
+import { ConnectionIndicator, useSessionRefresh } from "@/components/realtime";
 
 interface Doctor {
   id: string;
@@ -70,6 +71,17 @@ export default function PublicDoctorSearch() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
+  const [searchQuery, setSearchQuery] = useState<string | null>(null);
+  const availabilityRevision = useRef(0);
+
+  // Member 4 integration: follow submitted filters; never clear an in-progress booking reason.
+  const live = useSessionRefresh({ allSessions: true, enabled: searched && searchQuery !== null,
+    initial: false, resourceKey: searchQuery ?? "unsearched", refresh: async signal => {
+      const revision = ++availabilityRevision.current;
+      const rows = await portalRequest<Session[]>(`/public/sessions${searchQuery ?? ""}`, { signal });
+      if (!signal.aborted && revision === availabilityRevision.current) setSessions(rows);
+    }
+  });
 
   // Appointment booking states
   const [bookingSessionId, setBookingSessionId] = useState<string | null>(null);
@@ -131,6 +143,8 @@ export default function PublicDoctorSearch() {
         date,
         sessionType,
       });
+      setSearchQuery(sessionQuery);
+      const availabilityRequest = ++availabilityRevision.current;
 
       const [doctorData, sessionData] = await Promise.all([
         portalRequest<Doctor[]>(`/public/doctors${doctorQuery}`),
@@ -138,7 +152,7 @@ export default function PublicDoctorSearch() {
       ]);
 
       setDoctors(doctorData);
-      setSessions(sessionData);
+      if (availabilityRequest === availabilityRevision.current) setSessions(sessionData);
     } catch (err) {
       console.error("Search error:", err);
       setError("Search failed. Please try again.");
@@ -194,19 +208,8 @@ export default function PublicDoctorSearch() {
         [session.id]: result,
       }));
 
-      // Refresh available session information.
-      const sessionQuery = buildQuery({
-        doctorName: doctorName.trim(),
-        specialisationId,
-        date,
-        sessionType,
-      });
-
-      const updatedSessions = await portalRequest<Session[]>(
-        `/public/sessions${sessionQuery}`
-      );
-
-      setSessions(updatedSessions);
+      // Member 4: refresh via the shared queue so a late booking response cannot overwrite newer availability.
+      live.refresh();
     } catch (err) {
       console.error("Appointment booking error:", err);
 
@@ -224,12 +227,14 @@ export default function PublicDoctorSearch() {
 
   // Clear all search filters.
   function clearFilters() {
+    ++availabilityRevision.current;
     setDoctorName("");
     setSpecialisationId("");
     setDate("");
     setSessionType("");
     setSessions([]);
     setSearched(false);
+    setSearchQuery(null);
     setError("");
     setBookingResults({});
     setBookingErrors({});
@@ -238,8 +243,10 @@ export default function PublicDoctorSearch() {
 
   // Select a doctor and prepare a new search.
   function selectDoctor(name: string) {
+    ++availabilityRevision.current;
     setDoctorName(name);
     setSearched(false);
+    setSearchQuery(null);
     setSessions([]);
 
     setBookingResults({});
@@ -262,6 +269,8 @@ export default function PublicDoctorSearch() {
           appointment for your healthcare needs.
         </p>
 
+        {searched && <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />}
+        {live.error && <p role="alert">Live availability refresh failed. Displayed values may be outdated.</p>}
         <form onSubmit={handleSearch} style={{ maxWidth: "100%" }}>
           <label>
             Doctor name
@@ -431,7 +440,7 @@ export default function PublicDoctorSearch() {
                 </p>
 
                 <p>
-                  Remaining slots: {session.numbersLeft}
+                  Remaining slots: <strong aria-live="polite">{session.numbersLeft}</strong>
                 </p>
 
                 <p>

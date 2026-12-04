@@ -4,23 +4,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { portalRequest } from "@/lib/portalClient";
+import type { PatientAppointment } from "@/types/portal";
+import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
 
-interface PatientAppointment {
-  id: string;
-  bookingReference: string;
-  appointmentNumber: number;
-  doctorName: string;
-  specialisationName: string;
-  sessionDate: string;
-  startTime: string;
-  estimatedTime: string;
-  appointmentType: "PHYSICAL" | "ONLINE";
-  fee: number;
-  roomName: string;
-  nowServing: number | null;
-  status: string;
-  paymentStatus: string;
-}
 
 export default function PatientHome() {
   const [appointments, setAppointments] = useState<
@@ -30,46 +16,18 @@ export default function PatientHome() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Load logged-in patient's appointments.
+  const { userId, identityVersion } = useRealtime();
+  // Member 4 integration: reload summary data after a committed session change or reconnect.
+  const live = useSessionRefresh({ allSessions: true, enabled: Boolean(userId), refresh: async signal => {
+    try {
+      const data = await portalRequest<PatientAppointment[]>("/patient/appointments", { signal });
+      if (!signal.aborted) { setAppointments(data); setError(""); }
+    } finally { if (!signal.aborted) setLoading(false); }
+  }});
   useEffect(() => {
-    let active = true;
-
-    async function loadAppointments() {
-      setLoading(true);
-      setError("");
-
-      try {
-        const data = await portalRequest<PatientAppointment[]>(
-          "/patient/appointments"
-        );
-
-        if (active) {
-          setAppointments(data);
-        }
-      } catch (err) {
-        console.error("Appointment loading error:", err);
-
-        if (active) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : "Unable to load appointments."
-          );
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    }
-
-    loadAppointments();
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
+    if (!userId) setAppointments([]);
+    if (!userId && identityVersion > 0) { setLoading(false); setError("Please sign in to view appointments."); }
+  }, [userId, identityVersion]);
   // Calculate appointment statistics.
 
   const totalCount = appointments.length;
@@ -95,6 +53,7 @@ const activeCount = appointments.filter(
     <main>
       <section className="hero">
         <h1>Welcome to MediChannel</h1>
+        <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
 
         <p className="muted">
           Manage your appointments and healthcare records
@@ -146,7 +105,7 @@ const activeCount = appointments.filter(
         </article>
       </section>
 
-      {error && (
+      {(error || live.error) && (
         <p className="error" role="alert">
           {error}
         </p>
