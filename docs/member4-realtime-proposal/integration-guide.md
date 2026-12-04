@@ -1,6 +1,6 @@
 # Shared realtime foundation — team integration guide
 
-Owner: Supun Jayawardana, Member 4. Contract introduced in Blocks 1–7. This guide covers queue/slot tracking, the operational monitor and private notifications. Consultation chat remains a later acceptance block.
+Owner: Supun Jayawardana, Member 4. Contract introduced in Blocks 1–8. This guide covers queue/slot tracking, the operational monitor, private notifications and appointment-scoped consultation chat.
 
 ## Start here
 
@@ -175,4 +175,47 @@ For Member 5: keep calling the authorized existing session delay/cancellation se
 
 Recipient IDs must be **UserAccount IDs**, not Patient record IDs. The service validates appointment ownership and active CUSTOMER recipients. It saves notifications in a new transaction after the original business commit; private signals follow the notification commit. A delivery failure leaves saved history available on reconnect. A storage failure is logged and leaves the original business action committed; there is no durable outbox/retry guarantee. Keep notification bodies generic and free of clinical notes or diagnoses.
 
-Current limits: chat lifecycle and hosted wss verification remain later work. This guide does not mark unfinished chat drafts as supported APIs.
+## Consultation chat (Block 8)
+
+```tsx
+import { ConsultationChat, ConsultationChatEntry, useConsultationChat } from "@/components/realtime";
+
+// Embedded workspace, for an authorized ONLINE appointment:
+<ConsultationChat appointmentId={selectedAppointmentId} />
+
+// Collapsible patient-card entry:
+<ConsultationChatEntry appointmentId={appointment.appointmentId} status={appointment.status} />
+```
+
+The component/hook reuses the root RealtimeProvider; do not instantiate another STOMP client. The hook returns history, messages, pending confirmations, draft/setDraft, canSend/send, typing/sendTyping, loading/error, refresh and loadOlder. A component's state belongs to one account/appointment; switching either clears it and aborts old reads. Closing/unmounting a patient entry discards its local draft. A reconnect preserves the mounted component's in-memory draft. No chat body or credential is stored in browser storage.
+
+| Contract | Purpose |
+| --- | --- |
+| `GET /api/realtime/chat/{appointmentId}?cursor=...` | Owned history/current eligibility; no-store; omit cursor for latest page |
+| `/app/chat/{appointmentId}/send` | `{ body, clientId }`; nonblank text, max 1000 UTF-16 code units, UUID reference |
+| `/app/chat/{appointmentId}/typing` | `{ typing: true/false }` for an active chat |
+| `/user/queue/chat.{appointmentId}` | Saved message: id, appointmentId, senderId/name, body, ISO createdAt, nullable clientId |
+| `/user/queue/chat-state.{appointmentId}` | `{ appointmentId, kind: "REFRESH" or "TYPING", senderId: null or UUID, typing }` |
+| `/user/queue/errors` | Chat application error: nullable appointmentId/clientId plus safe message; correlated to the sending socket |
+
+All identifiers in chat destinations are **appointment IDs**, not session IDs. Only the assigned patient and treating doctor of an ONLINE appointment may read/subscribe. ADMIN/MANAGER and unrelated participants are rejected. History remains available after completion, no-show or cancellation; sending/typing additionally require IN_CONSULTATION, session IN_PROGRESS and an existing consultation with no endedAt/readOnly flag. Starting the session alone does not open chat.
+
+History returns up to 100 messages in chronological order, hasMore and nextCursor. A cursor combines timestamp and UUID so equal timestamps do not skip rows. Treat it as opaque and URL-encode it. The latest-page refresh resets the older-history cursor, preserving loaded messages while permitting gaps of more than 100 missed messages to be retrieved with Load older. History reads and live responses merge by server message ID.
+
+STOMP publish success means transport submission, not database persistence. The UI shows pending until the saved server echo, then confirms by clientId/server ID. After disconnect or an eight-second confirmation timeout it reports uncertain delivery and refreshes history; it never automatically resends. clientId is an acknowledgement correlation reference, **not durable idempotency**. If an echo is missed, an uncertain pending entry may coexist with its recovered history row; check history before manually sending again. Business errors mark the matching pending item failed while retaining its text. The message UI renders plain React text, not HTML.
+
+Typing signals go only to the other participant, are throttled in the browser and expire locally after three seconds. They are transient and not persisted. All saved chat bodies reuse the existing AES-256-GCM JPA converter. Encryption is at rest; authorized recipients receive plaintext over the configured transport. Hosted HTTPS/wss still requires deployment verification.
+
+### Shared lifecycle locking: preserve the order
+
+Inject `ConsultationChatLock` in a transaction-bound service and call `appointment(id)` **before loading appointment/consultation state**. The helper performs a scalar session-ID lookup, locks the session, then locks the appointment. If a session ID is already known/locked, use `appointment(id, expectedSessionId)`; this rejects a mismatched URL before locking another session. Never acquire an appointment lock before a session lock.
+
+Chat send/typing, doctor start/call/complete/no-show/end, clinical open/save/end and manager session mutations now share the session-first order. Session-wide cancellation needs the session lock; all chat writes must acquire it first. Existing booking/cancellation also uses the session row lock. New reception workflows that change these lifecycle states must follow this order before reading mutable state. Avoid loading an entity first and locking later, which can retain stale state in the persistence context.
+
+Both queue Complete and clinical End & Lock retain their original business validation. `ChatEventListener` consumes committed queue/session events and sends private REFRESH signals, separately from public tracking. A failed private delivery is logged and does not undo a committed message; history recovers saved content. There is no durable outbox/replay guarantee.
+
+### Preserve clinical drafts
+
+DoctorCockpit keeps ConsultationPad mounted while switching Notes/Chat and hides its wrapper with scoped CSS. Keep that structure: conditional rendering of the pad would discard unsaved clinical state. Background updates must not force a reload of the same clinical record. ConsultationPad disables writes on an externally closed appointment while retaining local unsaved text; it does not save it implicitly. Changing appointment or leaving/signing out still ends that editor view.
+
+Block 8's full production build passed in Supun's normal VS Code terminal (user-supplied output, 4 December 2026). Hosted wss verification remains pending. Optional home cosmetics remain outside Member 4 scope.

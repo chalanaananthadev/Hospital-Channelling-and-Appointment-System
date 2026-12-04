@@ -17,6 +17,10 @@ Use this map when another member edits an existing screen or service. Source mar
 | `backend/src/main/java/com/medichannel/service/ChannelSessionService.java` | Member 2 session delay/cancellation | Correct affected user-account IDs; unchanged delay publishes UPDATED | Preserve existing validations/time calculations; do not restore patient-record IDs |
 | `frontend/src/components/PublicDoctorSearch.tsx` | Member 3 search/booking | Refresh submitted filters and live capacity/status | Preserve unsent reason text, prices, filters and booking results; avoid stale request overwrites |
 | `frontend/src/components/doctor/DoctorCockpit.tsx` | Member 2 queues/clinical workspace | Background session/queue reads and connection status | Preserve selected patient; do not unmount or overwrite the consultation editor on refresh |
+| `frontend/src/components/doctor/ConsultationPad.tsx` | Member 2 clinical draft/editor | Closed-appointment write guards without replacing unsaved text | Keep existing clinical validation; never save or reset drafts implicitly on chat/lifecycle updates |
+| `backend/src/main/java/com/medichannel/service/DoctorWorkspaceService.java` | Member 2 start/call/complete/no-show/end | Shared session-first lifecycle locks; reuse existing events for chat state | Both queue completion and chat send must serialize; validate expected session before locking an appointment |
+| `backend/src/main/java/com/medichannel/service/ConsultationService.java` | Member 2 clinical open/save/end | Appointment lifecycle lock before reads/writes | Preserve diagnosis requirement, encrypted fields, privacy checks and clinical completion behavior |
+| `backend/src/main/java/com/medichannel/repository/AppointmentRepository.java` | Shared booking/appointment queries | Scalar session-ID lookup for lock ordering | Do not hydrate mutable state before acquiring lifecycle locks |
 | `frontend/src/app/manager/page.tsx` | Member 5 reception/operations entry | Embeddable `OperationalQueueMonitor` below the existing placeholder | Member 5 can rearrange/embed the panel and add reception features through its public props/hooks |
 
 ## Shared files and extension points
@@ -31,6 +35,10 @@ Use this map when another member edits an existing screen or service. Source mar
 - `NotificationService` / `NotificationEventListener`: private event mapping, persistence and after-commit signals; separate from public topics.
 - `NotificationProvider` / `useNotifications`: one shared private store, unread counts, drawer control and mark-read; reuse for new navigation surfaces.
 - `frontend/src/lib/notifications.ts`: validated notification contracts and abortable account-owned state.
+- `ConsultationChat` / `ConsultationChatEntry` / `useConsultationChat`: reusable patient/doctor chat workspace and state integration.
+- `frontend/src/lib/chat.ts`: validated message/history contracts, pending confirmations, pagination, draft and typing lifecycle.
+- `ChatController` / `ChatMessagingController` / `ChatService` / `ChatEventListener`: owned history, STOMP handlers, encrypted persistence and committed private delivery.
+- `ConsultationChatLock`: mandatory-transaction session-before-appointment ordering shared with lifecycle services.
 - Proxy `route.ts`: bodyless upstream responses retain a null body, required by mark-read's HTTP 204.
 
-Notifications are accepted under Block 7. Backend chat drafts remain separately reviewable; their presence in an uncommitted working tree is not a supported chat feature. No Member 5 reception business logic is implemented or replaced by these blocks.
+Notifications are accepted under Block 7. Chat drafts were revised and implemented under accepted Block 8, delivered in four approved local commits recorded in the tracker. The doctor workspace now wraps the mounted ConsultationPad with Notes/Chat controls. Patient cards have an online-only chat entry and an open-chat card spans the grid width. Manager session mutations also acquire the shared session lock before state reads. No Member 5 reception business logic is implemented or replaced by these blocks.

@@ -313,20 +313,83 @@ Supun approved these four separate commits on `Supun-Jayawardana`, with unfinish
 
 Commit snapshots were checked independently of unfinished chat: the first snapshot passed all 78 focused backend tests using the committed minimal ChatService and original constructor tests, with only notification records added to RealtimeModels. The second snapshot passed all 60 frontend tests and TypeScript checks before screen mounting. The third snapshot passed TypeScript with the integrated screens. The full accepted implementation additionally has the live walkthrough and Supun's successful production build recorded above. The fourth commit changes documentation only.
 
-ChatService, ChatMessagingController, ChatMessageRepository, chat constructor-test changes, and the chat records/validation imports in RealtimeModels remain uncommitted. Their working-file contents were preserved while staging only the notification portion of the mixed model file. No push, deployment, main/test branch update or commit of chat drafts is included.
+At the Block 7 checkpoint, ChatService, ChatMessagingController, ChatMessageRepository, chat constructor-test changes, and the chat records/validation imports in RealtimeModels remained uncommitted. Their working-file contents were preserved while staging only the notification portion of the mixed model file. Block 7 did not push, deploy, update main/test or commit those chat drafts; their later accepted revision is recorded under Block 8 below.
 
-## Remaining draft files and future review
+## Block 8 Private consultation chat and shared lifecycle locking
 
-Some initial backend drafts were added before the learning/acceptance workflow was clarified. They are uncommitted and are not counted as completed or accepted features. They remain subject to explanation, revision and acceptance in later blocks:
+Accepted by Supun on 4 December 2026, including shared lifecycle locking, both existing completion paths, preservation of unsaved clinical notes and this tracker update. Supun subsequently reviewed and approved the four local commits recorded below. The earlier uncommitted chat drafts were revised into this accepted implementation. No push or deployment is included.
 
-- `RealtimeModels.java`: chat shapes remain drafts; public session/monitor records are accepted under Block 6 and notification records under Block 7.
-- Earlier notification drafts were superseded by accepted Block 7 services/controllers. Chat history controller branches preserved outside the active code remain for later review. Ticket, snapshot and monitor endpoints are accepted.
-- `ChatMessagingController.java`: STOMP chat and typing entry points.
-- `ChatService.java`: lifecycle, encrypted persistence, history, typing and private message delivery. Shared ownership checks are accepted under Block 4.
-- Chat state event handlers remain later work. Notification creation/private delivery are accepted under Block 7; safe snapshot/monitor reads and queue/slot broadcasts under Block 6.
-- `ChatMessageRepository.java`: chat history queries remain drafts. User-owned notification repository queries are accepted under Block 7.
+### Backend: what changed and why
 
-Queue/slot integration is implemented under Block 6; notifications and header synchronization under Block 7. Notification-service/controller/event branches described above as earlier drafts are superseded by the accepted Block 7 implementation. Chat UI/lifecycle and hosted `wss://` verification remain incomplete. No database migration, push or deployment was performed for Blocks 1–7; synthetic test-data changes are recorded above. The local commit checkpoints are recorded below.
+- `ConsultationChatLock.java` (new) and `AppointmentRepository.java`: mandatory-transaction helper resolves the session ID without hydrating mutable appointment state, locks session first, then appointment. An expected-session overload rejects mismatched URL IDs before taking a different session lock. This prevents inverted lock order and makes chat sends serialize with lifecycle changes.
+- `DoctorWorkspaceService.java`: start/call/complete/no-show/end acquire the shared session lock before reading state; appointment changes then lock the matching appointment. Existing ownership, readiness, single-active-patient and completion validations/events remain intact.
+- `ConsultationService.java`: clinical open/save/end acquire the same lifecycle locks before reading. Both queue Complete and clinical End & Lock prevent later chat writes. The diagnosis requirement and existing encrypted clinical field handling remain authoritative.
+- `ChannelSessionService.java`: existing update/status/delay/cancel mutations acquire the same first session lock. A session-wide cancellation serializes against all chat writes without reversing session/appointment order. Existing booking/cancellation services already lock the session; no new numbering/capacity rule is introduced.
+- `ChatService.java`: revise the draft into transactional send, authorized history and typing. Only the assigned doctor/patient of an ONLINE appointment may participate. Sending requires IN_CONSULTATION, session IN_PROGRESS and an existing unended, writable consultation. Save uses the original AES-GCM converter; saved-message events publish inside the transaction and deliver only after commit.
+- `ChatMessageRepository.java`: latest/older queries order by createdAt then UUID. The composite timestamp/UUID cursor prevents missing rows sharing a timestamp. Pages contain at most 100 messages in chronological order; history remains readable after closing.
+- `RealtimeModels.java`: accepted/refined chat records, ISO timestamp serialization, explicit nullable fields, UUID message references, history cursor and correlated error DTO. Explicit null senderId in lifecycle signals is required under global NON_NULL serialization.
+- `ChatController.java` (new): no-store current-user history endpoint, including password-change eligibility restriction. `ChatMessagingController.java`: accept validated send/typing commands and return safe application errors associated with the appointment/client reference to the sending socket.
+- `ChatEventListener.java` (new): separate private saved-message, typing and lifecycle delivery. Existing committed queue/session events trigger participant REFRESH signals. Failed delivery to one participant does not prevent trying the other; committed messages remain recoverable from history. No chat body is placed on public topics.
+
+### Frontend: what changed and why
+
+- `types/realtime.ts`, `lib/chat.ts` (new), `useConsultationChat.ts` (new): shared validated contracts, one account/appointment-owned state store, abortable/coalesced history reads, pagination, server-ID merging, draft and typing state. Reuse the existing root connection, tickets and private subscriptions.
+- A transport submission remains pending until the saved server echo. Disconnection/eight-second timeout shows uncertain delivery and refreshes history without automatic resend. `clientId` correlates acknowledgements; it is not durable idempotency. A missed echo can leave a pending item alongside recovered history, clearly labelled uncertain.
+- Typing is sent to the other participant, throttled to at most one true signal per second and expires locally after three seconds. It is not saved. Logout/account/appointment changes clear private state and abort stale reads. Mounted reconnects retain in-memory drafts; closing a patient entry or leaving the view discards its draft.
+- `ConsultationChat.tsx` and `consultation-chat.module.css` (new): reusable message workspace and collapsible patient entry with safe plain-text rendering, saved/pending messages, older history, character counter, loading/error/waiting/reconnecting/read-only states and scoped styles. An open patient chat card spans the grid width to avoid a cramped three-column composer.
+- Patient `appointments/page.tsx`: add online-only chat entries beside existing appointment tracking/actions. Existing booking/cancellation behavior is retained.
+- `DoctorCockpit.tsx`: add Clinical Notes / Chat controls around the existing mounted ConsultationPad. Hiding its wrapper rather than conditionally unmounting it preserves unsaved clinical text across switches and background updates.
+- `ConsultationPad.tsx`: external completion/no-show/cancellation disables clinical writes while retaining any local unsaved text and explaining that it was not saved. Chat/lifecycle updates do not implicitly save or replace clinical fields.
+- `components/realtime/index.ts`: stable team exports for components/hook. `package.json` adds the chat test file to the existing focused frontend test command.
+
+### Verification on 4 December 2026
+
+```text
+Full backend Maven suite: 163 passed; 0 failures/errors/skips
+  Includes 19 new chat integration tests and existing realtime/security/business/cache tests.
+Frontend npm run test:realtime: 76 passed (60 previous + 16 chat tests)
+TypeScript --noEmit --incremental false: passed after final frontend changes
+git diff --check: passed
+Full Block 8 production build: passed in Supun's normal VS Code terminal
+  (user-supplied output), including compilation, lint/types, all 18 pages,
+  build traces and final optimization.
+```
+
+The wider backend suite ran successfully with Mockito 5.14.2 supplied explicitly as a test JVM javaagent, avoiding the earlier sandbox dynamic-attach problem. No production dependency/configuration workaround was added. Existing owner-service tests and the cache-test wiring were updated for the injected lock collaborator. Notification integration fakes support session locking. New chat checks use real Spring transactions, MVC and security with deterministic repositories; PostgreSQL behavior is checked separately below. Supun supplied successful Block 8 `npm.cmd run build` output on 4 December 2026 from the normal repository frontend folder using Next.js 15.5.29. Compilation, lint/type checks, page-data collection, all 18 pages, build traces and final optimization completed. This clears the earlier isolated agent-build Windows EPERM packaging blocker and verifies the final frontend changes. No build configuration workaround was introduced.
+
+### Live chat, encryption and locking checks
+
+Separate preview backend 8083/frontend 3003, with seeding disabled; normal VS Code 8080/3000 processes/configuration were not replaced. Synthetic test data only:
+
+- Before call-next, history is read-only and sends are rejected. Starting/calling the target appointment opens only that appointment's chat.
+- Native STOMP observers verified bidirectional saved messages, client reference echoes, typing only to the other participant, correlated blank/oversized errors and persistent authorized history. Unrelated patient/doctor, MANAGER and ADMIN REST history requests returned 403; existing access-policy tests cover subscribe/send/outbound privacy.
+- Browser SockJS walkthrough: the patient sent a message, saw pending change to a saved timestamp, and received doctor messages. Text containing `<b>plain text</b>` appeared literally. The doctor saw the same history and sent a browser reply.
+- An unsaved synthetic diagnosis survived switching Notes→Chat→Notes, a chat reply and the queue completion background refresh. It was not saved; leaving/signing out discarded it. The chat changed to read-only without reload after queue Complete, preserving all saved messages. The final external-close clinical guard was added after this walkthrough and passed TypeScript.
+- Both actual queue Complete and clinical End & Lock API operations rejected subsequent sends and retained readable history. The latter saved a synthetic diagnosis only in the new test consultation.
+- A separate JDBC transaction held the synthetic session's PostgreSQL row lock. Both a chat send and session cancellation remained blocked until release; after cancellation committed, another send was rejected. This checks actual shared-row serialization, not a general concurrency/load stress test. The completion paths also passed real service integration tests.
+- A raw JDBC read verified four first-appointment and one second-appointment stored message bodies were valid AES-256-GCM ciphertext, differed from plaintext and decrypted using the existing key. Credentials/ciphertext were not logged. A possible racing third message is not included in that count.
+- No browser console errors were captured. Logout removed private workspace data and the browser was left signed out. Typing expiry, reconnect draft preservation, stale reads, pagination and no automatic resend were covered by frontend tests; an actual transport restart with an active chat draft has not been performed in this block.
+
+Test session: `d2791032-a149-4cc6-89e9-f527946f6f9d`, Asanka ONLINE, 4 December 2026 at 23:30–23:59, capacity 3, eight minutes per patient, fee LKR 100. New bookings: Amaya #1 `9a183f44-871a-4b99-804d-9b896afac033`; Kamal #2 `9d55f096-3ae5-45cf-8101-7848e7b13763`; Dilani #3 `a24a8ce6-27f5-4cd0-988e-5050afb7adbc`. First two completed through different paths; the third and the session were cancelled. Test notifications were marked read. Audit-compatible synthetic appointments, consultation/messages and test diagnosis remain. Original demo bookings/clinical notes/messages were not modified, and no password changed.
+
+### Team handoff and remaining work
+
+Updated integration guide/map with the hook, component props, REST/STOMP payloads, composite cursor, confirmation semantics, mandatory lock order and clinical-draft preservation rules. Added a current-contract notice to `docs/websocket-security-contract.md`: its historical normal-JWT/passcode and session-scoped chat examples are superseded by the accepted ticket/appointment-scoped guide. Member 5 can keep using existing authorized session operations; new lifecycle mutations must acquire the shared lock before state reads. No reception business feature or clinical role permission was added.
+
+Remaining: hosted HTTPS/wss deployment verification. No migration, durable outbox, exactly-once sending, attachment/video support, push or deployment is included. Optional home-page cosmetics remain outside Member 4 scope. There are no separately preserved unfinished chat files left to exclude from Block 8: all revised chat files belong to its accepted commit scope.
+
+### Approved Block 8 commit split
+
+Supun approved these four separate local commits on `Supun-Jayawardana` after reviewing their titles/descriptions:
+
+| Order | Commit | Scope |
+| --- | --- | --- |
+| 1 | `3aeeb6f` — `feat(chat): add private consultation messaging and lifecycle locking` | Backend chat endpoints, encrypted persistence/history, private events, shared locks, owner-service integrations and tests |
+| 2 | `f03a5ed` — `feat(chat): add reusable frontend chat state and components` | Shared contracts/store/hook, reusable UI/styles, exports and 16 chat tests |
+| 3 | `84791d6` — `feat(ui): connect consultation chat and preserve clinical drafts` | Patient chat entries, doctor Notes/Chat views and external-close clinical write guards |
+| 4 | This documentation commit — `docs(realtime): document Block 8 chat delivery and lifecycle contracts` | Tracker, integration guide/map and current-contract notice |
+
+The backend commit contains the same complete backend source that passed all 163 tests; no application code was changed during commit preparation. The second staged snapshot was exported independently before the screen integrations and passed all 76 frontend tests and TypeScript checks. The third staged snapshot passed TypeScript with the patient/doctor integrations. Supun's successful final production build and the live checks above apply to the complete accepted implementation. The documentation commit records these checkpoints and changes documentation only. No push or main/test branch mutation is included.
 
 ## Blocks 1–4 commit checkpoint
 
