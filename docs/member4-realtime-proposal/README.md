@@ -12,6 +12,10 @@ Supun Jayawardana proposes the following UI additions for Criteria F: secure Web
 | Hosted release branch | `main` |
 | Reviewed code baseline | `2082969` |
 
+## Implementation tracking
+
+[Member 4 implementation tracker](member4-implementation-tracker.md) records accepted changes, their purpose, affected files and verification results.
+
 ## Five proposals within Member 4 scope
 
 | Proposal | Member 4 additions | Requirement |
