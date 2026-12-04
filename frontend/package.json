@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test:realtime": "node --test tests/realtime.test.cjs"
   },
   "dependencies": {
     "@stomp/stompjs": "^7.5.0",

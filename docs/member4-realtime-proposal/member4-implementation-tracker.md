@@ -18,6 +18,7 @@ Work stays on `Supun-Jayawardana`, synchronized with `origin/test`. Implementati
 | 2 WebSocket ticket service | 4 December 2026 | Focused verification passed (8 tests) | Keep the normal login JWT protected in its HttpOnly cookie and provide a short-lived, purpose-specific connection ticket |
 | 3 WebSocket ticket HTTP endpoint | 4 December 2026 | Implemented; 13 endpoint tests passed, plus 8 service regression tests | Allow the existing authenticated frontend proxy to request a ticket without exposing the normal login token |
 | 4 WebSocket access policy and shared chat ownership | 4 December 2026 | Implemented; 30 new checks and 21 prior checks passed (51 total) | Enforce connection identity, destination permissions and ongoing private-delivery checks without coupling security to chat delivery |
+| 5 Frontend connection provider and session lifecycle | 4 December 2026 | Implemented; 35 frontend tests, TypeScript, live STOMP checks and full production build passed; approved for local commit | Share one connection per browser tab and handle ticket refresh, reconnect, account changes and logout cleanup |
 
 ## Block 1 Frontend messaging dependencies
 
@@ -141,6 +142,66 @@ Used the workspace portable Maven and cached dependency repository. A test-fixtu
 
 Impact and verification boundary: the new ownership service reuses existing repository queries; no schema, seed data, booking rules, clinical editor, frontend page or login implementation was changed. Tests use in-memory repositories and an isolated Spring messaging context. They do not establish full application startup against PostgreSQL, browser SockJS/STOMP connectivity, the HTTP security filter chain, origin enforcement over a network connection or hosted `wss://`. Chat start/end rules, encryption/persistence, notification generation, public payload review and visible UI remain later blocks. No commit, push or deployment was performed.
 
+## Block 5 Frontend connection provider and session lifecycle
+
+Accepted by Supun on 4 December 2026, including logout, successful password-change refresh and cross-tab logout. Supun subsequently required committing Blocks 1–4 before starting this block. That checkpoint was created first as `b4ded88`. After reviewing the Block 5 commit proposal, Supun supplied its seven-bullet description for the local commit titled `feat(realtime): add shared frontend connection provider`.
+
+Affected files:
+
+- `frontend/src/types/realtime.ts` (new): connection-state, session and ticket types.
+- `frontend/src/lib/realtimeClient.ts` (new): browser-only SockJS setup, endpoint validation, ticket request, session lookup and a React-independent connection lifecycle class.
+- `frontend/src/lib/realtimeLogout.ts` (new): credential-free logout signals over BroadcastChannel, with a storage-event fallback.
+- `frontend/src/components/realtime/RealtimeProvider.tsx` (new): React context, shared connection, route/focus checks and subscription hook.
+- `frontend/src/app/layout.tsx`: mount the client provider around the existing header and children; keep the layout as a server component.
+- `frontend/src/components/LogoutButton.tsx`: stop local delivery/reconnection before the existing logout request and announce logout to other tabs afterward.
+- `frontend/src/app/(public)/change-password/page.tsx`: refresh connection eligibility after an HTTP 204 password-change response.
+- `frontend/.env.example`: document `NEXT_PUBLIC_WS_URL=http://localhost:8080/ws`. No existing secret or local environment value was changed.
+- `frontend/package.json`: add `test:realtime` using Node's built-in test runner. No additional dependency was installed for this block.
+- `frontend/tests/realtime.test.cjs` (new): 35 focused tests. Uses existing TypeScript to compile tested modules in memory; separate `tsc` checks types.
+- This tracker: implementation reasons, integration impact and verification boundaries.
+
+Why: appointment screens, notifications and chat need a shared live transport. A separate connection per card/component would duplicate connections and subscriptions. Session transitions must stop the previous identity's private delivery and prevent late asynchronous requests from restarting an old connection.
+
+Implemented behavior:
+
+1. SockJS is imported only during browser initialization. The provider's construction does not start network activity during server rendering.
+2. Signed-in clients request tickets through the existing `POST /api/proxy/realtime/ticket`. Every authenticated reconnect requests a fresh ticket. Credentials remain in memory and STOMP CONNECT headers; frame debugging is disabled. The normal login JWT remains in its HttpOnly cookie.
+3. Anonymous connections use no ticket and attach public subscriptions only. Accounts requiring a password change remain disconnected until session eligibility is refreshed.
+4. A five-second retry delay, ten-second connection timeout and ten-second incoming/outgoing heartbeats handle connection availability. Authentication/configuration failures stop retries; temporary failures retry after checking the current session.
+5. Navigation and focus checks reuse the same active connection when identity is unchanged. Identity/eligibility changes clear old subscriptions. Generation checks prevent stale profile, factory, ticket, shutdown and message callbacks from affecting a newer connection.
+6. A per-destination registry shares broker subscriptions, restores current subscriptions after reconnect, bounds subscription count at 128, and unsubscribes when the last listener leaves. Stable provider action functions avoid re-subscribing on every status change. The hook also re-registers mounted listeners after identity transitions.
+7. Publishing accepts only chat/send and chat/typing paths, requires an authenticated connected session and checks login expiry. Disconnected messages are not buffered. A `true` result means transport submission, not database persistence.
+8. Logout pauses reconnect, clears listener/credential state and closes the transport. Other tabs receive only a logout signal, not a token/profile. Original login expiry also disconnects; synchronous send/receive checks cover browser timer delays. The existing logout endpoint clears cookies and does not implement server-side JWT revocation.
+9. The context exposes connection status, user identity, subscription/publish operations and session refresh/disconnect. There are no new visible queue/notification/chat UI components in this block.
+10. Endpoint validation allows development localhost defaults but requires explicit hosted configuration, rejects URL credentials/query parameters and mixed HTTP content on HTTPS pages. Hosted HTTPS SockJS/WebSocket behavior still needs deployment verification.
+
+Verification on 4 December 2026:
+
+```text
+npm run test:realtime
+35 tests passed; 0 failed, skipped or cancelled
+
+node_modules/.bin/tsc --noEmit --incremental false
+Passed
+
+Local frontend / and backend /api/health
+Both HTTP 200 after granting localhost socket permission
+
+Live RealtimeConnection using the existing Next.js cookie proxy and backend STOMP endpoint
+Authenticated STOMP connection: PASS; fresh ticket requests: 1
+Anonymous STOMP connection: PASS; ticket requests: 0
+```
+
+Live connection verification used the same connection lifecycle class with a native Node WebSocket transport against `/ws/websocket`; it does not replace a browser SockJS transport inspection. A browser walkthrough using the seeded Amaya account successfully logged in, loaded the patient dashboard and logged out to the login page, with no captured console errors/warnings. The browser was left signed out. No actual password was changed. Eligibility refresh and cross-tab connection shutdown were covered by automated tests, not a live password reset or a manual two-tab walkthrough.
+
+Tests cover fresh reconnect tickets, anonymous/blocked accounts, connection reuse, shared subscriptions and cleanup, identity transitions, allowed publishing, malformed messages, subscription limits, expiry, HTTP/auth errors, stale asynchronous responses, stale socket callbacks, simulated Strict Mode cleanup/restart, BroadcastChannel and storage fallback, and cross-tab shutdown of an active connection. React Strict Mode itself was not mounted by the Node tests.
+
+Production-build result: **passed**, based on Supun's VS Code terminal output supplied on 4 December 2026. Running `npm.cmd run build` from the repository's `frontend` folder with Next.js 15.5.29 completed compilation, lint/type checks, page-data collection, generation of all 18 pages, build-trace collection and final optimization. This user-supplied full-build evidence clears the earlier Windows `EPERM` verification blocker. No source/configuration workaround was introduced.
+
+Existing UI finding: `SiteHeader` fetches its account profile only on mount, so the displayed account/navigation can stay stale after client-side login/logout until a reload. This behavior predates Block 5; changing the shared header should be explained and accepted in the later UI integration block. The provider's own identity and connection state update independently.
+
+Impact: the root layout gains a client wrapper and two existing flows gain lifecycle calls. Login/cookie implementation, booking, clinical notes, seed data, database schema and backend draft functionality are unchanged by Block 5. Remaining work includes explicit browser SockJS/reconnect inspection, visible connection indicators, initial-data reload after reconnect, event/payload integration and hosted `wss://`. The Block 5 local commit includes its frontend changes and this tracker update; backend drafts are excluded. No push or deployment is included.
+
 ## Remaining draft files and future review
 
 Some initial backend drafts were added before the learning/acceptance workflow was clarified. They are uncommitted and are not counted as completed or accepted features. They remain subject to explanation, revision and acceptance in later blocks:
@@ -153,13 +214,13 @@ Some initial backend drafts were added before the learning/acceptance workflow w
 - `RealtimeEventListener.java`: delivery after business transactions commit.
 - `ChatMessageRepository.java` and `AppNotificationRepository.java`: history and user-owned notification queries.
 
-The frontend connection provider, live-screen integration, accepted UI, end-to-end security checks and hosted `wss://` verification are not yet complete. No database migration, application-data change, commit, push or deployment is part of Blocks 1 through 4.
+Live-screen integration, accepted UI, complete end-to-end security checks and hosted `wss://` verification remain incomplete. No database migration, application-data change, push or deployment was performed for Blocks 1–5. The local Blocks 1–4 commit checkpoint is recorded below.
 
 ## Blocks 1–4 commit checkpoint
 
 On 4 December 2026, Supun requested that Blocks 1–4 be committed before starting Block 5 and supplied the commit description. A separate snapshot of the approved code passed all 51 focused tests. The commit contains the ticket endpoint and shared chat-authorization foundation only; other controller endpoints, chat delivery, notification generation and repository-query drafts remain outside it. Constructor dependencies in the committed controller/chat service and their tests are limited to the accepted functionality. The working tree preserves the fuller drafts for later review.
 
-Commit title: `feat(realtime): add Member 4 connection security foundation`. This is a local branch checkpoint; no push or deployment is included. Block 5 has not started at this checkpoint.
+Commit: `b4ded88` — `feat(realtime): add Member 4 connection security foundation`. This is a local branch checkpoint; no push or deployment is included. Block 5 had not started at that checkpoint.
 
 ## Future entry format
 
