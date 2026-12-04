@@ -18,7 +18,8 @@ Work stays on `Supun-Jayawardana`, synchronized with `origin/test`. Implementati
 | 2 WebSocket ticket service | 4 December 2026 | Focused verification passed (8 tests) | Keep the normal login JWT protected in its HttpOnly cookie and provide a short-lived, purpose-specific connection ticket |
 | 3 WebSocket ticket HTTP endpoint | 4 December 2026 | Implemented; 13 endpoint tests passed, plus 8 service regression tests | Allow the existing authenticated frontend proxy to request a ticket without exposing the normal login token |
 | 4 WebSocket access policy and shared chat ownership | 4 December 2026 | Implemented; 30 new checks and 21 prior checks passed (51 total) | Enforce connection identity, destination permissions and ongoing private-delivery checks without coupling security to chat delivery |
-| 5 Frontend connection provider and session lifecycle | 4 December 2026 | Implemented; 35 frontend tests, TypeScript, live STOMP checks and full production build passed; approved for local commit | Share one connection per browser tab and handle ticket refresh, reconnect, account changes and logout cleanup |
+| 5 Frontend connection provider and session lifecycle | 4 December 2026 | Committed as `572295d`; 35 frontend tests, TypeScript, live STOMP checks and full production build passed | Share one connection per browser tab and handle ticket refresh, reconnect, account changes and logout cleanup |
+| 6 Live queues, remaining numbers and team integration | 4 December 2026 | Delivered through the approved four-commit split below; 63 backend and 44 frontend tests, TypeScript, live checks and full production build passed | Connect safe committed session updates to patient, search, doctor and manager views and provide a reusable foundation for the team |
 
 ## Block 1 Frontend messaging dependencies
 
@@ -202,25 +203,83 @@ Existing UI finding: `SiteHeader` fetches its account profile only on mount, so 
 
 Impact: the root layout gains a client wrapper and two existing flows gain lifecycle calls. Login/cookie implementation, booking, clinical notes, seed data, database schema and backend draft functionality are unchanged by Block 5. Remaining work includes explicit browser SockJS/reconnect inspection, visible connection indicators, initial-data reload after reconnect, event/payload integration and hosted `wss://`. The Block 5 local commit includes its frontend changes and this tracker update; backend drafts are excluded. No push or deployment is included.
 
+## Block 6 Live queues, remaining slots and reusable team foundation
+
+Accepted by Supun on 4 December 2026, including the operational monitor, appointment `sessionId` and cache fix. Supun additionally requested that Member 5 and other members can reuse the foundation and easily identify Member 4 edits inside their existing work.
+
+### What changed and why
+
+- `RealtimeModels.java`: accepted the public `SessionUpdate` and protected `MonitorSession` records. Public updates contain only session ID, serving number, remaining issued numbers, delay, status and timestamp. Explicit null inclusion preserves `nowServing: null` despite the application's global `non_null` setting; timestamp is an ISO string. A browser check found the missing-null-field issue and a regression test now covers it.
+- `RealtimeService.java`: snapshot and operational-monitor read models. Remaining numbers match existing booking allocation (`maxPatients - highestIssued`, zero for completed/cancelled sessions); cancelled numbers are not recycled. Physical waiting counts ARRIVED, online waiting counts BOOKED. After-commit snapshots use a fresh read transaction.
+- `RealtimeEventListener.java`: broadcast queue/slot snapshots only after existing queue/session transactions commit. No broadcast on rollback/outside a transaction. Post-commit transport failures are logged without reporting the successful business mutation as failed. Earlier unapproved notification/chat branches were removed from this active listener; the original drafts were preserved outside the repository for later review.
+- `RealtimeSessionEvents.java` (new): transaction-required refresh bridge for new reception/Member 5 workflows. It reuses the same after-commit delivery; new features do not need to create a broker/client or invent another public payload.
+- `RealtimeController.java`: accepted public no-store snapshot and MANAGER/ADMIN monitor endpoints alongside the existing ticket endpoint. Earlier unapproved notification/history routes were kept outside this block and preserved in the draft backup.
+- `RealtimeAccessPolicy.java`: make DISCONNECT cleanup idempotent when a transport-disconnect event already removed the connection. Real network testing exposed duplicate teardown frames; application-data authorization remains unchanged.
+- `PatientAppointmentResponse.java` / `AppointmentService.java` / `frontend/src/types/portal.ts`: additive session ID and mapping for the correct session topic. Existing booking locks, deadlines, numbering and cancellation rules remain intact. The dashboard now uses the shared appointment response type instead of its mismatched duplicate.
+- `frontend/src/lib/proxyCache.ts` (new) and proxy `route.ts`: use no-store for live snapshots and public session availability lists, retaining catalog caching for doctors/specialisations.
+- `frontend/src/lib/liveSession.ts` (new): validated safe message shape, topic builder, coalesced/abortable refresh queue and terminal-visit presentation. Events received during an in-flight read guarantee a follow-up read; stale callbacks cannot overwrite a new resource.
+- `frontend/src/components/realtime/useSessionRefresh.ts` and `useLiveSession.ts` (new): shared resource refresh and snapshot hooks. Initial reads, validated matching events and reconnects reload REST data. Resource/account changes abort old requests. Stable reusable exports are collected in `index.ts`.
+- `LiveQueueIndicator.tsx`, `ConnectionIndicator.tsx`, `OperationalQueueMonitor.tsx` and `realtime.module.css` (new): scoped modern queue cards, truthful connection/sync status and an embeddable date-filtered monitor. Completed/cancelled/no-show visits do not show an active serving indicator. The monitor accepts a controlled date, title and session-selection callback for Member 5's layouts.
+- Patient dashboard, My Appointments, PublicDoctorSearch and DoctorCockpit: small marked integration blocks for live refresh. Search keeps submitted filters, reason text and booking results; late availability responses are guarded. Doctor background reads preserve the selected appointment and keep the clinical editor mounted. Private view data is cleared when the provider reports sign-out.
+- `frontend/src/app/manager/page.tsx`: embed the monitor below the existing Member 5 placeholder. Reception, account management, notices and reports remain Member 5 work.
+- Root layout: add an integration marker identifying the already-existing single shared provider.
+
+### Team handoff
+
+See [integration-guide.md](integration-guide.md) for public imports, component props, hook examples, backend transaction usage, destinations, payloads, caching and extension constraints. See [integration-map.md](integration-map.md) for the owner-file-by-file insertion map. Existing files have short `Member 4 integration` comments at primary insertion points. Other members should use `@/components/realtime`, `@/types/realtime` and `RealtimeSessionEvents`, rather than copying connection code. No message was sent to teammates and no hosting/main-branch change was made.
+
+### Verification
+
+```text
+Focused backend realtime tests: 63 passed (51 previous + 12 session integration tests)
+Frontend npm run test:realtime: 44 passed (35 previous + 9 live-data tests)
+TypeScript --noEmit --incremental false: passed
+Production build: passed in Supun's VS Code terminal (user-supplied output), including all 18 pages, traces and final optimization
+```
+
+Backend checks use real Spring transaction synchronization, MVC and method security with in-memory repositories: safe shape/null serialization, numbering, closed sessions, manager authorization, date filtering, waiting counts, existing events, Member 5 mandatory transaction bridge, rollback suppression and post-commit failure handling. They do not replace a PostgreSQL concurrency stress test.
+
+Build result: Supun supplied successful `npm.cmd run build` output from the normal repository frontend folder on 4 December 2026. Next.js 15.5.29 completed compilation, lint/type checking, page-data collection, all 18 pages, build traces and final optimization. This user-supplied terminal evidence clears the earlier agent-environment Windows EPERM packaging blocker. No source/configuration workaround was introduced.
+
+Live local checks ran a separate backend on 8081 (demo seeding disabled) and a matching isolated frontend preview on 3001. Normal 8080/3000 processes/configuration were not replaced. Actual PostgreSQL-backed REST operations and STOMP observers verified booking broadcasts, no-reuse capacity after cancellation, correct session IDs, no-store responses, customer denial on the manager endpoint, and isolation from an unrelated session topic.
+
+Browser checks: Amaya's already-open card changed from not-started to Now Serving #1 / IN CONSULTATION after a doctor API call without reloading. Original other-session cards retained their correct states. The manager monitor changed the synthetic session to COMPLETED / zero waiting / zero numbers without reloading. A synthetic unsaved diagnosis value survived a same-session background event in the doctor workspace, then was discarded by navigation without saving. Connection recovery after the preview backend restart reloaded the previously missing not-started queue state. No browser console errors were captured during these checks. Existing header account-label staleness remains the separately recorded UI issue.
+
+Test data: one separate synthetic ONLINE session for Dr. Asanka at 22:00–22:30 on 4 December 2026, capacity 3, fee LKR 100, session ID `8d5be72a-41c1-44b4-a1db-c496185627f8`. One new demo booking was completed, another cancelled, and the session ended. Those audit-compatible test rows remain; original demo appointments and saved clinical notes were not changed. No actual clinical draft was saved. The browser was left signed out.
+
+Remaining scope: targeted notifications, consultation chat lifecycle/UI, optional homepage cosmetics, shared-header profile refresh, and hosted wss verification are later blocks. Supun approved splitting Block 6 into four focused local commits rather than one. No push or deployment is included.
+
+### Approved Block 6 commit split
+
+| Order | Commit | Scope |
+| --- | --- | --- |
+| 1 | `7a1eec1` — `feat(realtime): add committed session updates and monitoring APIs` | Backend snapshots/events, monitor endpoint, session IDs, shared refresh bridge, teardown fix and backend tests |
+| 2 | `cf44327` — `feat(realtime): add reusable live data hooks and components` | Shared frontend types, hooks, widgets, cache fix and tests |
+| 3 | `0f96dea` — `feat(ui): connect patient doctor and manager screens to live updates` | Five existing screen integrations |
+| 4 | This documentation commit — `docs(realtime): document team integration and Block 6 delivery` | Team guide, file map, source integration comments and tracker |
+
+Each scoped snapshot was checked for dependencies: commit 1 passed all 63 focused backend tests and frontend TypeScript checks without the unfinished chat/notification models or services; commit 2 passed all 44 frontend tests and TypeScript checks before any screen integration; commit 3 passed TypeScript checks with the integrated screens. The fourth commit adds documentation and comments only. The prior live checks and Supun's successful production build apply to the complete accepted implementation. Unaccepted backend drafts remain outside all four commits.
+
 ## Remaining draft files and future review
 
 Some initial backend drafts were added before the learning/acceptance workflow was clarified. They are uncommitted and are not counted as completed or accepted features. They remain subject to explanation, revision and acceptance in later blocks:
 
-- `RealtimeModels.java`: safe transport response/request shapes.
-- `RealtimeController.java`: notification, snapshot, monitor and history HTTP endpoints; only the ticket method is accepted and tested under Block 3.
+- `RealtimeModels.java`: notification/chat shapes remain drafts; public session and operational monitor records are accepted under Block 6.
+- Notification/history controller branches and notification-service methods: preserved from the earlier mixed draft outside the active Block 6 code, for later review. Ticket, snapshot and monitor endpoints are accepted.
 - `ChatMessagingController.java`: STOMP chat and typing entry points.
 - `ChatService.java`: lifecycle, encrypted persistence, history, typing and private message delivery. Shared ownership checks are accepted under Block 4.
-- `RealtimeService.java`: safe session snapshots, operational monitor and notification access.
-- `RealtimeEventListener.java`: delivery after business transactions commit.
+- Notification creation/private delivery and chat state event handlers: later blocks. Safe snapshot/monitor reads and queue/slot broadcasts are accepted under Block 6.
 - `ChatMessageRepository.java` and `AppNotificationRepository.java`: history and user-owned notification queries.
 
-Live-screen integration, accepted UI, complete end-to-end security checks and hosted `wss://` verification remain incomplete. No database migration, application-data change, push or deployment was performed for Blocks 1–5. The local Blocks 1–4 commit checkpoint is recorded below.
+Queue/slot screen integration is implemented under Block 6. Notification/chat UI, complete end-to-end security checks and hosted `wss://` verification remain incomplete. No database migration, push or deployment was performed for Blocks 1–6; Block 6's synthetic test-data changes are explicitly recorded above. The local commit checkpoints are recorded below.
 
 ## Blocks 1–4 commit checkpoint
 
 On 4 December 2026, Supun requested that Blocks 1–4 be committed before starting Block 5 and supplied the commit description. A separate snapshot of the approved code passed all 51 focused tests. The commit contains the ticket endpoint and shared chat-authorization foundation only; other controller endpoints, chat delivery, notification generation and repository-query drafts remain outside it. Constructor dependencies in the committed controller/chat service and their tests are limited to the accepted functionality. The working tree preserves the fuller drafts for later review.
 
 Commit: `b4ded88` — `feat(realtime): add Member 4 connection security foundation`. This is a local branch checkpoint; no push or deployment is included. Block 5 had not started at that checkpoint.
+
+Block 5 checkpoint: `572295d` — `feat(realtime): add shared frontend connection provider`, using Supun's seven-bullet description. Block 6's approved four-commit delivery is recorded above.
 
 ## Future entry format
 

@@ -13,6 +13,7 @@ export function LogoutButton() {
   async function handleLogout() {
     setPending(true);
     try {
+      // Member 4 integration: stop private delivery before clearing the login cookie.
       await disconnect();
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {

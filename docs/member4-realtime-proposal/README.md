@@ -16,6 +16,8 @@ Supun Jayawardana proposes the following UI additions for Criteria F: secure Web
 
 [Member 4 implementation tracker](member4-implementation-tracker.md) records accepted changes, their purpose, affected files and verification results.
 
+[Team integration guide](integration-guide.md) explains shared hooks, components and the backend refresh bridge. [Integration map](integration-map.md) identifies the Member 4 changes inside existing member-owned files.
+
 ## Five proposals within Member 4 scope
 
 | Proposal | Member 4 additions | Requirement |

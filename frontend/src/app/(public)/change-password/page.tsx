@@ -43,6 +43,7 @@ export default function ChangePasswordPage() {
       if (response.status === 204) {
         setSuccess(true);
         (event.target as HTMLFormElement).reset();
+        // Member 4 integration: a successful password change may unlock connection eligibility.
         await refreshSession();
         return;
       }
