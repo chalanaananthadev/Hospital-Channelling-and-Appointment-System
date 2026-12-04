@@ -42,3 +42,16 @@ Use this map when another member edits an existing screen or service. Source mar
 - Proxy `route.ts`: bodyless upstream responses retain a null body, required by mark-read's HTTP 204.
 
 Notifications are accepted under Block 7. Chat drafts were revised and implemented under accepted Block 8, delivered in four approved local commits recorded in the tracker. The doctor workspace now wraps the mounted ConsultationPad with Notes/Chat controls. Patient cards have an online-only chat entry and an open-chat card spans the grid width. Manager session mutations also acquire the shared session lock before state reads. No Member 5 reception business logic is implemented or replaced by these blocks.
+
+## Block 9 configuration and verification tooling
+
+| File | Member 4 preparation | Preserve when editing |
+| --- | --- | --- |
+| `frontend/Dockerfile` | Builder ARG/ENV for NEXT_PUBLIC_WS_URL before next build; reject missing argument | Public browser endpoint is a build-time value; keep secrets out of build arguments |
+| `docker-compose.yml` | Pass local-default/explicit browser endpoint into frontend build | Browser localhost address differs from container REST API_URL; rebuild after changes |
+| `frontend/.env.example` | Local npm values and hosted/Docker configuration comments | Preserve both modes and existing cookie security behavior |
+| `.github/workflows/ci.yml` | Add test/Supun branch coverage, locked frontend install, realtime/tool tests and build-only endpoint | Keep existing branch triggers/backend tests; no deployment or production credentials |
+| `scripts/member4/verify-hosted-realtime.mjs` | Public preflight and optional native upgrade probe | No login/tickets/messages; HTTPS default, explicit loopback HTTP; never claim full hosted verification |
+| `scripts/member4/verify-hosted-realtime.test.mjs` | Deterministic local HTTP/upgrade fixtures and URL/security validation | Tests must not contact hosted systems or require credentials |
+
+Full hosted verification is a separate reviewed execution stage. Use the [runbook](hosted-wss-verification.md) rather than weakening origin/cookie/TLS restrictions to make a check pass.

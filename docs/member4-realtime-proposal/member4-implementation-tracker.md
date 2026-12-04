@@ -391,6 +391,51 @@ Supun approved these four separate local commits on `Supun-Jayawardana` after re
 
 The backend commit contains the same complete backend source that passed all 163 tests; no application code was changed during commit preparation. The second staged snapshot was exported independently before the screen integrations and passed all 76 frontend tests and TypeScript checks. The third staged snapshot passed TypeScript with the patient/doctor integrations. Supun's successful final production build and the live checks above apply to the complete accepted implementation. The documentation commit records these checkpoints and changes documentation only. No push or main/test branch mutation is included.
 
+## Block 9 Local/hosted configuration and verification preparation
+
+Accepted by Supun on 4 December 2026: prepare configuration, Docker changes, CI checks and verification script, then update the tracker, with **no push or deployment until review**. Supun additionally required support for both local development and hosting, then reviewed and approved the four local commits below. Main/test branches and hosting settings were not changed.
+
+### What changed and why
+
+- `frontend/Dockerfile`: add builder-stage ARG/ENV for NEXT_PUBLIC_WS_URL before the production build and require a nonempty argument. Next.js embeds this public value in browser code at build time; setting it only on the running container is too late.
+- `docker-compose.yml`: pass NEXT_PUBLIC_WS_URL into the frontend build, defaulting to `http://localhost:8080/ws`. Local browser requests use localhost while container REST defaults to `http://backend:8080`. Document overriding an existing root API_URL setting when using Compose. Hosted builds explicitly supply an HTTPS `/ws` URL. No services/volumes were started or changed.
+- `frontend/.env.example`: retain local npm development values and add hosted/build-time/Docker explanations. No real environment file, credential or encryption key was changed. Existing production Secure/HttpOnly cookie behavior and exact-origin backend restrictions remain intact.
+- `.github/workflows/ci.yml`: preserve existing triggers and add test/Supun-Jayawardana push/PR coverage; use npm ci with lockfile-based caching, run 76 frontend realtime tests and the standalone preflight tests, then build with a clearly labelled public HTTPS CI placeholder. Backend Maven test job remains. Workflow permissions are contents:read; no deployment step was added.
+- `scripts/member4/verify-hosted-realtime.mjs` (new): Node 22, dependency-free public preflight. Check frontend HTTP 200, MediChannel health, SockJS discovery/exact CORS origin and optional native `/ws/websocket` upgrade including the accept hash. Use the supplied browser Origin and close the temporary socket without STOMP/authentication. Bound JSON size, timeout requests, reject redirects as successful results, reject credentials/query strings/fragments, require HTTPS by default, and allow HTTP only with an explicit flag for loopback addresses. Reject globally disabled TLS verification for HTTPS checks.
+- The JSON report distinguishes publicPreflightPassed, secureUpgradeVerified and fullHostedVerificationPassed (always false). An HTTP local upgrade cannot count as secure hosted evidence. The script neither logs in nor requests tickets, subscribes, sends messages or modifies data; it accepts no credentials.
+- `scripts/member4/verify-hosted-realtime.test.mjs` (new): local fixtures cover parsing/local-hosted separation, disabled TLS, safe URL inputs, malformed/oversized bodies, redirect handling, exact origin, fallback-vs-WebSocket distinction, valid/invalid/rejected upgrades and deadlines. No external host or real account is used.
+- New [hosted-wss-verification.md](hosted-wss-verification.md): local npm/Compose/hosted environment matrix, build commands, public preflight usage/results, CI behavior and the separate pending hosted browser/security checklist. README, integration guide and map link/explain this preparation for other members.
+
+### Verification
+
+```text
+Standalone verification-tool tests: 15 passed; 0 failed/skipped
+Existing frontend npm run test:realtime: 76 passed; 0 failed/skipped
+Actual local preview public preflight (3003/8083): all four checks passed,
+  including a valid HTTP 101 WebSocket upgrade with the exact frontend Origin.
+  secureUpgradeVerified=false; fullHostedVerificationPassed=false (correct for this local probe).
+Docker image build / Compose runtime: not run; Docker CLI unavailable here.
+GitHub Actions execution of edited workflow: pending; no changes pushed.
+Hosted HTTPS/wss and authenticated browser verification: pending review/test deployment.
+```
+
+The application source and backend security/business behavior are unchanged by Block 9. The earlier Block 8 full build/backend tests are recorded above; they are not container/hosted/CI verification evidence for these configuration edits. Dockerfile, Compose and workflow edits were inspected locally, but no container execution or remote CI pass is claimed. Local npm HTTP connectivity was exercised against the already-running separate preview, not the user's normal VS Code processes. Local Compose runs production-mode frontend code with existing Secure cookies; browser login/container behavior still needs a Docker runtime check.
+
+Remaining for review: staged deployment URLs/commit IDs, host build/runtime variables and single backend instance; then public HTTPS preflight and actual browser wss/101/STOMP/authentication/private delivery/reconnect/logout checks with synthetic test data. Record evidence without tickets, cookies, clinical bodies or raw unredacted HAR files. Hosted verification remains incomplete. No push, merge, deployment, credential rotation, database migration or hosted test-data mutation was performed in this block.
+
+### Approved Block 9 commit split
+
+Supun reviewed the titles/descriptions and approved these four separate local commits on `Supun-Jayawardana`, explicitly retaining the no-push/no-deployment boundary:
+
+| Order | Commit | Scope |
+| --- | --- | --- |
+| 1 | `466d954` — `build(frontend): configure realtime endpoints for local and hosted builds` | Docker build argument, Compose localhost default and environment examples |
+| 2 | `0a6ebf7` — `feat(tooling): add local and hosted realtime connectivity checks` | Standalone public preflight and 15 tests |
+| 3 | `62426e6` — `ci: validate realtime features and verification tooling` | Branch coverage, locked install/cache, realtime/tool checks and build-only endpoint |
+| 4 | This documentation commit — `docs(realtime): document Block 9 configuration and verification preparation` | Runbook, tracker, README and integration guide/map |
+
+Each staged scope passed git diff --cached --check. The dependency-free tool's 15 tests passed again before commit 2. Commit 3 follows commit 2 so its referenced tool/test files already exist. The existing 76 frontend test pass and actual local preflight evidence remain recorded above; application source was not changed during commit preparation. Docker execution and remote CI/hosted verification are still pending, not claimed as passed by these commits. No push, main/test update or deployment is included.
+
 ## Blocks 1–4 commit checkpoint
 
 On 4 December 2026, Supun requested that Blocks 1–4 be committed before starting Block 5 and supplied the commit description. A separate snapshot of the approved code passed all 51 focused tests. The commit contains the ticket endpoint and shared chat-authorization foundation only; other controller endpoints, chat delivery, notification generation and repository-query drafts remain outside it. Constructor dependencies in the committed controller/chat service and their tests are limited to the accepted functionality. The working tree preserves the fuller drafts for later review.

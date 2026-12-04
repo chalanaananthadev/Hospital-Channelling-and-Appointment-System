@@ -219,3 +219,9 @@ Both queue Complete and clinical End & Lock retain their original business valid
 DoctorCockpit keeps ConsultationPad mounted while switching Notes/Chat and hides its wrapper with scoped CSS. Keep that structure: conditional rendering of the pad would discard unsaved clinical state. Background updates must not force a reload of the same clinical record. ConsultationPad disables writes on an externally closed appointment while retaining local unsaved text; it does not save it implicitly. Changing appointment or leaving/signing out still ends that editor view.
 
 Block 8's full production build passed in Supun's normal VS Code terminal (user-supplied output, 4 December 2026). Hosted wss verification remains pending. Optional home cosmetics remain outside Member 4 scope.
+
+## Local and hosted configuration preparation (Block 9)
+
+See the [verification runbook](hosted-wss-verification.md) for the environment matrix and commands. Local npm and Compose retain `http://localhost:8080/ws`; hosted builds supply their backend's HTTPS `/ws` address. Docker Compose passes the browser endpoint as a build argument, while the frontend container's REST API_URL uses its separately reachable backend address. Direct Docker builds must explicitly supply NEXT_PUBLIC_WS_URL; a new image is required when that public value changes.
+
+The standalone `scripts/member4/verify-hosted-realtime.mjs` supports HTTPS by default and explicit loopback-only local HTTP checks. It performs public connectivity checks and an optional native upgrade, with no authentication or data mutation. Its report always leaves fullHostedVerificationPassed false. The prepared CI additions run realtime/tool tests and a build; they do not deploy. Actual hosted browser WSS/STOMP/private-feature verification remains pending review.

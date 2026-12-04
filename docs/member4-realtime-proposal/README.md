@@ -18,6 +18,8 @@ Supun Jayawardana proposes the following UI additions for Criteria F: secure Web
 
 [Team integration guide](integration-guide.md) explains shared hooks, components and the backend refresh bridge. [Integration map](integration-map.md) identifies the Member 4 changes inside existing member-owned files.
 
+[Local and hosted WSS verification runbook](hosted-wss-verification.md) documents the prepared Block 9 Docker/build settings, public preflight script and the hosted checks still pending review. Preparation does not indicate a deployment or hosted verification pass.
+
 ## Five proposals within Member 4 scope
 
 | Proposal | Member 4 additions | Requirement |
