@@ -296,6 +296,8 @@ public class ChannelSessionService {
             );
         }
 
+        // Member 4 integration: same-value updates refresh views without repeating private delay alerts.
+        boolean delayChanged = session.getDelayMinutes() != request.delayMinutes();
         session.setDelayMinutes(request.delayMinutes());
         ChannelSession saved = sessionRepository.save(session);
 
@@ -304,7 +306,7 @@ public class ChannelSessionService {
 
         eventPublisher.publishEvent(new SessionChangedEvent(
                 saved.getId(),
-                SessionChangedEvent.ChangeType.DELAYED,
+                delayChanged ? SessionChangedEvent.ChangeType.DELAYED : SessionChangedEvent.ChangeType.UPDATED,
                 saved.getStatus(),
                 saved.getDelayMinutes(),
                 response.numbersLeft(),
@@ -341,9 +343,7 @@ public class ChannelSessionService {
                 appointment.setStatus(AppointmentStatus.CANCELLED);
                 appointment.setCancelledAt(now);
                 updatedAppointments.add(appointment);
-                if (appointment.getPatient() != null && appointment.getPatient().getId() != null) {
-                    affectedIds.add(appointment.getPatient().getId());
-                }
+                addAffectedUser(affectedIds, appointment);
             }
         }
         if (!updatedAppointments.isEmpty()) {
@@ -488,9 +488,7 @@ public class ChannelSessionService {
                         session.getDelayMinutes()
                 ));
                 toSave.add(appointment);
-                if (appointment.getPatient() != null && appointment.getPatient().getId() != null) {
-                    affectedIds.add(appointment.getPatient().getId());
-                }
+                addAffectedUser(affectedIds, appointment);
             }
         }
         if (!toSave.isEmpty()) {
@@ -499,6 +497,12 @@ public class ChannelSessionService {
         return affectedIds;
     }
 
+    // Member 4 integration: private destinations use user-account IDs, never patient-record IDs.
+    private void addAffectedUser(List<UUID> recipients, Appointment appointment) {
+        if (appointment.getPatient() == null || appointment.getPatient().getUser() == null) return;
+        UUID userId = appointment.getPatient().getUser().getId();
+        if (userId != null && !recipients.contains(userId)) recipients.add(userId);
+    }
     private int computeNumbersLeft(ChannelSession session) {
         if (session.getStatus() == SessionStatus.CANCELLED || session.getStatus() == SessionStatus.COMPLETED) {
             return 0;
