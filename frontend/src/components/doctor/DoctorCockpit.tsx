@@ -453,7 +453,7 @@ export function DoctorCockpit() {
                       Now Serving
                     </div>
                     <div className="mc-serving-number">
-                      {activeSession.nowServing !== null
+                      {activeSession.nowServing != null
                         ? `#${activeSession.nowServing}`
                         : "—"}
                     </div>
