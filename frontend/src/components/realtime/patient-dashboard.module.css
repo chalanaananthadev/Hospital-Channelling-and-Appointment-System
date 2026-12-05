@@ -12,3 +12,4 @@
 .page a:focus-visible,.panel a:focus-visible,.panel button:focus-visible{outline:3px solid #5ba7ce;outline-offset:3px}
 @media(max-width:720px){.overview{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:22px}}
 @media(max-width:400px){.stats{gap:9px}.stat{padding:15px 11px}.panel{padding:17px}.panelHeading{flex-wrap:wrap}.primaryLink{width:100%}}
+.stat h3{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.stat h3 svg{color:#6b9588}.page button:disabled{opacity:.55;cursor:not-allowed}

@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { notificationHref } from "@/lib/notifications";
 import { useNotifications } from "./NotificationProvider";
 import styles from "./notifications.module.css";
+import { notificationTone } from "@/lib/uiPresentation";
+import { UiIcon } from "./UiIcon";
 
 export function NotificationDrawer() {
   const alerts = useNotifications();
@@ -34,8 +36,8 @@ export function NotificationDrawer() {
       {alerts.error && <p className={styles.error} role="alert">{alerts.error}. <button type="button" onClick={alerts.refresh}>Retry</button></p>}
       {alerts.loading && <p className={styles.muted} role="status">Refreshing notifications…</p>}
       {alerts.hasLoaded && !alerts.items.length && <p className={styles.empty}>You’re all caught up. New appointment updates will appear here.</p>}
-      <ul className={styles.list}>{alerts.items.map(item => <li key={item.id} className={`${styles.item} ${item.read ? "" : styles.unread}`}>
-        <div className={styles.itemHeading}><strong>{item.title}</strong>{!item.read && <span className={styles.unreadDot} aria-label="Unread" />}</div>
+      <ul className={styles.list}>{alerts.items.map(item => <li key={item.id} data-tone={notificationTone(item.type)} className={`${styles.item} ${item.read ? "" : styles.unread}`}>
+        <div className={styles.itemHeading}><strong><UiIcon name={item.type === "SESSION_DELAYED" ? "clock" : item.type === "CONSULTATION_STARTED" ? "message" : "calendar"} /> {item.title}</strong>{!item.read && <span className={styles.unreadDot} aria-label="Unread" />}</div>
         <p>{item.body}</p><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString("en-LK", { timeZone: "Asia/Colombo" })}</time>
         <div className={styles.actions}><Link href={notificationHref(item)} onClick={() => { void alerts.markRead(item.id); alerts.closeDrawer(); }}>View appointment</Link>
           {!item.read && <button type="button" disabled={alerts.marking.includes(item.id)} onClick={() => { void alerts.markRead(item.id); }}>Mark as read</button>}</div>

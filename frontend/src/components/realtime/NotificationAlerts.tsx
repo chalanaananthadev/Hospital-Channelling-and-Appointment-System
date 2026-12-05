@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notificationHref } from "@/lib/notifications";
 import { alertDate, recentNotifications } from "@/lib/patientDashboard";
 import dashboardStyles from "./patient-dashboard.module.css";
+import { isTerminalAppointment, notificationTone } from "@/lib/uiPresentation";
 import styles from "./notifications.module.css";
 
 export function NotificationSummary() {
@@ -33,10 +34,13 @@ export function RecentAlerts() {
       </li>)}</ul>}
   </section>;
 }
-export function AppointmentAlerts({ appointmentId, sessionId }: { appointmentId: string; sessionId: string }) {
+export function AppointmentAlerts({ appointmentId, sessionId, appointmentStatus }: { appointmentId: string; sessionId: string; appointmentStatus?: string }) {
   const notifications = useNotifications();
   const item = notifications.items.find(row => !row.read && (row.appointmentId === appointmentId || (!row.appointmentId && row.sessionId === sessionId)));
   if (!item) return null;
-  return <aside className={styles.context} aria-label="Appointment alert"><strong>{item.title}</strong><p>{item.body}</p>
+  const historical = appointmentStatus ? isTerminalAppointment(appointmentStatus) : false;
+  return <aside className={styles.context} data-tone={historical ? "history" : notificationTone(item.type)} aria-label="Appointment alert">
+    {historical && <span className={styles.eyebrow}>EARLIER UPDATE · APPOINTMENT CLOSED</span>}
+    <strong>{item.title}</strong><p>{item.body}</p><time dateTime={item.createdAt}>{alertDate(item.createdAt)} · Asia/Colombo</time>
     <button type="button" onClick={() => { void notifications.markRead(item.id); }} disabled={notifications.marking.includes(item.id)}>Mark as read</button></aside>;
 }

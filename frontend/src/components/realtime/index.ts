@@ -16,3 +16,4 @@ export { NotificationSummary, AppointmentAlerts, RecentAlerts } from "./Notifica
 export { ActiveConsultations } from "./ActiveConsultations";
 export { useConsultationChat } from "./useConsultationChat";
 export { ConsultationChat, ConsultationChatEntry } from "./ConsultationChat";
+export { useChatUnread } from "./useChatUnread";

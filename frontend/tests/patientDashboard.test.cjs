@@ -79,6 +79,7 @@ test("active panel distinguishes loading, empty and failed refresh states", () =
 let alertState;
 const { RecentAlerts } = load("src/components/realtime/NotificationAlerts.tsx", {
   "next/link": Link, "@/lib/patientDashboard": helpers,
+  "@/lib/uiPresentation": load("src/lib/uiPresentation.ts"),
   "@/lib/notifications": { notificationHref: n => `/patient/appointments#appointment-${n.appointmentId}` },
   "./NotificationProvider": { useNotifications: () => alertState },
   "./notifications.module.css": css, "./patient-dashboard.module.css": css

@@ -11,7 +11,7 @@ export function LiveQueueIndicator({ sessionId, appointmentNumber, appointmentSt
   const terminal = ["COMPLETED", "CANCELLED", "NO_SHOW"].includes(appointmentStatus);
   const live = useLiveSession(terminal ? null : sessionId);
   const view = queuePresentation(live.snapshot?.status ?? "SCHEDULED", live.snapshot?.nowServing ?? null, appointmentStatus);
-  return <section className={styles.queue} aria-label="Appointment live queue">
+  return <section className={styles.queue} data-state={appointmentStatus} aria-label="Appointment live queue">
     <div className={styles.queueHeading}><span className={styles.eyebrow}>SESSION QUEUE</span>
       {!terminal && <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />}
     </div>
