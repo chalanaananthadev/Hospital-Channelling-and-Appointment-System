@@ -8,10 +8,27 @@ import org.springframework.data.repository.query.Param;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.Lock;
 import java.util.List;
+import java.util.Collection;
+import com.medichannel.enums.AppointmentStatus;
 import java.util.Optional;
 import java.util.UUID;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID> {
+        // Member 4 integration: internal scalar projection, never a public patient list.
+        interface QueuePositionRow {
+                UUID getSessionId();
+                UUID getAppointmentId();
+                int getAppointmentNumber();
+                AppointmentStatus getStatus();
+        }
+
+        @Query("""
+                        select a.session.id as sessionId, a.id as appointmentId,
+                               a.appointmentNumber as appointmentNumber, a.status as status
+                        from Appointment a where a.session.id in :sessionIds
+                        """)
+        List<QueuePositionRow> findQueuePositions(@Param("sessionIds") Collection<UUID> sessionIds);
+
         // Member 4 integration: scalar lookup avoids loading stale lifecycle entities before locking.
         @Query("select a.session.id from Appointment a where a.id = :id")
         Optional<UUID> findSessionIdById(@Param("id") UUID id);

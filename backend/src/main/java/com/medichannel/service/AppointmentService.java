@@ -21,6 +21,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
 
 import java.time.Instant;
 
@@ -28,6 +29,8 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class AppointmentService {
@@ -221,7 +224,7 @@ public class AppointmentService {
     }
 
     // Get logged-in patient's appointments.
-    @Transactional(readOnly = true)
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public List<PatientAppointmentResponse> getMyAppointments(
             UUID userId
     ) {
@@ -229,6 +232,14 @@ public class AppointmentService {
         // IMPORTANT: Matches AppointmentRepository method name.
         List<Appointment> appointments =
                 appointmentRepository.findMyAppointments(userId);
+
+        // Member 4 integration: one scalar batch for running, ready appointments, not one query per card.
+        // Repeatable-read keeps the owned list, session state and queue rows on the same DB snapshot.
+        var sessionIds = appointments.stream().filter(this::isWaitingInRunningQueue)
+                .map(a -> a.getSession().getId()).collect(Collectors.toSet());
+        Map<UUID, List<AppointmentRepository.QueuePositionRow>> positions = sessionIds.isEmpty()
+                ? Map.of() : appointmentRepository.findQueuePositions(sessionIds).stream()
+                        .collect(Collectors.groupingBy(AppointmentRepository.QueuePositionRow::getSessionId));
 
         return appointments.stream()
                 .map(appointment -> {
@@ -251,13 +262,38 @@ public class AppointmentService {
                             appointment.getAppointmentType(),
                             session.getFee(),
                             roomName,
-                            session.getNowServing(),
+                            session.getNowServing() != null && session.getNowServing() > 0 ? session.getNowServing() : null,
                             appointment.getStatus(),
                             appointment.getPaymentStatus(),
-                            session.getId() // Member 4 integration: live queue correlation, not a booking-rule change.
+                            session.getId(),
+                            session.getStatus(),
+                            session.getDelayMinutes(),
+                            patientsBefore(appointment, positions.getOrDefault(session.getId(), List.of()))
                     );
                 })
                 .toList();
+    }
+
+    private boolean isWaitingInRunningQueue(Appointment appointment) {
+        return appointment.getSession().getStatus() == SessionStatus.IN_PROGRESS
+                && appointment.getStatus() == readyStatus(appointment.getAppointmentType());
+    }
+
+    private AppointmentStatus readyStatus(SessionType type) {
+        return type == SessionType.PHYSICAL ? AppointmentStatus.ARRIVED : AppointmentStatus.BOOKED;
+    }
+
+    private Integer patientsBefore(Appointment target, List<AppointmentRepository.QueuePositionRow> queue) {
+        if (target.getSession().getStatus() != SessionStatus.IN_PROGRESS) return null;
+        if (target.getStatus() == AppointmentStatus.IN_CONSULTATION) return 0;
+        if (!isWaitingInRunningQueue(target)) return null;
+        return Math.toIntExact(queue.stream()
+                .filter(row -> row.getSessionId().equals(target.getSession().getId()))
+                .filter(row -> !row.getAppointmentId().equals(target.getId()))
+                .filter(row -> row.getStatus() == AppointmentStatus.IN_CONSULTATION
+                        || (row.getAppointmentNumber() < target.getAppointmentNumber()
+                            && row.getStatus() == readyStatus(target.getAppointmentType())))
+                .count());
     }
 
    @Transactional
