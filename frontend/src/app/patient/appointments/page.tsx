@@ -8,6 +8,9 @@ import { portalRequest } from "@/lib/portalClient";
 import type { PatientAppointment } from "@/types/portal";
 import { AppointmentAlerts, ConnectionIndicator, LiveQueueIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
 import notificationStyles from "@/components/realtime/notifications.module.css";
+import { StatusPill } from "@/components/realtime/StatusPill";
+import { UiIcon } from "@/components/realtime/UiIcon";
+import ui from "@/components/realtime/proposal-ui.module.css";
 import { requestedConsultation } from "@/lib/patientDashboard";
 
 export default function MyAppointmentsPage() {
@@ -123,8 +126,9 @@ export default function MyAppointmentsPage() {
   }
 
   return (
-    <main>
-      <section className="hero">
+    <main className={ui.page}>
+      <section className={ui.hero}>
+        <span className={ui.eyebrow}>YOUR CARE · APPOINTMENTS</span>
         <h1>My Appointments</h1>
         <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
 
@@ -132,9 +136,7 @@ export default function MyAppointmentsPage() {
           View and manage your bookings.
         </p>
 
-        <Link href="/patient">
-          <button type="button">Back to Dashboard</button>
-        </Link>
+        <Link className={ui.back} href="/patient">← Back to Dashboard</Link>
       </section>
 
       <section style={{ marginTop: 24 }}>
@@ -171,70 +173,26 @@ export default function MyAppointmentsPage() {
         )}
 
         {!loading && appointments.length > 0 && (
-          <div className="grid">
+          <div className={ui.cards}>
             {appointments.map((appointment) => (
-              <article className={`tile ${notificationStyles.appointmentTarget}`} key={appointment.appointmentId}
+              <article className={`${ui.card} ${notificationStyles.appointmentTarget}`} key={appointment.appointmentId}
                 id={`appointment-${appointment.appointmentId}`}>
-                <h2>{appointment.doctorName}</h2>
-
-                <p className="muted">
-                  {appointment.specialisationName}
-                </p>
-
-                <hr />
-
-                <p>
-                  <strong>Booking Reference:</strong>{" "}
-                  {appointment.bookingReference}
-                </p>
-
-                <p>
-                  <strong>Appointment Number:</strong>{" "}
-                  {appointment.appointmentNumber}
-                </p>
-
-                <p>
-                  <strong>Date:</strong>{" "}
-                  {formatDate(appointment.sessionDate)}
-                </p>
-
-                <p>
-                  <strong>Start Time:</strong>{" "}
-                  {formatTime(appointment.startTime)}
-                </p>
-
-                <p>
-                  <strong>Estimated Time:</strong>{" "}
-                  {formatTime(appointment.estimatedTime)}
-                </p>
-
-                <p>
-                  <strong>Session Type:</strong>{" "}
-                  {appointment.sessionType}
-                </p>
-
-                <p>
-                  <strong>Room:</strong>{" "}
-                  {appointment.roomName}
-                </p>
-
-                <p>
-                  <strong>Fee:</strong>{" "}
-                  {formatMoney(appointment.fee)}
-                </p>
-
-                <p>
-                  <strong>Status:</strong>{" "}
-                  {appointment.status.replaceAll("_", " ")}
-                </p>
-
-                <p>
-                  <strong>Payment:</strong>{" "}
-                  {appointment.paymentStatus}
-                </p>
+                <header className={ui.cardHeader}>
+                  <div><h2>{appointment.doctorName}</h2><p className={ui.sub}>{appointment.specialisationName}</p></div>
+                  <span className={ui.avatar}><UiIcon name={appointment.sessionType === "ONLINE" ? "video" : "pin"} /></span>
+                </header>
+                <div className={ui.badges}><StatusPill value={appointment.status} /><StatusPill value={appointment.sessionType} /><StatusPill value={appointment.paymentStatus} /></div>
+                <dl className={ui.details}>
+                  <div className={ui.detail}><UiIcon name="ticket" /><div><dt>Your number</dt><dd>#{appointment.appointmentNumber}</dd></div></div>
+                  <div className={ui.detail}><UiIcon name="calendar" /><div><dt>Appointment date</dt><dd>{formatDate(appointment.sessionDate)}</dd></div></div>
+                  <div className={ui.detail}><UiIcon name="clock" /><div><dt>Start / estimated</dt><dd>{formatTime(appointment.startTime)} / {formatTime(appointment.estimatedTime)}</dd></div></div>
+                  <div className={ui.detail}><UiIcon name="pin" /><div><dt>Location</dt><dd>{appointment.roomName || "Online consultation"}</dd></div></div>
+                  <div className={ui.detail}><UiIcon name="wallet" /><div><dt>Consultation fee</dt><dd>{formatMoney(appointment.fee)}</dd></div></div>
+                </dl>
+                <p className={ui.reference}>Booking reference: {appointment.bookingReference}</p>
 
                 {/* Member 4 integration: private context and session-specific tracking. */}
-                <AppointmentAlerts appointmentId={appointment.appointmentId} sessionId={appointment.sessionId} />
+                <AppointmentAlerts appointmentId={appointment.appointmentId} sessionId={appointment.sessionId} appointmentStatus={appointment.status} />
                 <LiveQueueIndicator sessionId={appointment.sessionId}
                   appointmentNumber={appointment.appointmentNumber} appointmentStatus={appointment.status} />
 
@@ -247,7 +205,7 @@ export default function MyAppointmentsPage() {
                     type="button"
                     onClick={() => handleCancel(appointment.appointmentId)}
                     disabled={cancellingId !== null}
-                    style={{ background: "#dc2626", marginTop: 12 }}
+                    className={ui.cancel}
                   >
                     {cancellingId === appointment.appointmentId
                       ? "Cancelling..."

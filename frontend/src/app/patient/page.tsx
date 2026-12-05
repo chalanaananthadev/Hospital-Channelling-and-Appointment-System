@@ -7,6 +7,7 @@ import { portalRequest } from "@/lib/portalClient";
 import type { PatientAppointment } from "@/types/portal";
 import { ActiveConsultations, ConnectionIndicator, RecentAlerts, useRealtime, useSessionRefresh } from "@/components/realtime";
 import styles from "@/components/realtime/patient-dashboard.module.css";
+import { UiIcon } from "@/components/realtime/UiIcon";
 
 
 export default function PatientHome() {
@@ -69,7 +70,7 @@ const activeCount = appointments.filter(
       <section className={styles.stats} aria-label="Appointment statistics">
 
         <article className={styles.stat}>
-  <h3>Total Appointments</h3>
+  <h3><UiIcon name="calendar" /> Total Appointments</h3>
 
   <strong>{waitingForSnapshot ? "..." : totalCount}</strong>
 
@@ -78,7 +79,7 @@ const activeCount = appointments.filter(
   </p>
 </article>
         <article className={styles.stat}>
-          <h3>My Appointments</h3>
+          <h3><UiIcon name="ticket" /> My Appointments</h3>
 
           <strong>{waitingForSnapshot ? "..." : activeCount}</strong>
 
@@ -88,7 +89,7 @@ const activeCount = appointments.filter(
         </article>
 
         <article className={styles.stat}>
-          <h3>Completed Visits</h3>
+          <h3><UiIcon name="check" /> Completed Visits</h3>
 
           <strong>{waitingForSnapshot ? "..." : completedCount}</strong>
 
@@ -98,7 +99,7 @@ const activeCount = appointments.filter(
         </article>
 
         <article className={styles.stat}>
-          <h3>Cancelled Appointments</h3>
+          <h3><UiIcon name="calendar" /> Cancelled Appointments</h3>
 
           <strong>{waitingForSnapshot ? "..." : cancelledCount}</strong>
 
@@ -133,11 +134,7 @@ const activeCount = appointments.filter(
               Search doctors and view available sessions.
             </p>
 
-            <Link href="/doctors">
-              <button type="button">
-                Find Doctors
-              </button>
-            </Link>
+            <Link className={styles.primaryLink} href="/doctors">Find Doctors →</Link>
           </article>
 
           <article className="tile">
@@ -147,11 +144,7 @@ const activeCount = appointments.filter(
               View your appointments and booking details.
             </p>
 
-            <Link href="/patient/appointments">
-              <button type="button">
-                View Appointments
-              </button>
-            </Link>
+            <Link className={styles.primaryLink} href="/patient/appointments">View Appointments →</Link>
           </article>
 
           <article className="tile">
