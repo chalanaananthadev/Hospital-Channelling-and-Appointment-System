@@ -50,7 +50,7 @@ export function SiteHeader() {
       <Link className="brand" href="/">
         Lanka Care · MediChannel
       </Link>
-      <nav className="nav" style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+      <nav className="nav" aria-label="Main navigation">
         <Link href="/doctors">Doctors</Link>
         {loading && (Boolean(userId) || identityVersion === 0) ? (
           <span style={{ fontSize: "0.9rem", opacity: 0.7 }}>Loading…</span>
@@ -61,7 +61,7 @@ export function SiteHeader() {
                 {ROLE_LINKS[visibleUser.role].label}
               </Link>
             )}
-            <span style={{ fontSize: "0.92rem", fontWeight: 500 }}>
+            <span className="nav-profile">
               {visibleUser.fullName}
             </span>
             {!visibleUser.mustChangePassword && <NotificationBell />}
