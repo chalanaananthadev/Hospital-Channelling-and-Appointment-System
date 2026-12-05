@@ -1,0 +1,674 @@
+TAP version 13
+# Subtest: chat validators reject malformed, oversized and cross-appointment data
+ok 1 - chat validators reject malformed, oversized and cross-appointment data
+  ---
+  duration_ms: 4.5125
+  type: 'test'
+  ...
+# Subtest: history and duplicate live messages merge by server ID in stable order
+ok 2 - history and duplicate live messages merge by server ID in stable order
+  ---
+  duration_ms: 13.8823
+  type: 'test'
+  ...
+# Subtest: initial history loads but cannot send until connected and eligible
+ok 3 - initial history loads but cannot send until connected and eligible
+  ---
+  duration_ms: 6.8468
+  type: 'test'
+  ...
+# Subtest: socket submission stays pending until a saved-message confirmation
+ok 4 - socket submission stays pending until a saved-message confirmation
+  ---
+  duration_ms: 2.7911
+  type: 'test'
+  ...
+# Subtest: failed transport keeps the draft and does not claim a saved message
+ok 5 - failed transport keeps the draft and does not claim a saved message
+  ---
+  duration_ms: 1.5712
+  type: 'test'
+  ...
+# Subtest: blank drafts are rejected and the composer caps text at 1000
+ok 6 - blank drafts are rejected and the composer caps text at 1000
+  ---
+  duration_ms: 2.2493
+  type: 'test'
+  ...
+# Subtest: messages arriving while a history read is pending are preserved
+ok 7 - messages arriving while a history read is pending are preserved
+  ---
+  duration_ms: 1.6449
+  type: 'test'
+  ...
+# Subtest: account and appointment switches abort requests and clear private drafts/messages
+ok 8 - account and appointment switches abort requests and clear private drafts/messages
+  ---
+  duration_ms: 1.2055
+  type: 'test'
+  ...
+# (node:17024) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reconnect preserves the draft, reloads state and never resends pending messages
+ok 9 - reconnect preserves the draft, reloads state and never resends pending messages
+  ---
+  duration_ms: 1.5591
+  type: 'test'
+  ...
+# Subtest: uncertain confirmation times out and refreshes without automatic retry
+ok 10 - uncertain confirmation times out and refreshes without automatic retry
+  ---
+  duration_ms: 2.4221
+  type: 'test'
+  ...
+# Subtest: typing expires, ignores self and unrelated appointments, and is throttled
+ok 11 - typing expires, ignores self and unrelated appointments, and is throttled
+  ---
+  duration_ms: 1.5654
+  type: 'test'
+  ...
+# Subtest: completion refresh makes the chat read-only without deleting history or draft
+ok 12 - completion refresh makes the chat read-only without deleting history or draft
+  ---
+  duration_ms: 1.3162
+  type: 'test'
+  ...
+# Subtest: application errors match only the correct appointment and pending reference
+ok 13 - application errors match only the correct appointment and pending reference
+  ---
+  duration_ms: 1.3898
+  type: 'test'
+  ...
+# Subtest: older history uses the server cursor and merges without duplicating current rows
+ok 14 - older history uses the server cursor and merges without duplicating current rows
+  ---
+  duration_ms: 1.7725
+  type: 'test'
+  ...
+# Subtest: latest history refresh restores pagination after a long reconnect gap
+ok 15 - latest history refresh restores pagination after a long reconnect gap
+  ---
+  duration_ms: 1.8033
+  type: 'test'
+  ...
+# Subtest: foreign appointment messages never enter the current conversation
+ok 16 - foreign appointment messages never enter the current conversation
+  ---
+  duration_ms: 1.4054
+  type: 'test'
+  ...
+# Subtest: public update accepts only the defined safe shape
+ok 17 - public update accepts only the defined safe shape
+  ---
+  duration_ms: 3.28
+  type: 'test'
+  ...
+# Subtest: session topics accept valid IDs and stay isolated
+ok 18 - session topics accept valid IDs and stay isolated
+  ---
+  duration_ms: 0.4218
+  type: 'test'
+  ...
+# Subtest: terminal visits never show an active serving indicator
+ok 19 - terminal visits never show an active serving indicator
+  ---
+  duration_ms: 0.2871
+  type: 'test'
+  ...
+# Subtest: session states accurately describe an active booking
+ok 20 - session states accurately describe an active booking
+  ---
+  duration_ms: 0.237
+  type: 'test'
+  ...
+# Subtest: availability and snapshots bypass cache while catalog caching stays in place
+ok 21 - availability and snapshots bypass cache while catalog caching stays in place
+  ---
+  duration_ms: 0.2856
+  type: 'test'
+  ...
+# Subtest: bursts coalesce into one read
+ok 22 - bursts coalesce into one read
+  ---
+  duration_ms: 10.2855
+  type: 'test'
+  ...
+# Subtest: events during a request guarantee exactly one follow-up read
+ok 23 - events during a request guarantee exactly one follow-up read
+  ---
+  duration_ms: 1.7029
+  type: 'test'
+  ...
+# Subtest: resource change/disposal aborts the old fetch and suppresses its follow-up
+ok 24 - resource change/disposal aborts the old fetch and suppresses its follow-up
+  ---
+  duration_ms: 1.5998
+  type: 'test'
+  ...
+# Subtest: a failed refresh can be retried without losing the queue
+ok 25 - a failed refresh can be retried without losing the queue
+  ---
+  duration_ms: 1.4792
+  type: 'test'
+  ...
+# Subtest: initial login HTML uses POST and disables credential controls before hydration
+ok 26 - initial login HTML uses POST and disables credential controls before hydration
+  ---
+  duration_ms: 176.6609
+  type: 'test'
+  ...
+# Subtest: native or missing content types are rejected without reading credentials or calling backend
+ok 27 - native or missing content types are rejected without reading credentials or calling backend
+  ---
+  duration_ms: 76.9423
+  type: 'test'
+  ...
+# Subtest: JSON login with charset still reaches existing backend authentication
+ok 28 - JSON login with charset still reaches existing backend authentication
+  ---
+  duration_ms: 14.0665
+  type: 'test'
+  ...
+# Subtest: notification mark-read proxy preserves a successful bodyless 204
+ok 29 - notification mark-read proxy preserves a successful bodyless 204
+  ---
+  duration_ms: 95.463
+  type: 'test'
+  ...
+# Subtest: notification list proxy preserves its JSON body and status
+ok 30 - notification list proxy preserves its JSON body and status
+  ---
+  duration_ms: 40.3435
+  type: 'test'
+  ...
+# Subtest: private signal validates UUID and supported change kind
+ok 31 - private signal validates UUID and supported change kind
+  ---
+  duration_ms: 1.5653
+  type: 'test'
+  ...
+# Subtest: notification page validates nullable links, counts and duplicate IDs
+ok 32 - notification page validates nullable links, counts and duplicate IDs
+  ---
+  duration_ms: 0.793
+  type: 'test'
+  ...
+# Subtest: notification links stay on the known appointment route
+ok 33 - notification links stay on the known appointment route
+  ---
+  duration_ms: 0.5115
+  type: 'test'
+  ...
+# Subtest: initial saved history loads without replaying toasts
+ok 34 - initial saved history loads without replaying toasts
+  ---
+  duration_ms: 11.273
+  type: 'test'
+  ...
+# Subtest: a live created signal refreshes and displays only one toast
+ok 35 - a live created signal refreshes and displays only one toast
+  ---
+  duration_ms: 1.9093
+  type: 'test'
+  ...
+# Subtest: multiple live notifications queue instead of overlapping
+ok 36 - multiple live notifications queue instead of overlapping
+  ---
+  duration_ms: 1.5199
+  type: 'test'
+  ...
+# Subtest: read signals refresh counts without producing a toast
+ok 37 - read signals refresh counts without producing a toast
+  ---
+  duration_ms: 1.1082
+  type: 'test'
+  ...
+# Subtest: marking read re-fetches authoritative count and repeated reads are harmless
+ok 38 - marking read re-fetches authoritative count and repeated reads are harmless
+  ---
+  duration_ms: 1.5878
+  type: 'test'
+  ...
+# Subtest: an already read item cannot toast after a delayed created signal
+ok 39 - an already read item cannot toast after a delayed created signal
+  ---
+  duration_ms: 1.4527
+  type: 'test'
+  ...
+# Subtest: account change clears items count toast and pending writes
+ok 40 - account change clears items count toast and pending writes
+  ---
+  duration_ms: 1.1888
+  type: 'test'
+  ...
+# Subtest: late fetch from the previous account cannot populate the next account
+ok 41 - late fetch from the previous account cannot populate the next account
+  ---
+  duration_ms: 1.2482
+  type: 'test'
+  ...
+# Subtest: logout prevents delayed read completion from restoring private state
+ok 42 - logout prevents delayed read completion from restoring private state
+  ---
+  duration_ms: 1.3903
+  type: 'test'
+  ...
+# Subtest: network errors preserve last known data and allow retry
+ok 43 - network errors preserve last known data and allow retry
+  ---
+  duration_ms: 1.423
+  type: 'test'
+  ...
+# Subtest: invalid responses never replace private notification state
+ok 44 - invalid responses never replace private notification state
+  ---
+  duration_ms: 1.1651
+  type: 'test'
+  ...
+# Subtest: only active ONLINE owned records produce consultation shortcuts
+ok 45 - only active ONLINE owned records produce consultation shortcuts
+  ---
+  duration_ms: 2.5218
+  type: 'test'
+  ...
+# Subtest: active shortcuts are ordered without mutating the source list
+ok 46 - active shortcuts are ordered without mutating the source list
+  ---
+  duration_ms: 16.5236
+  type: 'test'
+  ...
+# Subtest: deep link round trips a valid ID and rejects malformed or unrelated URL values
+ok 47 - deep link round trips a valid ID and rejects malformed or unrelated URL values
+  ---
+  duration_ms: 0.8665
+  type: 'test'
+  ...
+# Subtest: recent alerts use newest three saved dates and preserve input order/read flags
+ok 48 - recent alerts use newest three saved dates and preserve input order/read flags
+  ---
+  duration_ms: 0.5352
+  type: 'test'
+  ...
+# Subtest: alert dates use Asia/Colombo rather than the execution timezone
+ok 49 - alert dates use Asia/Colombo rather than the execution timezone
+  ---
+  duration_ms: 13.598
+  type: 'test'
+  ...
+# Subtest: active panel links to actual appointment, escapes names, and does not infer eligibility from alerts
+ok 50 - active panel links to actual appointment, escapes names, and does not infer eligibility from alerts
+  ---
+  duration_ms: 15.2886
+  type: 'test'
+  ...
+# Subtest: active panel distinguishes loading, empty and failed refresh states
+ok 51 - active panel distinguishes loading, empty and failed refresh states
+  ---
+  duration_ms: 2.941
+  type: 'test'
+  ...
+# Subtest: recent alert view displays three timestamps, read labels and appointment links
+ok 52 - recent alert view displays three timestamps, read labels and appointment links
+  ---
+  duration_ms: 4.7917
+  type: 'test'
+  ...
+# Subtest: recent alert view has distinct loading, empty and error states without hiding saved history
+ok 53 - recent alert view has distinct loading, empty and error states without hiding saved history
+  ---
+  duration_ms: 4.0678
+  type: 'test'
+  ...
+# Subtest: uses server count instead of subtracting serving and own numbers
+ok 54 - uses server count instead of subtracting serving and own numbers
+  ---
+  duration_ms: 2.1136
+  type: 'test'
+  ...
+# Subtest: true zero waits for doctor and never promises an immediate call
+ok 55 - true zero waits for doctor and never promises an immediate call
+  ---
+  duration_ms: 0.5228
+  type: 'test'
+  ...
+# Subtest: missing negative fractional and malformed counts never become zero
+ok 56 - missing negative fractional and malformed counts never become zero
+  ---
+  duration_ms: 0.303
+  type: 'test'
+  ...
+# Subtest: physical booked patient must check in; arrived patient can see count
+ok 57 - physical booked patient must check in; arrived patient can see count
+  ---
+  duration_ms: 0.3973
+  type: 'test'
+  ...
+# Subtest: own consultation has progress message
+ok 58 - own consultation has progress message
+  ---
+  duration_ms: 0.3435
+  type: 'test'
+  ...
+# Subtest: terminal appointment and non-running sessions hide count
+ok 59 - terminal appointment and non-running sessions hide count
+  ---
+  duration_ms: 0.2794
+  type: 'test'
+  ...
+# Subtest: stale count retains server value and asks for confirmation
+ok 60 - stale count retains server value and asks for confirmation
+  ---
+  duration_ms: 0.3584
+  type: 'test'
+  ...
+# Subtest: syncing announces update without zeroing previous count
+ok 61 - syncing announces update without zeroing previous count
+  ---
+  duration_ms: 0.2218
+  type: 'test'
+  ...
+# Subtest: private snapshot uses one coherent serving/count and disables public read
+ok 62 - private snapshot uses one coherent serving/count and disables public read
+  ---
+  duration_ms: 16.7425
+  type: 'test'
+  ...
+# Subtest: network disconnect and REST failure independently mark count stale
+ok 63 - network disconnect and REST failure independently mark count stale
+  ---
+  duration_ms: 7.0198
+  type: 'test'
+  ...
+# Subtest: legacy public-only component remains supported without private count
+ok 64 - legacy public-only component remains supported without private count
+  ---
+  duration_ms: 1.7941
+  type: 'test'
+  ...
+# Subtest: terminal cards do not render active count or request public tracking
+ok 65 - terminal cards do not render active count or request public tracking
+  ---
+  duration_ms: 2.5031
+  type: 'test'
+  ...
+# Subtest: operations totals exclude terminal waits/availability and historical delays
+ok 66 - operations totals exclude terminal waits/availability and historical delays
+  ---
+  duration_ms: 2.173
+  type: 'test'
+  ...
+# Subtest: operations empty snapshot has zero summary
+ok 67 - operations empty snapshot has zero summary
+  ---
+  duration_ms: 0.276
+  type: 'test'
+  ...
+# Subtest: observed activity reports changes once and never invents private fields
+ok 68 - observed activity reports changes once and never invents private fields
+  ---
+  duration_ms: 0.7225
+  type: 'test'
+  ...
+# Subtest: delay reset and new session observation are explicit
+ok 69 - delay reset and new session observation are explicit
+  ---
+  duration_ms: 0.3495
+  type: 'test'
+  ...
+# Subtest: all terminal appointments are historical and notifications use distinct tones
+ok 70 - all terminal appointments are historical and notifications use distinct tones
+  ---
+  duration_ms: 0.4885
+  type: 'test'
+  ...
+# Subtest: status pills retain readable labels rather than relying on color
+ok 71 - status pills retain readable labels rather than relying on color
+  ---
+  duration_ms: 34.3358
+  type: 'test'
+  ...
+# Subtest: closed-card alerts label their historical meaning and preserve the read action
+ok 72 - closed-card alerts label their historical meaning and preserve the read action
+  ---
+  duration_ms: 53.549
+  type: 'test'
+  ...
+# Subtest: chat tab counts only unseen other-participant live messages
+ok 73 - chat tab counts only unseen other-participant live messages
+  ---
+  duration_ms: 84.9416
+  type: 'test'
+  ...
+# Subtest: opening chat clears local count and visible messages do not add unread
+ok 74 - opening chat clears local count and visible messages do not add unread
+  ---
+  duration_ms: 45.5259
+  type: 'test'
+  ...
+# Subtest: appointment switches and logout hide the old local chat count
+ok 75 - appointment switches and logout hide the old local chat count
+  ---
+  duration_ms: 38.5182
+  type: 'test'
+  ...
+# Subtest: authenticated connection uses a fresh purpose-specific ticket on every reconnect
+ok 76 - authenticated connection uses a fresh purpose-specific ticket on every reconnect
+  ---
+  duration_ms: 8.5606
+  type: 'test'
+  ...
+# Subtest: anonymous connections use no tickets and attach public subscriptions only
+ok 77 - anonymous connections use no tickets and attach public subscriptions only
+  ---
+  duration_ms: 1.1821
+  type: 'test'
+  ...
+# Subtest: password-change-required account stays disconnected until eligibility refresh
+ok 78 - password-change-required account stays disconnected until eligibility refresh
+  ---
+  duration_ms: 1.0752
+  type: 'test'
+  ...
+# Subtest: navigation and focus checks keep the same account's active socket
+ok 79 - navigation and focus checks keep the same account's active socket
+  ---
+  duration_ms: 0.7139
+  type: 'test'
+  ...
+# Subtest: listeners share one broker subscription and final cleanup unsubscribes
+ok 80 - listeners share one broker subscription and final cleanup unsubscribes
+  ---
+  duration_ms: 1.4368
+  type: 'test'
+  ...
+# Subtest: reconnect restores only the currently registered subscriptions
+ok 81 - reconnect restores only the currently registered subscriptions
+  ---
+  duration_ms: 0.544
+  type: 'test'
+  ...
+# Subtest: callbacks from a lost socket cannot deliver after reconnect
+ok 82 - callbacks from a lost socket cannot deliver after reconnect
+  ---
+  duration_ms: 0.8776
+  type: 'test'
+  ...
+# Subtest: disconnect rejects publishing and clears callbacks and retries
+ok 83 - disconnect rejects publishing and clears callbacks and retries
+  ---
+  duration_ms: 0.4651
+  type: 'test'
+  ...
+# Subtest: identity changes close the previous socket and discard private listeners
+ok 84 - identity changes close the previous socket and discard private listeners
+  ---
+  duration_ms: 0.5418
+  type: 'test'
+  ...
+# Subtest: old listener cleanup cannot remove a new identity's listener
+ok 85 - old listener cleanup cannot remove a new identity's listener
+  ---
+  duration_ms: 0.4168
+  type: 'test'
+  ...
+# Subtest: publishing only submits allowed chat paths while connected
+ok 86 - publishing only submits allowed chat paths while connected
+  ---
+  duration_ms: 0.2921
+  type: 'test'
+  ...
+# Subtest: malformed JSON and a failing listener do not interrupt another listener
+ok 87 - malformed JSON and a failing listener do not interrupt another listener
+  ---
+  duration_ms: 0.2709
+  type: 'test'
+  ...
+# Subtest: unsupported destinations are rejected before subscribing
+ok 88 - unsupported destinations are rejected before subscribing
+  ---
+  duration_ms: 0.3182
+  type: 'test'
+  ...
+# Subtest: late profile response cannot restart a logged-out connection
+ok 89 - late profile response cannot restart a logged-out connection
+  ---
+  duration_ms: 0.2002
+  type: 'test'
+  ...
+# Subtest: an older profile response cannot overwrite a newer identity
+ok 90 - an older profile response cannot overwrite a newer identity
+  ---
+  duration_ms: 0.3459
+  type: 'test'
+  ...
+# (node:23584) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: late client factory response is deactivated after logout
+ok 91 - late client factory response is deactivated after logout
+  ---
+  duration_ms: 19.1139
+  type: 'test'
+  ...
+# Subtest: late ticket cannot authenticate a stopped connection
+ok 92 - late ticket cannot authenticate a stopped connection
+  ---
+  duration_ms: 0.8101
+  type: 'test'
+  ...
+# Subtest: strict-mode style cleanup and restart leaves exactly one active client
+ok 93 - strict-mode style cleanup and restart leaves exactly one active client
+  ---
+  duration_ms: 0.6146
+  type: 'test'
+  ...
+# Subtest: old asynchronous shutdown cannot overwrite a new connected status
+ok 94 - old asynchronous shutdown cannot overwrite a new connected status
+  ---
+  duration_ms: 0.6805
+  type: 'test'
+  ...
+# Subtest: subscription count is bounded and cleanup frees capacity
+ok 95 - subscription count is bounded and cleanup frees capacity
+  ---
+  duration_ms: 1.0751
+  type: 'test'
+  ...
+# Subtest: ticket 401 stops reconnection attempts
+ok 96 - ticket 401 stops reconnection attempts
+  ---
+  duration_ms: 0.6423
+  type: 'test'
+  ...
+# Subtest: ticket 403 stops reconnection attempts
+ok 97 - ticket 403 stops reconnection attempts
+  ---
+  duration_ms: 0.2922
+  type: 'test'
+  ...
+# Subtest: wrong-owner and expired ticket responses cannot establish a connection
+ok 98 - wrong-owner and expired ticket responses cannot establish a connection
+  ---
+  duration_ms: 0.8987
+  type: 'test'
+  ...
+# Subtest: login expiry timer disconnects the authenticated connection
+ok 99 - login expiry timer disconnects the authenticated connection
+  ---
+  duration_ms: 5.3898
+  type: 'test'
+  ...
+# Subtest: expiry guards sending and receiving even before a delayed timer runs
+ok 100 - expiry guards sending and receiving even before a delayed timer runs
+  ---
+  duration_ms: 0.5568
+  type: 'test'
+  ...
+# Subtest: temporary ticket failure retries with a new client and ticket request
+ok 101 - temporary ticket failure retries with a new client and ticket request
+  ---
+  duration_ms: 2.7795
+  type: 'test'
+  ...
+# Subtest: an authentication error from the broker stops the connection
+ok 102 - an authentication error from the broker stops the connection
+  ---
+  duration_ms: 1.4963
+  type: 'test'
+  ...
+# Subtest: logout clears a pending network retry
+ok 103 - logout clears a pending network retry
+  ---
+  duration_ms: 1.611
+  type: 'test'
+  ...
+# Subtest: session endpoint distinguishes signed-out from unavailable and forbidden
+ok 104 - session endpoint distinguishes signed-out from unavailable and forbidden
+  ---
+  duration_ms: 23.0795
+  type: 'test'
+  ...
+# Subtest: endpoint accepts development localhost and configured HTTPS
+ok 105 - endpoint accepts development localhost and configured HTTPS
+  ---
+  duration_ms: 0.3476
+  type: 'test'
+  ...
+# Subtest: endpoint rejects missing hosted configuration, mixed content and credential URLs
+ok 106 - endpoint rejects missing hosted configuration, mixed content and credential URLs
+  ---
+  duration_ms: 0.4127
+  type: 'test'
+  ...
+# Subtest: cross-tab BroadcastChannel logout is delivered and listener cleanup closes it
+ok 107 - cross-tab BroadcastChannel logout is delivered and listener cleanup closes it
+  ---
+  duration_ms: 2.5762
+  type: 'test'
+  ...
+# Subtest: storage fallback carries only a logout signal and listener cleanup removes it
+ok 108 - storage fallback carries only a logout signal and listener cleanup removes it
+  ---
+  duration_ms: 0.6619
+  type: 'test'
+  ...
+# Subtest: a cross-tab logout signal stops the other tab's active connection
+ok 109 - a cross-tab logout signal stops the other tab's active connection
+  ---
+  duration_ms: 1.4585
+  type: 'test'
+  ...
+# Subtest: disabled storage does not prevent same-tab logout cleanup
+ok 110 - disabled storage does not prevent same-tab logout cleanup
+  ---
+  duration_ms: 0.6523
+  type: 'test'
+  ...
+1..110
+# tests 110
+# suites 0
+# pass 110
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 978.5444

@@ -1,0 +1,38 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Manager Desk":
+      - /url: /manager
+    - generic: Nimali Fernando
+    - button "Notifications, 0 unread":
+    - button "Log out"
+- button "Open Next.js Dev Tools":
+- alert
+- main:
+  - text: LANKA CARE · OPERATIONS
+  - heading "Manager desk" [level=1]
+  - paragraph: Follow clinic progress, waiting queues and appointment availability in one place.
+  - region "Live session monitor":
+    - generic: OPERATIONS · ASIA/COLOMBO
+    - heading "Live session monitor" [level=2]
+    - status: Live updates connected
+    - text: Session date
+    - textbox "Session date" [active]: 2026-01-05
+    - button "Refresh"
+    - generic "Operations summary":
+      - term: Clinics in progress
+      - definition: "0"
+      - term: Ready / waiting
+      - definition: "0"
+      - term: Numbers available
+      - definition: "0"
+      - term: Delayed clinics
+      - definition: "0"
+    - paragraph: No sessions scheduled for this date.
+    - region "Updates observed in this view":
+      - heading "Updates in this view" [level=3]
+      - paragraph: Changes observed while this date is open. This is not a saved audit history.
+      - paragraph: No new changes observed yet.

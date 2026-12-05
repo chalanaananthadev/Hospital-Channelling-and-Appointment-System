@@ -1,5 +1,9 @@
 # Member 4 demo-account test plan
 
+Accepted patients-before-me addition: [separate actual verification run](runs/2026-12-05-patients-before-me/report.md). It supplements the original63-case baseline without rewriting its historical results; includes physical readiness, out-of-order calls, null/zero and real preview-backend disconnect/recovery.
+
+Actual execution: [5 December 2026 report](runs/2026-12-05-2b45ae2/report.md) and [all 63 results](runs/2026-12-05-2b45ae2/case-results.md). New-run templates below remain blank intentionally. Whole-project compliance is assessed separately in [the supplied-criteria review](../whole-system-criteria-review.md).
+
 Prepared 5 December 2026 after the five-screen UI work. These are instructions for a **new run**, not a claim every case has passed. Prior evidence is in [five-screen alignment](../five-screen-ui-alignment.md), [UI Block 1](../ui-block1-implementation.md) and [local walkthrough](../local-walkthrough-review.md).
 
 ## Accounts and browser setup

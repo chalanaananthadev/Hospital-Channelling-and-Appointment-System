@@ -1,0 +1,4 @@
+PASS: 3 current-run chat messages are AES-256-GCM ciphertext in PostgreSQL and decrypt to expected synthetic text; no raw values exported.
+PASS: all 13 required tables exist in local PostgreSQL.
+PASS: PostgreSQL index count = 33
+INFO: audit trigger event rows = 2; presence only, no destructive mutation attempted.

@@ -1,0 +1,125 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Manager Desk":
+      - /url: /manager
+    - generic: Nimali Fernando
+    - button "Notifications, 0 unread":
+    - button "Log out"
+- button "Open Next.js Dev Tools":
+- alert
+- main:
+  - text: LANKA CARE · OPERATIONS
+  - heading "Manager desk" [level=1]
+  - paragraph: Follow clinic progress, waiting queues and appointment availability in one place.
+  - region "Live session monitor":
+    - generic: OPERATIONS · ASIA/COLOMBO
+    - heading "Live session monitor" [level=2]
+    - status: Live updates connected
+    - text: Session date
+    - textbox "Session date": 2026-12-05
+    - button "Refresh"
+    - generic "Operations summary":
+      - term: Clinics in progress
+      - definition: "0"
+      - term: Ready / waiting
+      - definition: "2"
+      - term: Numbers available
+      - definition: "17"
+      - term: Delayed clinics
+      - definition: "0"
+    - table:
+      - rowgroup:
+        - row "Doctor / session Now serving Ready / waiting Numbers left Status":
+          - columnheader "Doctor / session"
+          - columnheader "Now serving"
+          - columnheader "Ready / waiting"
+          - columnheader "Numbers left"
+          - columnheader "Status"
+      - rowgroup:
+        - row "Dr. Asanka Senanayake Paediatrics · 9:00 AM ONLINE · Online — 2 8 OPEN":
+          - cell "Dr. Asanka Senanayake Paediatrics · 9:00 AM ONLINE · Online":
+            - strong: Dr. Asanka Senanayake
+            - generic: Paediatrics · 9:00 AM
+            - generic: ONLINE · Online
+          - cell "—"
+          - cell "2"
+          - cell "8"
+          - cell "OPEN":
+            - generic: ●
+            - text: OPEN
+        - row "Dr. Rohini Wickramasinghe Dermatology · 4:00 PM PHYSICAL · Room 102 — 0 9 OPEN":
+          - cell "Dr. Rohini Wickramasinghe Dermatology · 4:00 PM PHYSICAL · Room 102":
+            - strong: Dr. Rohini Wickramasinghe
+            - generic: Dermatology · 4:00 PM
+            - generic: PHYSICAL · Room 102
+          - cell "—"
+          - cell "0"
+          - cell "9"
+          - cell "OPEN":
+            - generic: ●
+            - text: OPEN
+        - row "Dr. Kavindu Perera Cardiology · 7:24 PM ONLINE · Online — 0 0 CANCELLED":
+          - cell "Dr. Kavindu Perera Cardiology · 7:24 PM ONLINE · Online":
+            - strong: Dr. Kavindu Perera
+            - generic: Cardiology · 7:24 PM
+            - generic: ONLINE · Online
+          - cell "—"
+          - cell "0"
+          - cell "0"
+          - cell "CANCELLED":
+            - generic: ●
+            - text: CANCELLED
+        - row "Dr. Asanka Senanayake Paediatrics · 8:00 PM ONLINE · Online — 0 0 CANCELLED +12 min delay":
+          - cell "Dr. Asanka Senanayake Paediatrics · 8:00 PM ONLINE · Online":
+            - strong: Dr. Asanka Senanayake
+            - generic: Paediatrics · 8:00 PM
+            - generic: ONLINE · Online
+          - cell "—"
+          - cell "0"
+          - cell "0"
+          - cell "CANCELLED +12 min delay":
+            - generic: ●
+            - text: CANCELLED
+            - generic: +12 min delay
+        - row "Dr. Asanka Senanayake Paediatrics · 10:00 PM ONLINE · Online — 0 0 CANCELLED":
+          - cell "Dr. Asanka Senanayake Paediatrics · 10:00 PM ONLINE · Online":
+            - strong: Dr. Asanka Senanayake
+            - generic: Paediatrics · 10:00 PM
+            - generic: ONLINE · Online
+          - cell "—"
+          - cell "0"
+          - cell "0"
+          - cell "CANCELLED":
+            - generic: ●
+            - text: CANCELLED
+        - row "Dr. Asanka Senanayake Paediatrics · 10:40 PM ONLINE · Online — 0 0 CANCELLED +15 min delay":
+          - cell "Dr. Asanka Senanayake Paediatrics · 10:40 PM ONLINE · Online":
+            - strong: Dr. Asanka Senanayake
+            - generic: Paediatrics · 10:40 PM
+            - generic: ONLINE · Online
+          - cell "—"
+          - cell "0"
+          - cell "0"
+          - cell "CANCELLED +15 min delay":
+            - generic: ●
+            - text: CANCELLED
+            - generic: +15 min delay
+        - row "Dr. Asanka Senanayake Paediatrics · 11:00 PM ONLINE · Online — 0 0 CANCELLED":
+          - cell "Dr. Asanka Senanayake Paediatrics · 11:00 PM ONLINE · Online":
+            - strong: Dr. Asanka Senanayake
+            - generic: Paediatrics · 11:00 PM
+            - generic: ONLINE · Online
+          - cell "—"
+          - cell "0"
+          - cell "0"
+          - cell "CANCELLED":
+            - generic: ●
+            - text: CANCELLED
+    - region "Updates observed in this view":
+      - heading "Updates in this view" [level=3]
+      - paragraph: Changes observed while this date is open. This is not a saved audit history.
+      - paragraph: No new changes observed yet.
