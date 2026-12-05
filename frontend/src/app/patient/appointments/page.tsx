@@ -8,14 +8,23 @@ import { portalRequest } from "@/lib/portalClient";
 import type { PatientAppointment } from "@/types/portal";
 import { AppointmentAlerts, ConnectionIndicator, LiveQueueIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
 import notificationStyles from "@/components/realtime/notifications.module.css";
+import { requestedConsultation } from "@/lib/patientDashboard";
 
 export default function MyAppointmentsPage() {
-  const [appointments, setAppointments] = useState<PatientAppointment[]>([]);
+  const [snapshot, setSnapshot] = useState<{ owner: string; version: number; rows: PatientAppointment[] } | null>(null);
+  const [requestedChat, setRequestedChat] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const { userId, identityVersion } = useRealtime();
+  const appointments = snapshot?.owner === userId && snapshot?.version === identityVersion ? snapshot.rows : [];
+  useEffect(() => {
+    // Read after mount to preserve static rendering; the owned list validates the URL intent.
+    const readIntent = () => setRequestedChat(requestedConsultation(window.location.search));
+    readIntent(); window.addEventListener("popstate", readIntent);
+    return () => window.removeEventListener("popstate", readIntent);
+  }, []);
 
   async function loadAppointments(signal?: AbortSignal, background = false) {
     try {
@@ -26,7 +35,7 @@ export default function MyAppointmentsPage() {
         "/patient/appointments", { signal }
       );
       if (signal?.aborted) return;
-      setAppointments(data);
+      if (userId) setSnapshot({ owner: userId, version: identityVersion, rows: data });
       
     } catch (err) {
       if (signal?.aborted) return;
@@ -45,7 +54,8 @@ export default function MyAppointmentsPage() {
   const live = useSessionRefresh({ allSessions: true, enabled: Boolean(userId),
     refresh: signal => loadAppointments(signal, true) });
   useEffect(() => {
-    if (!userId) setAppointments([]);
+    if (!userId) setSnapshot(null);
+    if (!userId && identityVersion > 0) setRequestedChat(null);
     if (!userId && identityVersion > 0) { setLoading(false); setError("Please sign in to view appointments."); }
   }, [userId, identityVersion]);
 
@@ -229,7 +239,8 @@ export default function MyAppointmentsPage() {
                   appointmentNumber={appointment.appointmentNumber} appointmentStatus={appointment.status} />
 
                 {/* Member 4 integration: online-only, appointment-scoped chat; server controls eligibility. */}
-                {appointment.sessionType === "ONLINE" && <ConsultationChatEntry appointmentId={appointment.appointmentId} status={appointment.status} />}
+                {appointment.sessionType === "ONLINE" && <ConsultationChatEntry key={`${identityVersion}-${appointment.appointmentId}`} appointmentId={appointment.appointmentId} status={appointment.status}
+                  autoOpen={requestedChat === appointment.appointmentId && appointment.status === "IN_CONSULTATION"} />}
 
                 {appointment.status === "BOOKED" && (
                   <button

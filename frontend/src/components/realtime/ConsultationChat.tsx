@@ -39,8 +39,10 @@ export function ConsultationChat({appointmentId}:{appointmentId:string}) {
 }
 
 /** Patient entry keeps a closed card light; an open chat owns no extra WebSocket connection. */
-export function ConsultationChatEntry({appointmentId,status}:{appointmentId:string;status:string}) {
+export function ConsultationChatEntry({appointmentId,status,autoOpen=false}:{appointmentId:string;status:string;autoOpen?:boolean}) {
   const [open,setOpen]=useState(false);
+  // Optional dashboard intent; a manual close stays closed through background refreshes.
+  useEffect(()=>{if(autoOpen)setOpen(true);},[autoOpen]);
   return <div className={styles.entry}><button type="button" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
     {open ? "Close chat" : status==="IN_CONSULTATION" ? "Open consultation chat" : status==="BOOKED" || status==="ARRIVED" ? "Consultation chat · waiting" : "View consultation chat"}
   </button>{open && <ConsultationChat appointmentId={appointmentId}/>}</div>;
