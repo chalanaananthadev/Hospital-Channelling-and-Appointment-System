@@ -1,0 +1,8 @@
+{
+  "sessionId": "959175c5-5cce-4802-95a6-93461fa8c1d5",
+  "appointmentId": "7f6c3634-5fca-4c3a-9356-1db03c9a3146",
+  "foreignAppointmentId": "ccbc421e-4dd6-4357-8172-c50552fc4908",
+  "started": true,
+  "completed": true,
+  "cleanup": "PASS: first appointment completed, remaining booking/session cancelled, test alerts read; audit records retained"
+}

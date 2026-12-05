@@ -151,6 +151,12 @@ Development: `NEXT_PUBLIC_WS_URL=http://localhost:8080/ws`. Production requires 
 
 ## Private notifications (Block 7)
 
+### Patient dashboard additions (accepted UI Block 1)
+
+Import ActiveConsultations and RecentAlerts from @/components/realtime. ActiveConsultations accepts the current user's appointments, loading and optional unavailable props; it makes no requests. RecentAlerts reuses NotificationProvider to show the latest three saved rows/read states/Colombo timestamps and opens the existing drawer. Do not add another provider/client.
+
+The chat query parameter is only an opening intent: appointments/page.tsx matches it against the current owned active ONLINE list before setting ConsultationChatEntry's optional autoOpen prop (default false). Bind REST snapshots to userId and identityVersion. Reload/unmount retains existing draft-discard behavior; a mounted reconnect retains its draft. Details: [UI Block 1 notes](ui-block1-implementation.md).
+
 The root mounts one `NotificationProvider` inside `RealtimeProvider`, with the shared drawer and toast. Do not add a second notification provider or subscription on another screen. Import `useNotifications`, `NotificationSummary` and `AppointmentAlerts` from `@/components/realtime`.
 
 ```tsx

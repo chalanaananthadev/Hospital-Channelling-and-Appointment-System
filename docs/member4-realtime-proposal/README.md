@@ -14,6 +14,8 @@ Supun Jayawardana proposes the following UI additions for Criteria F: secure Web
 
 ## Implementation tracking
 
+[UI Block 1 implementation and verification](ui-block1-implementation.md) records the accepted dashboard shortcut/recent-alert delivery, scoped styling, integration points and remaining UI gaps. Supun subsequently approved three separate local commits, recorded in the tracker; no push or deployment is included.
+
 [Accepted walkthrough corrections](walkthrough-fixes.md) explains the login safety, doctor serving placeholder and booking response fixes accepted on 5 December, with current verification limits.
 
 [Leader handoff](leader-handoff.md), [local walkthrough and verification](local-walkthrough-review.md), and [actual UI versus the five proposals](ui-proposal-comparison.md) record the current review against source `77a6a86`. Local functional checks passed, but UI corrections, owner decisions and hosted verification remain. These review documents are prepared locally, not sent to the leader.

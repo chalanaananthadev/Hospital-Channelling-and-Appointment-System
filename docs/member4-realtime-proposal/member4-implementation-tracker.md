@@ -506,6 +506,28 @@ Files: login page and Next login route; DoctorCockpit; DoctorSessionDto; PublicD
 
 Each staged scope passed git diff --cached --check and its file list was inspected before commit. Source was unchanged during commit preparation; the recorded 165 backend, 3 login and 76 realtime test passes and browser/post-restart checks apply to the final code. Documentation links and evidence references were checked. Existing review documents were updated to reflect local commits while retaining historical observations. The documentation commit refers to itself by title to avoid a self-referential hash. These are local checkpoints on Supun-Jayawardana; test/main and hosting were not changed. Full production packaging remains blocked by the recorded Windows EPERM; no successful Docker, remote CI or hosted WSS check is claimed.
 
+## UI Block 1 — dashboard consultation shortcut and recent alerts
+
+Accepted by Supun on 5 December 2026, initially with explicit instruction not to commit. After reviewing the three titles/descriptions, Supun approved the separate local commits below, retaining the no-push/no-deployment boundary. Implemented over local checkpoint 2dae5f0. Test-pack authoring is paused while the accepted UI sequence is completed.
+
+Added reusable ActiveConsultations and RecentAlerts, safe dashboard selection/link/date helpers, scoped responsive dashboard CSS and nine focused tests. PatientHome reuses owned appointment reads and shared notification state; MyAppointmentsPage validates a chat query against owned active ONLINE records and passes optional autoOpen to the existing chat entry. Both patient snapshots are bound to user/identityVersion so previous-account data is not rendered. Existing totals, booking/cancellation, clinical controls, provider count and backend access rules remain intact. Detailed files, learning notes and evidence: [UI Block 1 implementation](ui-block1-implementation.md).
+
+Verification: **9 dashboard tests + 3 login tests + 76 realtime tests passed**; TypeScript no-emit check passed. Actual internal-browser checks verified waiting/active/closed states, live shortcut/alert insertion after an authorized doctor API call, exact chat auto-open and refresh/manual close, rejection of foreign/malformed/completed query targets, drawer read synchronization (4→3), live completion removal, logout cleanup and Kamal account isolation. At 1100px statistics use four columns; at 390px they use two columns and stacked panels. New main-content elements fit the narrow viewport; existing shared header caused 478px document width at 390px and is recorded as an open follow-up, not a full mobile-page pass.
+
+Reconnect uses the unchanged shared hook/provider and passed deterministic shared tests; a forced browser-network outage was not performed in this UI block. No new full production build was run against the active development folder; prior Windows standalone-packaging EPERM and hosted/Docker/remote CI checks remain open. Backend source was unchanged, so the earlier 165-test backend result was not repeated or claimed as a fresh run.
+
+Synthetic session 959175c5-5cce-4802-95a6-93461fa8c1d5 and two bookings were used: Amaya completed via queue Complete, Kamal/session cancelled, test alerts marked read. Audit rows remain; original seed clinical data/bookings were not edited by these checks. Browser left signed out and temporary viewport reset. UI Block 1 code/evidence are included in the approved local checkpoints below; no push, merge or deployment. Next blocks: appointment cards/historical alerts, chat styling, manager summary/layout; optional home remains excluded.
+
+### Approved UI Block 1 commit split
+
+| Order | Commit | Scope |
+| --- | --- | --- |
+| 1 | `c855720` — `feat(ui): add reusable patient dashboard consultation and alert panels` | Active selection/link/date helpers, reusable panels/styles/exports, nine tests and npm test command |
+| 2 | `c0c4dab` — `feat(patient): connect dashboard shortcuts to owned consultation chat` | Patient dashboard/appointment page integration, identity-bound snapshots and optional chat auto-open |
+| 3 | This documentation commit — `docs(member4): record UI Block 1 delivery and verification` | Tracker, learning notes, integration guide/map, proposal comparison, folder index and demo-only screenshot/cleanup evidence |
+
+Each staged file list was inspected and passed git diff --cached --check before commit. Documentation links and evidence references were checked. Application code was unchanged during commit preparation: the recorded 9 dashboard + 3 login + 76 realtime tests, TypeScript pass and live browser checks remain the validation evidence; no new test/build execution is claimed here. The documentation commit refers to itself by title to avoid a self-referential hash. All checkpoints are local on Supun-Jayawardana; test/main and hosting were not changed. Production packaging, forced browser-network interruption, shared-header mobile overflow and hosted/Docker/remote CI limitations remain as recorded above.
+
 ## Future entry format
 
 For each accepted block record: acceptance date, intended behavior, files/blocks changed, reason, affected screens and other-member integration, verification command/results, and remaining limitations. Mark a feature complete only when its required tests and walkthrough checks pass.

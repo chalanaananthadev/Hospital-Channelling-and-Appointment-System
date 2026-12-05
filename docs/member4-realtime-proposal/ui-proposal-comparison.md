@@ -6,6 +6,8 @@ The original AI-generated boards are design concepts, not pixel-perfect specific
 
 ## Proposal-by-proposal result
 
+Subsequent UI Block 1 delivery: active-consultation shortcuts, recent saved alerts, scoped dashboard typography and responsive statistics are now implemented and verified locally. Supun approved separate local commits recorded in the tracker. [Current screenshots and limits](ui-block1-implementation.md) supersede the dashboard gaps below; the table and earlier images retain the original review baseline. Search, appointment cards, doctor/manager layout and chat refinements remain separate UI blocks. Shared-header overflow at 390px remains open.
+
 | Original proposal | Present in the running UI | Gap or adaptation | Result |
 | --- | --- | --- | --- |
 | [01 dashboard/search](images/01-patient-dashboard-and-search.png) | Dashboard totals/quick actions, notification bell/summary, live search availability and preserved booking input/actions | No active-consultation Join shortcut or Recent Alerts list; generic welcome remains. Existing serif theme/plain tiles differ from the proposal's icons, sans-serif cards and teal header. | Partial: functional additions present; planned dashboard entry/presentation incomplete |

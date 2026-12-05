@@ -1,5 +1,7 @@
 # Member 4 integration map
 
+UI Block 1 adds ActiveConsultations/RecentAlerts, lib/patientDashboard.ts and patient-dashboard.module.css. PatientHome composes these from its existing owned REST snapshot/shared notification provider; MyAppointmentsPage validates an optional chat query against its owned active ONLINE records and passes autoOpen to ConsultationChatEntry. Both patient snapshots bind rows to userId/identityVersion. Default chat entry behavior and owner booking/clinical actions remain. See [UI Block 1 implementation](ui-block1-implementation.md) before editing those blocks.
+
 Use this map when another member edits an existing screen or service. Source markers beginning `Member 4 integration` identify the main insertion points. The shared internals live under `frontend/src/components/realtime`, `frontend/src/lib/realtimeClient.ts`, `frontend/src/lib/liveSession.ts` and `backend/src/main/java/com/medichannel/realtime`. Prefer the stable APIs in the [integration guide](integration-guide.md).
 
 | Existing file | Original responsibility | Member 4 insertion | Preserve when editing |
