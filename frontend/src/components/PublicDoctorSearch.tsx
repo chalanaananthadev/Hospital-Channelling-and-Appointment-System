@@ -44,7 +44,7 @@ interface Session {
 }
 
 interface BookingResponse {
-  id: string;
+  appointmentId: string;
   bookingReference: string;
   appointmentNumber: number;
   doctorName: string;
@@ -54,7 +54,7 @@ interface BookingResponse {
   estimatedTime: string;
   sessionType: "PHYSICAL" | "ONLINE";
   fee: number;
-  appointmentStatus: string;
+  status: string;
   paymentStatus: string;
 }
 
@@ -474,7 +474,7 @@ export default function PublicDoctorSearch() {
 
                     <p>
                       Status:{" "}
-                      {bookingResults[session.id].appointmentStatus}
+                      {bookingResults[session.id].status}
                     </p>
 
                     <p>
