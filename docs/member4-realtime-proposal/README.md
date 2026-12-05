@@ -1,6 +1,6 @@
 # Member 4 realtime UI proposal for leader acceptance
 
-Supun Jayawardana proposes the following UI additions for Criteria F: secure WebSockets, live queues, remaining slots, private consultation chat and targeted notifications. The visual direction has been approved by Supun; **group leader acceptance is pending**. The images are design concepts, not implemented screens.
+Supun Jayawardana proposes the following UI additions for Criteria F: secure WebSockets, live queues, remaining slots, private consultation chat and targeted notifications. The visual direction has been approved by Supun; **group leader acceptance is pending**. The images are the original design concepts. Blocks 1–9 now provide the realtime implementation; the 4–5 December review found a partial visual match and follow-up defects.
 
 | Review detail | Value |
 | --- | --- |
@@ -13,6 +13,10 @@ Supun Jayawardana proposes the following UI additions for Criteria F: secure Web
 | Reviewed code baseline | `2082969` |
 
 ## Implementation tracking
+
+[Accepted walkthrough corrections](walkthrough-fixes.md) explains the login safety, doctor serving placeholder and booking response fixes accepted on 5 December, with current verification limits.
+
+[Leader handoff](leader-handoff.md), [local walkthrough and verification](local-walkthrough-review.md), and [actual UI versus the five proposals](ui-proposal-comparison.md) record the current review against source `77a6a86`. Local functional checks passed, but UI corrections, owner decisions and hosted verification remain. These review documents are prepared locally, not sent to the leader.
 
 [Member 4 implementation tracker](member4-implementation-tracker.md) records accepted changes, their purpose, affected files and verification results.
 
@@ -49,4 +53,4 @@ The [home/index design](optional/home-page.md) is a separate, optional visual su
 Leader decision: **Pending**  
 Required revisions: **To be recorded by the leader**
 
-No application code is changed by this proposal package. No pull request or hosting change is included. On acceptance, implement on `Supun-Jayawardana`, synchronize from `origin/test`, and submit changes to `test` for review.
+The original proposal package did not change application code. Subsequent accepted Blocks 1–9 and the three walkthrough corrections are recorded in the tracker and local commits. The review/handoff package is committed separately as documentation/evidence only, with Supun's approval. No push, merge or deployment is included. Before team integration, compare with the latest `origin/test`, review the findings and agree the remaining UI work. The original security-proposal decision above now requires review of the implemented ticket-based approach rather than approval to begin implementation.

@@ -444,6 +444,68 @@ Commit: `b4ded88` — `feat(realtime): add Member 4 connection security foundati
 
 Block 5 checkpoint: `572295d` — `feat(realtime): add shared frontend connection provider`, using Supun's seven-bullet description. Block 6's approved four-commit delivery is recorded above.
 
+## Block 10 Local walkthrough, UI comparison and team handoff review
+
+Requested by Supun after Block 9: validate patient, doctor and manager flows, compare actual screens with the five approved design concepts, and prepare the leader handoff. Review conducted 4–5 December 2026 on source `77a6a86`, using the internal browser at localhost:3000 and backend 8080. **This block changes documentation/evidence only. No application fixes, commit, push, merge, deployment or message to the leader is included.**
+
+### What was reviewed and why
+
+- Added [local walkthrough](local-walkthrough-review.md), [UI proposal comparison](ui-proposal-comparison.md) and [leader handoff](leader-handoff.md), with ten demo-only browser screenshots and credential-free results under `evidence/local-review/`. Updated the folder index and original visual-board introduction to distinguish original proposals from current delivery.
+- The first backend process was outdated and omitted session correlation fields. After restart, the required response fields were present and live checks resumed. The reviewed checkout is known; the application does not independently report its running process SHA.
+- Browser booking, patient queue/chat, manager live row, targeted alerts, cross-tab read/logout and doctor draft preservation passed. Authorized API actors exercised session start/delay/cancellation and both queue Complete and clinical End & Lock while browser views observed updates. The report distinguishes API actions from browser clicks.
+- Actual production connection/store classes reconnected against the live backend with a fresh ticket, recovered a missed message and retained a draft without sending it. This used native Node WebSocket transport; a forced browser-network outage remains untested.
+- Created one isolated synthetic session and four bookings. Final independent reads confirmed two completed appointments, two cancelled appointments, a cancelled session and read test notifications. Audit rows/synthetic messages and one synthetic clinical diagnosis remain; unsaved clinical text was discarded on logout. Original seed records were not edited by these test actions.
+
+### Verification
+
+```text
+Fresh full backend suite: 163 passed, zero failures/errors/skips.
+Fresh frontend realtime suite: 76 passed.
+Verification-tool suite: 15 passed.
+Public preflight against normal localhost:3000/8080: four checks passed,
+  valid 101 upgrade; secureUpgradeVerified=false; fullHostedVerificationPassed=false.
+Prior full production build: Supun's successful Block 8 build; not repeated for docs only.
+Docker execution, remote CI and hosted HTTPS/WSS: still pending.
+```
+
+### Findings and team impact
+
+Core local realtime workflows passed, but the full approved visual presentation is **only partially implemented**. The dashboard lacks the proposed active-consultation shortcut/recent-alert list; manager summary/activity and final route placement need Member 5 agreement; typography, card hierarchy and state treatments differ. Embedded chat is an accepted Block 8 adaptation. The optional home redesign remains excluded.
+
+Concrete findings require a separately explained/accepted correction block: login before hydration can submit credentials through native GET (High, Member 1); doctor pre-start rendering can show `#undefined` (Members 2/4); booking confirmation reads `appointmentStatus` rather than response `status` (Member 3); historical consultation alerts need clearer context (Member 4). The login reproduction used synthetic demo credentials only; unsafe URLs/authentication material are excluded from the evidence. Registration's similar form pattern was identified in source, not reproduced.
+
+Cancellation preserves existing non-recycled appointment numbering: a filled session remains at zero available numbers after a cancellation. Leader/Member 3 must confirm this against RT-02 before changing owner business rules. Integration guide/map remain the reusable foundation for other members; no duplicate connection or unrelated clinical/reception workflow was introduced.
+
+Prepared handoff records these limits and pending decisions. It has not been sent or accepted by the leader. Latest remote `test` integration was not checked in this review. Browser left signed out; private views clear in both tabs. Supun subsequently reviewed and approved including these review files in the separate documentation commit below.
+
+## Accepted walkthrough corrections — 5 December 2026
+
+Supun reviewed the exact proposed code blocks and accepted three corrections following Block 10. See [walkthrough-fixes.md](walkthrough-fixes.md) for the learning notes, file ownership and verification boundaries.
+
+- AUTH-01: login page explicitly uses POST, waits for hydration before enabling credential controls, guards submit and explains JavaScript requirement. Login API rejects non-JSON requests with 415/no-store before backend authentication. Existing JSON login/cookie/redirect logic remains. Registration is a separate follow-up, not silently included.
+- UI-01: DoctorCockpit treats missing/null serving values as the placeholder. DoctorSessionDto explicitly serializes null nowServing while preserving other global NON_NULL behavior.
+- UI-02: PublicDoctorSearch BookingResponse uses appointmentId/status and displays status, matching the backend response. Booking business rules remain unchanged.
+- Added three executable login regression checks and two DTO serialization checks. Full backend suite: **165 passed**, zero failures/errors/skips. Frontend login checks: **3 passed**; existing realtime checks: **76 passed**. The new npm script is test:walkthrough-fixes.
+- Local HTTP check: native form POST returns 415; initial HTML uses POST/disabled controls. After preserving the mixed generated cache outside the repository and Supun restarting frontend again, the internal browser completed all three screen checks: invalid login stays at /login with generic error; valid login loads the authenticated dashboard; a new synthetic booking shows Status: BOOKED; the matching OPEN doctor session shows an em dash, not #undefined. Screenshots/results are linked in the correction notes. Login with JavaScript disabled/throttled was covered at the initial-HTML/route-test boundary, not by a browser throttling feature.
+- Build compiled, passed lint/type checks and generated all 18 pages, then failed Windows standalone packaging with EPERM. Full production build is not recorded as passed for this correction block. Supun subsequently restarted the backend and the DTO response was verified live as recorded below. Hosting/Docker/remote CI are still pending.
+
+Browser follow-up: before restart, the running backend omitted null nowServing, so the browser placeholder check proved compatibility with the older response. The isolated test session (015c3f6b-e5d4-45da-8fc3-9a4fb0da34e1) and browser booking (bd8966a5-fcf1-45d1-b968-914c8bc02186) were cancelled after checks; audit rows remain. No original seed booking/clinical note was changed by the checks. Browser left signed out at /login. Source was not changed during this browser follow-up, so the recorded 165 backend / 3 login / 76 realtime test results remain applicable; no redundant test run or new production build is claimed.
+
+Backend restart follow-up, 5 December 2026 at 10:41 Asia/Colombo: Supun restarted the existing backend command in VS Code and reported startup on port 8080. A fresh demo-doctor login and read of /api/doctor/sessions?date=2026-12-05 through the localhost:3000 proxy returned HTTP 200. An OPEN session (d646486e-f868-4d6d-8081-ce223b2d6f98) had an own nowServing property whose value was null. Both property presence and null equality were asserted, closing the pending live serialization check. Credential-free [response evidence](evidence/walkthrough-fixes/explicit-null-verification.json) is saved separately from the pre-restart browser result. This check did not mutate sessions, appointments or clinical data. It verifies the response behavior, not an independently exposed build SHA. Full production packaging and hosting checks remain pending. No commit, push, merge or deployment was performed.
+
+Files: login page and Next login route; DoctorCockpit; DoctorSessionDto; PublicDoctorSearch; frontend/tests/login.test.cjs; backend DoctorSessionSerializationTest; frontend/package.json test command; this tracker, folder index and correction notes. No backend authentication rule, database migration, global theme or unrelated member workflow changed. Supun reviewed the four titles/descriptions and approved separate local commits; no push, merge or deployment.
+
+### Approved correction and review commit split
+
+| Order | Commit | Scope |
+| --- | --- | --- |
+| 1 | `88cc1eb` — `fix(auth): prevent native GET login submissions` | Login page, Next login route, three regression tests and npm test command |
+| 2 | `db08ad3` — `fix(doctor): handle empty serving numbers consistently` | Doctor placeholder, explicit-null DTO and two serialization tests |
+| 3 | `6e209ef` — `fix(booking): align confirmation with appointment response` | BookingResponse field names and status display |
+| 4 | This documentation commit — `docs(member4): record walkthrough findings and verified fixes` | Earlier local review/handoff package, visual comparison, tracker, correction notes and demo-only evidence |
+
+Each staged scope passed git diff --cached --check and its file list was inspected before commit. Source was unchanged during commit preparation; the recorded 165 backend, 3 login and 76 realtime test passes and browser/post-restart checks apply to the final code. Documentation links and evidence references were checked. Existing review documents were updated to reflect local commits while retaining historical observations. The documentation commit refers to itself by title to avoid a self-referential hash. These are local checkpoints on Supun-Jayawardana; test/main and hosting were not changed. Full production packaging remains blocked by the recorded Windows EPERM; no successful Docker, remote CI or hosted WSS check is claimed.
+
 ## Future entry format
 
 For each accepted block record: acceptance date, intended behavior, files/blocks changed, reason, affected screens and other-member integration, verification command/results, and remaining limitations. Mark a feature complete only when its required tests and walkthrough checks pass.

@@ -1,6 +1,6 @@
 # Five Member 4 visual proposals
 
-These mockups show the proposed presentation and integration points. Sample text/data and schematic recreations are illustrative; the existing code, assignment rules and approved scope govern behavior. The proposed UI is not yet implemented.
+These original mockups show the proposed presentation and integration points. Sample text/data and schematic recreations are illustrative; the existing code, assignment rules and approved scope govern behavior. Realtime components were implemented in Blocks 1–9, but the complete visual presentation is not yet delivered. See the [4–5 December actual-screen comparison](ui-proposal-comparison.md) for implemented features, accepted adaptations and remaining gaps.
 
 ## 1 Patient dashboard and doctor search
 
