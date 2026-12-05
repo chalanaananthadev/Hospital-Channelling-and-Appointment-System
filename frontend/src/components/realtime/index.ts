@@ -12,6 +12,7 @@ export { NotificationProvider, useNotifications } from "./NotificationProvider";
 export { NotificationBell } from "./NotificationBell";
 export { NotificationDrawer } from "./NotificationDrawer";
 export { NotificationToast } from "./NotificationToast";
-export { NotificationSummary, AppointmentAlerts } from "./NotificationAlerts";
+export { NotificationSummary, AppointmentAlerts, RecentAlerts } from "./NotificationAlerts";
+export { ActiveConsultations } from "./ActiveConsultations";
 export { useConsultationChat } from "./useConsultationChat";
 export { ConsultationChat, ConsultationChatEntry } from "./ConsultationChat";
