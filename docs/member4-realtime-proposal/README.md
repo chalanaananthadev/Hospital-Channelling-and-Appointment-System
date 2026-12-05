@@ -12,9 +12,13 @@ Supun Jayawardana proposes the following UI additions for Criteria F: secure Web
 | Hosted release branch | `main` |
 | Reviewed code baseline | `2082969` |
 
+## Final local delivery status
+
+[Final team ownership/completion map](team-brief-completion-status.md) identifies missing requirements by the delegation guide. Member4 local implementation is delivered; hosted WSS and remaining acceptance are pending. [Patients-before-me delivery](patients-before-me-implementation.md) includes normal3000/8080 verification after restart. The final handoff and tracker record the approved local commits; no push/deployment.
+
 ## Implementation tracking
 
-[Demo-account test pack](test-pack/README.md): setup/accounts, quick demonstration order, 63 detailed WebSocket/status/UI cases and a separate execution record. New-run outcomes are all Not run; earlier verification is reference evidence.
+[Demo-account test pack](test-pack/README.md): setup/accounts, quick demonstration order, 63 detailed WebSocket/status/UI cases and a separate execution record. Blank new-run templates remain Not run; actual baseline and follow-up results are linked in the pack and are not all passes.
 
 [Five-screen UI alignment](five-screen-ui-alignment.md) records Supun's subsequent request to finish all approved screens, shared presentation changes, adaptations and the current verification checkpoint. These changes are delivered as approved local commits recorded in the tracker.
 

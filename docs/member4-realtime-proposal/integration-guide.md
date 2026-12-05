@@ -4,6 +4,8 @@ Owner: Supun Jayawardana, Member 4. Contract introduced in Blocks 1–8. This gu
 
 ## Start here
 
+Accepted patients-before-me addition (5 December 2026): [implementation and integration contract](patients-before-me-implementation.md). The owned patient appointment response adds `sessionStatus`, `delayMinutes` and nullable `patientsBeforeMe`. Its queue card consumes that coherent private snapshot through the existing list refresh; public topics keep their six-field contract. Member5 ARRIVED changes should use the existing after-commit refresh bridge. Legacy public-only indicator callers remain supported.
+
 - Frontend components/hooks: import from `@/components/realtime`.
 - Shared transport types: import from `@/types/realtime`.
 - Backend refresh bridge: inject `com.medichannel.realtime.RealtimeSessionEvents`.
