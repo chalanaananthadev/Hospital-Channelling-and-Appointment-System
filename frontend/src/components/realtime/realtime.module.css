@@ -8,6 +8,9 @@
 .queueNumbers strong { font-size:1.45rem; color:#135d53; letter-spacing:-.035em; }
 .queueNumbers span { color:#586d78; font-size:.86rem; } .queueNumbers b { color:#1c4554; font-size:1.1rem; }
 .queue p { margin:8px 0 0; font-size:.82rem; line-height:1.6; color:#5a6e75; }
+.queuePosition { margin-top:12px; padding-top:10px; border-top:1px solid #d3e6e1; color:#234f48; }
+.queuePosition b { font-size:.95rem; overflow-wrap:anywhere; }
+.queuePosition p { margin-top:4px; }
 .queue .delay,.delay { display:block; color:#8a5a15; font-size:.78rem; margin-top:5px; }
 .refresh { border:0; padding:5px 0; background:transparent; color:#086956; font:600 .8rem system-ui,sans-serif; text-decoration:underline; cursor:pointer; }
 .monitor { margin-top:24px; padding:24px; background:#fff; border:1px solid #dce7ed; border-radius:20px; box-shadow:0 12px 36px #193d5010; font-family:system-ui,sans-serif; }

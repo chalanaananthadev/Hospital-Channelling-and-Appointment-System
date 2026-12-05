@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test:realtime": "node --test tests/realtime.test.cjs tests/liveSession.test.cjs tests/notifications.test.cjs tests/chat.test.cjs",
+    "test:realtime": "node --test tests/realtime.test.cjs tests/liveSession.test.cjs tests/notifications.test.cjs tests/chat.test.cjs tests/patientQueue.test.cjs",
     "test:walkthrough-fixes": "node --test tests/login.test.cjs",
     "test:patient-dashboard": "node --test tests/patientDashboard.test.cjs",
     "test:proposal-ui": "node --test tests/proposalUi.test.cjs"

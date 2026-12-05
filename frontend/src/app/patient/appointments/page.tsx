@@ -194,7 +194,10 @@ export default function MyAppointmentsPage() {
                 {/* Member 4 integration: private context and session-specific tracking. */}
                 <AppointmentAlerts appointmentId={appointment.appointmentId} sessionId={appointment.sessionId} appointmentStatus={appointment.status} />
                 <LiveQueueIndicator sessionId={appointment.sessionId}
-                  appointmentNumber={appointment.appointmentNumber} appointmentStatus={appointment.status} />
+                  appointmentNumber={appointment.appointmentNumber} appointmentStatus={appointment.status}
+                  patientQueue={{ sessionStatus: appointment.sessionStatus, nowServing: appointment.nowServing,
+                    delayMinutes: appointment.delayMinutes, patientsBeforeMe: appointment.patientsBeforeMe,
+                    sessionType: appointment.sessionType }} refreshState={live} />
 
                 {/* Member 4 integration: online-only, appointment-scoped chat; server controls eligibility. */}
                 {appointment.sessionType === "ONLINE" && <ConsultationChatEntry key={`${identityVersion}-${appointment.appointmentId}`} appointmentId={appointment.appointmentId} status={appointment.status}

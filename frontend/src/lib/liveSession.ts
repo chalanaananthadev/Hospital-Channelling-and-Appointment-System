@@ -3,6 +3,32 @@ import type { SessionUpdate } from "../types/realtime";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const ALL_SESSION_UPDATES = "/topic/sessions";
 
+export interface PatientQueueSnapshot {
+  sessionStatus: string;
+  nowServing: number | null;
+  delayMinutes: number;
+  patientsBeforeMe: number | null;
+  sessionType: string;
+}
+
+/** Count is server-owned: never derive it from ticket-number subtraction or default missing data to zero. */
+export function patientsBeforePresentation(queue: PatientQueueSnapshot, appointmentStatus: string,
+  state: { stale?: boolean; syncing?: boolean } = {}) {
+  if (["COMPLETED", "CANCELLED", "NO_SHOW"].includes(appointmentStatus)
+      || queue.sessionStatus !== "IN_PROGRESS") return null;
+  if (appointmentStatus === "IN_CONSULTATION") return { label: "Your consultation is in progress.", detail: "" };
+  if (queue.sessionType === "PHYSICAL" && appointmentStatus === "BOOKED")
+    return { label: "Check in at reception to join the queue.", detail: "Only checked-in patients count as waiting." };
+  if (!Number.isInteger(queue.patientsBeforeMe) || queue.patientsBeforeMe === null || queue.patientsBeforeMe < 0)
+    return { label: "Patients before you: unavailable", detail: "Refresh to check your queue position." };
+  const prefix = state.stale ? "Last known patients before you" : "Patients before you";
+  return { label: `${prefix}: ${queue.patientsBeforeMe}`,
+    detail: state.stale ? "Reconnect or refresh to confirm your current position."
+      : state.syncing ? "Updating your queue position…"
+      : queue.patientsBeforeMe === 0 ? "No patients before you. Waiting for the doctor to call."
+      : "Includes the patient currently consulting, if there is one." };
+}
+
 export function sessionTopic(sessionId: string, kind: "queue" | "slots" = "queue"): string {
   if (!UUID.test(sessionId)) throw new Error("Invalid session ID");
   return `/topic/session.${sessionId}.${kind}`;
