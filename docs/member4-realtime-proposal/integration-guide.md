@@ -157,6 +157,14 @@ Import ActiveConsultations and RecentAlerts from @/components/realtime. ActiveCo
 
 The chat query parameter is only an opening intent: appointments/page.tsx matches it against the current owned active ONLINE list before setting ConsultationChatEntry's optional autoOpen prop (default false). Bind REST snapshots to userId and identityVersion. Reload/unmount retains existing draft-discard behavior; a mounted reconnect retains its draft. Details: [UI Block 1 notes](ui-block1-implementation.md).
 
+### Subsequent five-screen UI alignment
+
+Use the optional `useChatUnread(appointmentId, visible)` export for a local new-message badge; it shares the existing subscription registry, counts only new unique messages from the other participant and resets on view/resource/identity changes. It does not implement persistent read receipts. Keep ConsultationPad mounted while switching Notes/Chat.
+
+AppointmentAlerts accepts optional appointmentStatus to label terminal-appointment notices as historical with a timestamp. Existing callers can omit the prop. StatusPill/UiIcon and proposal-ui.module.css supply scoped presentation; doctor overrides must stay under its wrapper rather than altering shared portal.css.
+
+OperationalQueueMonitor now derives four summary totals and eight observed snapshot changes for the current user/identity/date. Terminal rows do not inflate active waiting/available/delay totals. Date/account/remount resets observed history. Preserve the optional date/title/onSessionSelect API when Member 5 embeds it; do not mistake the observations for persisted business audit events. [Full alignment notes](five-screen-ui-alignment.md) identify each changed file and verification boundary.
+
 The root mounts one `NotificationProvider` inside `RealtimeProvider`, with the shared drawer and toast. Do not add a second notification provider or subscription on another screen. Import `useNotifications`, `NotificationSummary` and `AppointmentAlerts` from `@/components/realtime`.
 
 ```tsx

@@ -14,6 +14,10 @@ Supun Jayawardana proposes the following UI additions for Criteria F: secure Web
 
 ## Implementation tracking
 
+[Demo-account test pack](test-pack/README.md): setup/accounts, quick demonstration order, 63 detailed WebSocket/status/UI cases and a separate execution record. New-run outcomes are all Not run; earlier verification is reference evidence.
+
+[Five-screen UI alignment](five-screen-ui-alignment.md) records Supun's subsequent request to finish all approved screens, shared presentation changes, adaptations and the current verification checkpoint. These changes are delivered as approved local commits recorded in the tracker.
+
 [UI Block 1 implementation and verification](ui-block1-implementation.md) records the accepted dashboard shortcut/recent-alert delivery, scoped styling, integration points and remaining UI gaps. Supun subsequently approved three separate local commits, recorded in the tracker; no push or deployment is included.
 
 [Accepted walkthrough corrections](walkthrough-fixes.md) explains the login safety, doctor serving placeholder and booking response fixes accepted on 5 December, with current verification limits.

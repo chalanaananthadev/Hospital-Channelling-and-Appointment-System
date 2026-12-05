@@ -4,7 +4,13 @@ Reviewed 4–5 December 2026, source `77a6a86`, internal browser at localhost:30
 
 The original AI-generated boards are design concepts, not pixel-perfect specifications. Sample doctors, dates, numbers and decorative assets are illustrative. The comparison evaluates promised entry points, information hierarchy, state communication and scoped visual direction while preserving other members' workflows. Screenshots were captured at the internal browser's approximately 828-pixel-wide pane; this is not an exhaustive desktop/mobile breakpoint audit.
 
-## Proposal-by-proposal result
+## Current five-screen alignment
+
+Supun subsequently requested completion of all five areas. [Five-screen implementation, verification and current screenshots](five-screen-ui-alignment.md) supersede the original gaps below. Current local delivery includes dashboard/search icons and compact cards, appointment status/type/payment pills and historical context, scoped doctor styling/local new-message badge, manager summaries/observed activity, full-width chat composer/consistent messages and typed notification styling. The shared-header overflow was corrected and all five page groups checked at 390px without page overflow. Changes are delivered as approved local commits; leader visual acceptance is pending.
+
+Embedded chat/full-height notification drawer and the existing manager mount are documented adaptations. Operations activity is view-local observation, not persistent audit. The original boards remain concepts, not a claim of pixel-perfect output or a replacement for Member 5's reception work.
+
+## Original proposal-by-proposal review baseline
 
 Subsequent UI Block 1 delivery: active-consultation shortcuts, recent saved alerts, scoped dashboard typography and responsive statistics are now implemented and verified locally. Supun approved separate local commits recorded in the tracker. [Current screenshots and limits](ui-block1-implementation.md) supersede the dashboard gaps below; the table and earlier images retain the original review baseline. Search, appointment cards, doctor/manager layout and chat refinements remain separate UI blocks. Shared-header overflow at 390px remains open.
 

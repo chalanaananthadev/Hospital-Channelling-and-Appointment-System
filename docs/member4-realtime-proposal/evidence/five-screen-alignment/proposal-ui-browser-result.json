@@ -1,0 +1,8 @@
+{
+  "sessionId": "6d30bc71-4bf8-4d7b-be23-88ded0e4ca6b",
+  "appointmentId": "c2a79efd-10ba-4607-949f-2b544a975d8f",
+  "secondAppointmentId": "159c4f64-c06c-4515-9d66-fb94f0fbba1a",
+  "started": true,
+  "clinicalCompletion": true,
+  "cleanup": "PASS: both synthetic bookings completed, test session cancelled, test notifications read; audit data retained"
+}

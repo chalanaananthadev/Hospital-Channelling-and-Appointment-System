@@ -4,19 +4,19 @@ Prepared for Chalana Anantha by Supun Jayawardana. Review conducted 4–5 Decemb
 
 ## Decision requested
 
-Update, 5 December: Supun subsequently accepted the three concrete corrections AUTH-01/UI-01/UI-02, delivered as local commits 88cc1eb, db08ad3 and 6e209ef. See [correction notes and current verification limits](walkthrough-fixes.md). The findings below preserve the original review evidence. Registration, UI alignment and hosted verification remain open.
+Update, 5 December: Supun accepted AUTH-01/UI-01/UI-02, delivered as local commits 88cc1eb, db08ad3 and 6e209ef, and UI Block 1 as c855720/c0c4dab/fed43fb. Subsequent completion of [all five UI areas](five-screen-ui-alignment.md) is implemented/tested locally and delivered in the approved local commit split. The findings below retain historical evidence with current dispositions. Registration-form review, leader visual acceptance, Member 5 integration and hosted verification remain open.
 
-Review the implemented realtime foundation and the open findings before approving final integration/release. Core realtime workflows passed local checks after restarting an outdated backend process. The UI is a **partial visual match** to the five approved design concepts; it is not a finished reproduction of those designs. A concrete login form issue also needs Member 1 review before hosted release.
+Review the implemented realtime foundation, five-screen UI alignment and open release checks before approving integration. Core workflows and scoped UI changes passed local checks. Current screens implement the concepts with documented embedded-chat/drawer/manager adaptations rather than pixel-perfect board reproduction. The reported login defect is corrected; Member 1 should still review the registration form's similar source pattern before hosted release.
 
 ## Requirements and delivery status
 
 | Member 4 requirement | Delivered | Acceptance boundary |
 | --- | --- | --- |
 | Secure STOMP connection | Short-lived tickets, subscription/send/outbound authorization, expiry/account checks, heartbeats and cleanup | Local transport/security tests pass; hosted HTTPS/WSS remains unverified |
-| RT-01 live queues | Session-specific serving updates, patient/doctor refresh and manager monitor | Local active-queue flow passes; doctor pre-start `#undefined` display needs correction |
+| RT-01 live queues | Session-specific serving updates, patient/doctor refresh and manager monitor | Local flow passes; pre-start placeholder and explicit-null response corrected and verified |
 | RT-02 remaining numbers | Safe snapshots, live list refresh and no-store availability | Local allocation/cancellation follows the existing non-recycled numbering rule; confirm the guide's cancellation interpretation below |
-| RT-03 consultation chat | Appointment-private online chat, typing, max 1000 characters, existing AES-GCM persistence, history, both completion paths | Local flow passes; visual alignment and forced browser-network interruption remain separate checks |
-| RT-04 targeted alerts | Called, three-away, consultation-started, delay and cancellation alerts; bell/drawer/toasts/card context; owned reads | Local delivery/read synchronization passes; historical-alert presentation can be clearer |
+| RT-03 consultation chat | Appointment-private online chat, typing, max 1000 characters, existing AES-GCM persistence, history, both completion paths | Local flows and scoped styling pass; forced browser-network outage/hosted checks remain separate |
+| RT-04 targeted alerts | Called, three-away, consultation-started, delay and cancellation alerts; bell/drawer/toasts/card context; owned reads | Local delivery/read sync passes; historical notices now labelled and timestamped |
 | Local/hosted preparation | Docker build-time endpoint, local defaults, CI coverage, public verification script/runbook | Prepared and committed locally; Docker execution, remote CI and actual hosted checks pending |
 
 ## Reusable team APIs
@@ -39,8 +39,8 @@ Full contracts and insertion points: [integration guide](integration-guide.md), 
 ## Validation evidence
 
 - Fresh full backend suite during this review: **163 passed**, zero failures/errors/skips.
-- Fresh frontend realtime suite: **76 passed**; verification-tool suite: **15 passed**.
-- Latest full application production build passed in Supun's VS Code terminal under Block 8. This review changes documentation only; no new build result is claimed.
+- Latest frontend checks: **98 passed** (76 realtime, 3 login, 9 dashboard, 10 proposal UI); verification-tool suite previously **15 passed**. Latest backend correction checkpoint: **165 passed**; no backend source changed in UI alignment, so it was not rerun for that frontend work.
+- Latest completely successful production build was Supun's Block 8 build. A later correction build compiled/type-checked/generated pages but failed standalone packaging with Windows EPERM. No full production build pass is claimed for the latest UI; avoid building into the active dev server's .next folder.
 - Live localhost:3000/8080: browser booking; serving-number/manager waiting updates; targeted alerts; delay and duplicate suppression; cross-tab mark-read; patient chat; unsaved clinical draft preservation; both completion paths; booking/session cancellation; cross-tab logout.
 - Live reconnect used the actual `RealtimeConnection` and `ChatStore` classes with a native Node WebSocket against the backend: a fresh ticket, missed-message recovery, retained draft and zero automatic draft sends. Browser SockJS communication was exercised separately. A forced browser-network outage was not performed.
 - Public preflight passed on localhost:3000/8080, including a valid 101 upgrade. It correctly reported `secureUpgradeVerified=false` and `fullHostedVerificationPassed=false`.
@@ -54,12 +54,12 @@ Detailed steps, test data and boundaries: [local walkthrough](local-walkthrough-
 | High | Login submitted before hydration fell back to native GET, putting demo form credentials in the URL. The form has no explicit method. | Member 1: add a safe native submission/hydration strategy and verify with JavaScript unavailable/slow. No real credentials were used and the unsafe URL is not included in this package. |
 | Medium | Doctor's OPEN/unstarted session shows `#undefined` because an omitted nullable nowServing passes an `!== null` test. | Member 2 with Member 4: handle null/undefined safely and review DTO null serialization. |
 | Medium | Booking confirmation leaves Status blank: frontend reads appointmentStatus while PatientAppointmentResponse provides status. | Member 3: align the response type/display and add a meaningful contract check. |
-| UI acceptance | Dashboard lacks proposed active-consultation shortcut/recent-alert list; manager lacks proposed summary tiles/activity section; card hierarchy/icons/type badges remain different. | Supun + relevant page owners: review the comparison and approve a scoped UI alignment block. |
-| UX | A historical unread consultation-started alert can appear on an already completed card with no historical label/timestamp. | Member 4: distinguish historical alerts from current consultation state; preserve notification history. |
+| UI acceptance | Original gaps: dashboard entry/alerts, manager summary/activity and card/icon hierarchy. | Implemented across five scoped areas; leader visual acceptance and Member 5's eventual placement remain pending. See current screenshots. |
+| UX | Original completed-card notice lacked historical context. | Corrected: terminal cards label earlier updates and show timestamps while retaining history/read actions. |
 | Business interpretation | Cancellation refreshes views but does not recycle issued appointment numbers; a filled session remains at zero available numbers after cancelling the highest issued booking. | Leader + Member 3: confirm guide RT-02 wording versus the existing allocation policy before changing booking rules. |
 | Team integration | Monitor is embedded under `/manager`; original session-management UI is associated with `/admin` in the proposal baseline. | Member 5/leader: agree final route/placement; this review did not relocate management features. |
 
-The registration form has the same missing-method pattern in source; that case was not submitted/reproduced during this review and should be included in Member 1's form review.
+AUTH-01, UI-01 and UI-02 in the original finding rows above were fixed in the separate correction commits; do not treat them as still awaiting implementation. The registration form has the same missing-method pattern in source; that case was not submitted/reproduced during this review and should be included in Member 1's form review.
 
 ## Hosting and release work still pending
 

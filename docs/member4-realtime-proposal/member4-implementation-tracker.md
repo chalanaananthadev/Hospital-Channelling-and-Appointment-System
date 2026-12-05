@@ -528,6 +528,40 @@ Synthetic session 959175c5-5cce-4802-95a6-93461fa8c1d5 and two bookings were use
 
 Each staged file list was inspected and passed git diff --cached --check before commit. Documentation links and evidence references were checked. Application code was unchanged during commit preparation: the recorded 9 dashboard + 3 login + 76 realtime tests, TypeScript pass and live browser checks remain the validation evidence; no new test/build execution is claimed here. The documentation commit refers to itself by title to avoid a self-referential hash. All checkpoints are local on Supun-Jayawardana; test/main and hosting were not changed. Production packaging, forced browser-network interruption, shared-header mobile overflow and hosted/Docker/remote CI limitations remain as recorded above.
 
+## Remaining five-screen UI alignment — 5 December 2026
+
+Supun requested "do all 5" after reviewing the remaining UI gaps, then asked to continue the ongoing work. Implemented over fed43fb; Supun subsequently reviewed and approved the five local commits below. No push/deployment. Scope: dashboard/search, appointment cards/historical alerts, scoped doctor theme/local Chat new-message badge, manager summaries/observed activity, chat/notification consistency and shared-header mobile wrapping. Optional home redesign and Member 5's reception business implementation remain excluded. Full changed-file/behavior notes: [five-screen alignment](five-screen-ui-alignment.md).
+
+Current checkpoint: 10 new presentation/hook tests + 9 dashboard + 3 login + 76 realtime checks passed (98 total); TypeScript passed. Browser verified manager summary/observed delay, new browser booking, active chat, browser reply, drawer and full-width composer. Manager/search/patient-chat pages fit the 390px test viewport, correcting the earlier shared-header overflow. Source text encoding found during doctor review was corrected.
+
+After Supun's backend restart, final live checks passed: doctor local badge 1→0, saved patient/doctor messages, unsaved diagnosis retained through tab switches and a delay refresh, actual browser Queue Complete, separate clinical End & Lock API, patient closed-chat lock/history and dated historical notice. All five page groups fit the 390px test viewport (375px document width); doctor queue uses its horizontal table scroller. The shared header overflow is corrected in this checked layout. TypeScript and the 10 new presentation tests passed again after final source changes; total recorded frontend checks remain 98.
+
+Synthetic session 6d30bc71-4bf8-4d7b-be23-88ded0e4ca6b is CANCELLED; both test bookings independently confirmed COMPLETED; test notifications marked read. New synthetic messages/consultations and one synthetic diagnosis remain; unsaved notes discarded on logout. Original seed appointments/clinical data/unread flags were not edited by these actions. Screenshots and credential-free cleanup result are linked in the implementation note. Browser left signed out, viewport reset. No backend/schema/authentication permission changes were made. Full production packaging, hosted WSS, Docker and remote CI checks remain pending. Current UI source/docs are included in the approved local commits; no push, merge or deployment.
+
+Coverage boundary: all five approved concept areas are aligned to the existing app with documented adaptations, not a pixel-perfect standalone redesign. Chat stays embedded, its doctor count is view-local, manager activity is observed snapshot history for the mounted view (not durable audit/reporting), and existing Member 5 routes/business actions are retained. Leader visual acceptance and Member 5's eventual integration remain separate decisions.
+
+Final source checkpoint: combined frontend execution after corrections passed all **98 tests with zero failures/skips**, and TypeScript no-emit passed. Documentation validation checked 164 relative file/anchor references with no missing targets; git diff --check passed. No production build was run against the active dev directory at the verification checkpoint; the later approved commit split is recorded below.
+
+## Demo-account test scenarios and execution pack
+
+After completing the prioritized UI work, fulfilled Supun's earlier request for test scenarios/cases using the demo accounts. Added [test-pack/README.md](test-pack/README.md), [63 detailed cases](test-pack/test-cases.md) and [execution record](test-pack/execution-record.md). Coverage: all connection/session/appointment states, five private notification kinds, remaining-number policy, chat limits/history/typing/pending/uncertain/closed states, both completion paths, unsaved clinical notes, local badge, private permissions/tickets/outbound checks, reconnect/logout, all five UI areas, responsive behavior and local/hosted transport boundaries.
+
+The plan includes existing local demo logins, separate-browser-profile instructions, fresh synthetic fixtures, quick presentation order and cleanup. Admin credentials remain configuration-owned; account-lock/password tests use disposable fixtures. Advanced security/concurrency/history tests are identified as automated/integration cases instead of implying missing UI actions exist. Every new execution result starts Not run; previous 98 frontend/165-backend checkpoint and browser evidence are linked only as reference, not prefilled manual passes. Pack/docs are included in the approved documentation commit. No additional test-account/database mutation was performed merely to author these cases; no push/deployment.
+
+## Approved five-screen commit checkpoint
+
+Supun reviewed the five titles/descriptions and approved them before committing, retaining no-push/no-deployment. Staged file lists were inspected and each passed git diff --cached --check.
+
+| Order | Commit | Scope |
+| --- | --- | --- |
+| 1 | `499736a` — `feat(realtime-ui): add shared presentation and state components` | Shared UI/helpers/hooks/styles/exports and presentation tests |
+| 2 | `629090c` — `feat(patient): align dashboard search and appointment cards` | Patient dashboard, appointments and public search |
+| 3 | `a29cc74` — `feat(portals): align doctor workspace and manager overview` | Existing staff page integrations |
+| 4 | `33ad440` — `fix(ui): prevent shared navigation overflow on mobile` | Shared header and responsive navigation styles |
+| 5 | This documentation commit — `docs(member4): record UI alignment and demo-account test plan` | Tracker/handoff/comparison/integration notes, five-screen evidence and 63-case plan |
+
+No source changes were introduced during commit preparation; the 98 frontend/TypeScript and live-browser evidence above applies. The documentation commit identifies itself by title. Supun additionally supplied the complete written brief and requested a whole-system criteria comparison followed by case execution/reporting against this committed baseline. Those new results will be recorded separately after this checkpoint, without passing unexecuted cases by inference. No main/test update, push or deployment.
+
 ## Future entry format
 
 For each accepted block record: acceptance date, intended behavior, files/blocks changed, reason, affected screens and other-member integration, verification command/results, and remaining limitations. Mark a feature complete only when its required tests and walkthrough checks pass.
