@@ -5,6 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
 import { ConsultationChat } from "@/components/realtime";
 import chatStyles from "@/components/realtime/consultation-chat.module.css";
+import proposalStyles from "@/components/realtime/proposal-ui.module.css";
+import { UiIcon } from "@/components/realtime/UiIcon";
+import { useChatUnread } from "@/components/realtime/useChatUnread";
 import { ConsultationPad } from "@/components/doctor/ConsultationPad";
 import {
   AlertBanner,
@@ -199,6 +202,7 @@ export function DoctorCockpit() {
   const selectedAppointment: QueueAppointment | null =
     queue.find((a) => a.appointmentId === selectedAppointmentId) ??
     inConsultationAppt;
+  const unreadChat = useChatUnread(selectedAppointment?.appointmentType === "ONLINE" ? selectedAppointment.appointmentId : null, workspaceTab === "chat");
 
   const readyStatus =
     activeSession?.sessionType === "PHYSICAL" ? "ARRIVED" : "BOOKED";
@@ -207,7 +211,7 @@ export function DoctorCockpit() {
   ).length;
 
   return (
-    <main className="mc-shell">
+    <main className={`mc-shell ${proposalStyles.doctor}`}>
       <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
       <header className="mc-hero mc-no-print">
         <div>
@@ -216,7 +220,7 @@ export function DoctorCockpit() {
           </span>
           <h1>Doctor Workspace &amp; Live Queue</h1>
           <p>
-            Run your daily channelling sessions, call waiting patients in order (BR-08), and author AES-256-GCM encrypted clinical notes and prescriptions (BR-09).
+            Manage your clinic queue and keep clinical notes alongside private consultation messages.
           </p>
         </div>
         <div className="mc-hero-meta">
@@ -344,11 +348,11 @@ export function DoctorCockpit() {
                       ? "linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%)"
                       : "#fafdff",
                     border: isSelected
-                      ? "2px solid #0284c7"
+                      ? "2px solid #087d76"
                       : "1px solid #dbeafe",
                     color: "#0f2942",
                     boxShadow: isSelected
-                      ? "0 8px 20px rgba(2, 132, 199, 0.14)"
+                      ? "0 8px 20px rgba(8, 125, 118, 0.14)"
                       : "none"
                   }}
                 >
@@ -700,7 +704,7 @@ export function DoctorCockpit() {
             <div>
               <div className={chatStyles.tabs} aria-label="Consultation workspace views">
                 <button type="button" aria-pressed={workspaceTab === "notes"} onClick={() => setWorkspaceTab("notes")}>Clinical Notes</button>
-                {selectedAppointment?.appointmentType === "ONLINE" && <button type="button" aria-pressed={workspaceTab === "chat"} onClick={() => setWorkspaceTab("chat")}>Chat</button>}
+                {selectedAppointment?.appointmentType === "ONLINE" && <button type="button" aria-pressed={workspaceTab === "chat"} onClick={() => setWorkspaceTab("chat")}><UiIcon name="message" /> Chat {unreadChat > 0 && <span className={proposalStyles.tabCount} aria-label={`${unreadChat} new messages in this view`}>{unreadChat}</span>}</button>}
               </div>
               <div className={workspaceTab === "chat" && selectedAppointment?.appointmentType === "ONLINE" ? chatStyles.hidden : undefined}>
             <ConsultationPad
