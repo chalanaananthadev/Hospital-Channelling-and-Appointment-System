@@ -82,6 +82,11 @@ class ChannelSessionCacheEvictionTest {
         }
 
         @Bean
+        com.medichannel.realtime.ConsultationChatLock chatLock() {
+            return Mockito.mock(com.medichannel.realtime.ConsultationChatLock.class);
+        }
+
+        @Bean
         SpecialisationRepository specialisationRepository() {
             return Mockito.mock(SpecialisationRepository.class);
         }

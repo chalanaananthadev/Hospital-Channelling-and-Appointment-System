@@ -2,9 +2,12 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [main, develop, chalana, feature/*]
+    branches: [main, develop, chalana, feature/*, test, Supun-Jayawardana]
   pull_request:
-    branches: [main, develop, chalana]
+    branches: [main, develop, chalana, test, Supun-Jayawardana]
+
+permissions:
+  contents: read
 
 jobs:
   backend-test:
@@ -45,15 +48,24 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: './frontend/package.json'
+          cache-dependency-path: './frontend/package-lock.json'
 
       - name: Install Dependencies
         working-directory: ./frontend
-        run: npm install
+        run: npm ci
+
+      - name: Test Realtime Features
+        working-directory: ./frontend
+        run: npm run test:realtime
+
+      - name: Test Local and Hosted Verification Tool
+        run: node --test scripts/member4/verify-hosted-realtime.test.mjs
 
       - name: Build Next.js
         working-directory: ./frontend
         run: npm run build
         env:
           API_URL: http://localhost:8080
-          COOKIE_SECURE: 'false'
+          # Build-only placeholder, never a deployment URL or hosted verification result.
+          NEXT_PUBLIC_WS_URL: https://realtime-ci.invalid/ws
+          COOKIE_SECURE: 'true'

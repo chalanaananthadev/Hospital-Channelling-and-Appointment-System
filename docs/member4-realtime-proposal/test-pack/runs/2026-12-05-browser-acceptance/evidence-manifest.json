@@ -1,0 +1,282 @@
+[
+  {
+    "file": "appointments-desktop.png",
+    "bytes": 539073,
+    "sha256": "d39ade8f7dc1b5d1a9981b86d5b4c109c72a7e4c4846f5b9a79c9b7fbcaa4bae"
+  },
+  {
+    "file": "backend-restart-manager-final.txt",
+    "bytes": 452,
+    "sha256": "acf4e353b62711d1e96a1da797876fa6c7c9cd18331f08f6e0bf2892c7366ffe"
+  },
+  {
+    "file": "backend-restart-manager-recovered.txt",
+    "bytes": 452,
+    "sha256": "acf4e353b62711d1e96a1da797876fa6c7c9cd18331f08f6e0bf2892c7366ffe"
+  },
+  {
+    "file": "backend-restart-patient-recovered.txt",
+    "bytes": 939,
+    "sha256": "b9c5377efea3bba5c585f3f1f4f366b8e48f0f86dbbd10d82132e564c771856d"
+  },
+  {
+    "file": "backend-stop-manager.txt",
+    "bytes": 452,
+    "sha256": "acf4e353b62711d1e96a1da797876fa6c7c9cd18331f08f6e0bf2892c7366ffe"
+  },
+  {
+    "file": "backend-stop-patient.txt",
+    "bytes": 953,
+    "sha256": "20b12394f2a0b827b3d4e7466cf99320333e4aa3e08b222d1be68fa1f55645c2"
+  },
+  {
+    "file": "bidirectional-browser-messages.txt",
+    "bytes": 1006,
+    "sha256": "aef7885bdbae72621d826722817281ec8185a03d61b1d481371c391862507cf7"
+  },
+  {
+    "file": "booking-before.txt",
+    "bytes": 3702,
+    "sha256": "dbb0e87f6a8382cae0cd4730de60dc50dd371fbcf52abdf16f6572d50afee7b6"
+  },
+  {
+    "file": "booking-cancelled.txt",
+    "bytes": 379,
+    "sha256": "a4ff3361a8582652b23767af2d9c287eeaad18300a5c10f5613642444071654e"
+  },
+  {
+    "file": "booking-confirmation.txt",
+    "bytes": 3872,
+    "sha256": "79ebf13a765d8eab4310f85c99a77ad23a2e73971545de7cf51ad0fe587f5c67"
+  },
+  {
+    "file": "booking-last-number.txt",
+    "bytes": 3871,
+    "sha256": "92b8e9dfc8c3b65d9e97764df64b77ac2bc787ee3cc7b86d05e5e39ec1f3be51"
+  },
+  {
+    "file": "booking-logout-cleared.txt",
+    "bytes": 3563,
+    "sha256": "c93574a4e38abfbd8f407446a46ed97b5891688fcb4609fb3970cdfe9736fd51"
+  },
+  {
+    "file": "booking-second-account-cleared.txt",
+    "bytes": 2394,
+    "sha256": "1fc7b06c8bf175860b917774963effdc238231cdd351b309b7175208141b2266"
+  },
+  {
+    "file": "browser-cleanup.txt",
+    "bytes": 264,
+    "sha256": "8d347bdd532d411147e38a4e0871da33699ffac6b50e697f2ebf9d33443ed482"
+  },
+  {
+    "file": "browser-transport.json",
+    "bytes": 203,
+    "sha256": "62015903678d37219669c340445e351c8364b5df351355a20aa00327b6b3a5cf"
+  },
+  {
+    "file": "called-live-patient.txt",
+    "bytes": 927,
+    "sha256": "d430d09a10c566ad4ec91dccb52270e2c50c7c85545837b4b06abdfe4f911964"
+  },
+  {
+    "file": "chat-1000-boundary.txt",
+    "bytes": 10342,
+    "sha256": "5c2bead92325074cd03b9ab71ad1a2400bdef9bdcb9dd8da8aae0676d5c47ea2"
+  },
+  {
+    "file": "clinical-end-doctor.txt",
+    "bytes": 2246,
+    "sha256": "72c34ad21d5ae58f33acdf1e044e40270d1fa7716afe23cbea1068cfdf817dfb"
+  },
+  {
+    "file": "clinical-end-patient.txt",
+    "bytes": 879,
+    "sha256": "7e4e4a1c8abae82792803bb3578116a73a518edc1695a82a0acd4c44f23277d8"
+  },
+  {
+    "file": "dashboard-desktop.png",
+    "bytes": 126893,
+    "sha256": "1a48ba18626ea0d696d792fb6e74bb2ee50a3c0b1062486a9c71c6d68ff45165"
+  },
+  {
+    "file": "dashboard-mobile.png",
+    "bytes": 113658,
+    "sha256": "79fa28b62d66eaf2487bee3d04dac591dae67c3123a243f9bbe4122ac8cdc807"
+  },
+  {
+    "file": "doctor-desktop.png",
+    "bytes": 280624,
+    "sha256": "b7f48788e5d611425a2321031cf3b8f6b46c16488f768fec426ab1c31f52230e"
+  },
+  {
+    "file": "doctor-mobile.png",
+    "bytes": 256882,
+    "sha256": "ec47313ec718a21f8052cf8f5814868b5511114d7e58f9d6728d597e460e9310"
+  },
+  {
+    "file": "doctor-tab-style.json",
+    "bytes": 119,
+    "sha256": "5f5bad0861ba7fca1683bb73ccdca5df5f0fed1f7b346b624aa956de63d1ad3b"
+  },
+  {
+    "file": "doctor-terminal-state.txt",
+    "bytes": 9916,
+    "sha256": "71bb1c1398c31955ae6e46c3c24324b727a5d93602a9f53319954ed45841aaad"
+  },
+  {
+    "file": "doctor-unstarted.txt",
+    "bytes": 1814,
+    "sha256": "e4f1ed12cf31878f8a69238370768156161b52afa696610d34c6f3829b3c0e14"
+  },
+  {
+    "file": "drawer-focus-wrap.txt",
+    "bytes": 14886,
+    "sha256": "fe280b0cebfd229d64833c8877a5a70ae78655dbf617c42982daa0e3d383260f"
+  },
+  {
+    "file": "drawer-keyboard-overlay-complete.txt",
+    "bytes": 9834,
+    "sha256": "16019e5eab64afed9fab0d67a3069861de2a8eccc7cc9cf72468ad4e9515cd52"
+  },
+  {
+    "file": "fault-settings-restored.txt",
+    "bytes": 295,
+    "sha256": "ac0bbe844cc79bfe870964d6dafc73b14b13035bdaa7121266c03f770d3fe547"
+  },
+  {
+    "file": "five-chat-open-close-cycles.txt",
+    "bytes": 950,
+    "sha256": "cc25649447f3dd6544965b8aa0fb4aa809a82d6bd6ab2cf3a56d24e4defb1151"
+  },
+  {
+    "file": "fixtures-and-cleanup.json",
+    "bytes": 1664,
+    "sha256": "c684651d06b9ab5553d0f1be3de277beb9cfaa51316575c4b92f35933946c13b"
+  },
+  {
+    "file": "login-javascript-restored.txt",
+    "bytes": 358,
+    "sha256": "09f45b8457d7b31409f3b17a7d4885bf15f397d1307c241e5ef03f54c710fe01"
+  },
+  {
+    "file": "login-no-javascript.txt",
+    "bytes": 386,
+    "sha256": "64243e52accdfa069e8c30cb43139e9a714ecffb75938a8342cfb6baa9804fd5"
+  },
+  {
+    "file": "manager-date9-before-restart.txt",
+    "bytes": 969,
+    "sha256": "27fb31c3988cca84c4d9792c3abf846b0ea9bba941466997dfd6c5875b40a48f"
+  },
+  {
+    "file": "manager-date9-final.txt",
+    "bytes": 3108,
+    "sha256": "cf787b222fa8e4d2ef53f81e60e5f32921eca38fc1b1e756c79e47071d0ba946"
+  },
+  {
+    "file": "manager-desktop.png",
+    "bytes": 73677,
+    "sha256": "d24f67a532c914e35e529342d92faf0dba47fa0a7cfa58df0527e086d1081ac4"
+  },
+  {
+    "file": "manager-empty-date.txt",
+    "bytes": 1353,
+    "sha256": "6f5f3a7512899d74cb51f9845bed0fe6b8b2659ca411f99f7a2c0ac6ad3e3679"
+  },
+  {
+    "file": "manager-manual-reload-result.txt",
+    "bytes": 1337,
+    "sha256": "e0d015c973ca3ff290af92bf38467dd29fc0a25006374fbf3a86559fe9c0e3bb"
+  },
+  {
+    "file": "manager-mobile.png",
+    "bytes": 54823,
+    "sha256": "4a5f250ccf3a78d26eb7e9d2b880335293c7e9781a90775ff1604eef079494c5"
+  },
+  {
+    "file": "manager-recovery-failed.txt",
+    "bytes": 452,
+    "sha256": "acf4e353b62711d1e96a1da797876fa6c7c9cd18331f08f6e0bf2892c7366ffe"
+  },
+  {
+    "file": "no-show-patient.txt",
+    "bytes": 8677,
+    "sha256": "05df3d9907a7bf84a307a2215bf85140b4e8bbec0a8e4fbbbd53b8fdf21a062d"
+  },
+  {
+    "file": "observations.json",
+    "bytes": 1066,
+    "sha256": "c9ab3753a77655e54a372b5b8e5d20c9eec403bd8617717ee3afe4061d6cb2cb"
+  },
+  {
+    "file": "offline-control-attempt.txt",
+    "bytes": 458,
+    "sha256": "bc5811ec721c3a1258a5d53dd6acb02d3e16c22e4283ac39de731b44321611ee"
+  },
+  {
+    "file": "patient-first-message.txt",
+    "bytes": 1031,
+    "sha256": "e93c04826bf0bf87e5dfcdb3bde2a36de80892803ab7cfab723de8a46aaf9384"
+  },
+  {
+    "file": "patient-mobile-active.png",
+    "bytes": 275183,
+    "sha256": "a5aff3c24e2ff67cdf629fcd439afc8c1a31a2d0de66ae0da3e6a95f9f903d25"
+  },
+  {
+    "file": "patient-observed-doctor-typing.txt",
+    "bytes": 964,
+    "sha256": "e9f09790c6f69b35957ff9d240b6a3fd0a7bc13b18ae27a676f4e8cf260be6cb"
+  },
+  {
+    "file": "patient-waiting.txt",
+    "bytes": 755,
+    "sha256": "11082586125a7d9dcbb810117776693c366fb3b694110dcef5c3ac000169d26c"
+  },
+  {
+    "file": "queue-complete-patient-draft.txt",
+    "bytes": 951,
+    "sha256": "89f2401fc8a304b3aaac5d4a46367a8f63599ff5d17f1619affc6548084075e6"
+  },
+  {
+    "file": "responsive-measurements.json",
+    "bytes": 980,
+    "sha256": "5a19ed1a48aeee861c0d6e7a805d2d1f76d3bb1e3f457868a8d2f826b105ef45"
+  },
+  {
+    "file": "search-desktop.png",
+    "bytes": 125403,
+    "sha256": "77a4b6b46b0e7fa0b2554313df96933e19a3522cb39bc4b501f832b145244b2b"
+  },
+  {
+    "file": "search-mobile.png",
+    "bytes": 95753,
+    "sha256": "5ea279e3506804598e525d354af2667a343666629372d15c70ce6e1f71594f72"
+  },
+  {
+    "file": "second-active-shortcut.txt",
+    "bytes": 938,
+    "sha256": "2d9f9bb0ffc7130f4a767cf3e4cf1e230de4ef4b8e40d4db608200d73abd56ea"
+  },
+  {
+    "file": "session-cancel-patient.txt",
+    "bytes": 10171,
+    "sha256": "51d13940be46f4510c134090955a256dc150376a58e908106b4b3adf7a4d85a4"
+  },
+  {
+    "file": "session-start-alone.txt",
+    "bytes": 832,
+    "sha256": "bef2ffeaf81f8915aebb6a9208cdc8263c8623d099bcfe72672f687db19ccb71"
+  },
+  {
+    "file": "shortcut-negatives.json",
+    "bytes": 180,
+    "sha256": "bf4e56b87e076b318b5f94f74342ccdf97d28874b7faefdf754bd260c605d70f"
+  },
+  {
+    "file": "terminal-live-checks.json",
+    "bytes": 2100,
+    "sha256": "fcf121a715f413f231257bb58163bfc8168da3c7e00e4dd88552fceea0b10600"
+  }
+]

@@ -69,7 +69,8 @@ class ChannelSessionServiceTest {
                 roomRepository,
                 appointmentRepository,
                 auditService,
-                eventPublisher
+                eventPublisher,
+                org.mockito.Mockito.mock(com.medichannel.realtime.ConsultationChatLock.class)
         );
     }
 
@@ -273,6 +274,33 @@ class ChannelSessionServiceTest {
         assertNotNull(booked.getCancelledAt());
         verify(auditService).record(eq(manager), eq(AuditAction.SESSION_CANCELLED), eq("ChannelSession"), eq(session.getId()), eq("127.0.0.1"));
         verify(eventPublisher).publishEvent(any(SessionChangedEvent.class));
+    }
+
+    @Test
+    void cancellationPreservesAllTerminalVisitsAndTargetsOnlyUnresolvedOwners() {
+        ChannelSession session = sampleSession();
+        UserAccount manager = new UserAccount(); manager.setId(UUID.randomUUID());
+        List<AppointmentStatus> statuses = List.of(AppointmentStatus.BOOKED, AppointmentStatus.ARRIVED,
+                AppointmentStatus.IN_CONSULTATION, AppointmentStatus.COMPLETED, AppointmentStatus.NO_SHOW, AppointmentStatus.CANCELLED);
+        List<Appointment> rows = new java.util.ArrayList<>();
+        for (int i = 0; i < statuses.size(); i++) {
+            Appointment row = new Appointment(); row.setAppointmentNumber(i + 1); row.setStatus(statuses.get(i));
+            UserAccount owner = new UserAccount(); owner.setId(UUID.randomUUID());
+            com.medichannel.entity.Patient patient = new com.medichannel.entity.Patient(); patient.setUser(owner);
+            row.setPatient(patient); rows.add(row);
+        }
+        when(sessionRepository.findWithDetailsById(session.getId())).thenReturn(Optional.of(session));
+        when(sessionRepository.save(any(ChannelSession.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(appointmentRepository.findBySessionIdOrderByAppointmentNumberAsc(session.getId())).thenReturn(rows);
+        when(appointmentRepository.countActiveBySessionId(session.getId())).thenReturn(0L);
+        service.cancelSession(session.getId(), manager, "127.0.0.1");
+        for (int i = 0; i < rows.size(); i++) {
+            assertEquals(i < 3 ? AppointmentStatus.CANCELLED : statuses.get(i), rows.get(i).getStatus());
+            if (i < 3) assertNotNull(rows.get(i).getCancelledAt()); else assertNull(rows.get(i).getCancelledAt());
+        }
+        var event = org.mockito.ArgumentCaptor.forClass(SessionChangedEvent.class);
+        verify(eventPublisher).publishEvent(event.capture());
+        assertEquals(rows.subList(0, 3).stream().map(a -> a.getPatient().getUser().getId()).toList(), event.getValue().affectedPatientUserIds());
     }
 
     private Doctor sampleDoctor() {

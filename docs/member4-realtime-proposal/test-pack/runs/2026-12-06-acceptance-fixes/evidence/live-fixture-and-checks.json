@@ -1,0 +1,22 @@
+{
+  "day": "2026-12-10",
+  "appointments": {
+    "amaya": "671dcad0-3c4d-484c-9246-3527a782c56e",
+    "kamal": "471cdf5a-9471-4121-b057-ddca6ced258e",
+    "dilani": "21882d31-4679-4d5b-80c1-560aaa770bda",
+    "saman": "7c5127dc-d9c2-41ae-82a7-846ada954706"
+  },
+  "checks": [
+    "Prepared completed Amaya/no-show Kamal/active Dilani/booked Saman through owner APIs with three saved histories",
+    "PASS: mixed cancellation preserves COMPLETED/NO_SHOW; only active users notified; three owned histories retained and closed writes rejected"
+  ],
+  "sessionId": "f7231c20-c33e-42dc-b6f2-24a3e62935db",
+  "cleanup": {
+    "sessionId": "f7231c20-c33e-42dc-b6f2-24a3e62935db",
+    "nowServing": 3,
+    "numbersLeft": 0,
+    "delayMinutes": 0,
+    "status": "CANCELLED",
+    "timestamp": "2026-12-06T04:42:38.604199600Z"
+  }
+}

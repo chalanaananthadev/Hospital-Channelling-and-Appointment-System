@@ -4,72 +4,33 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { portalRequest } from "@/lib/portalClient";
+import type { PatientAppointment } from "@/types/portal";
+import { ActiveConsultations, ConnectionIndicator, RecentAlerts, useRealtime, useSessionRefresh } from "@/components/realtime";
+import styles from "@/components/realtime/patient-dashboard.module.css";
+import { UiIcon } from "@/components/realtime/UiIcon";
 
-interface PatientAppointment {
-  id: string;
-  bookingReference: string;
-  appointmentNumber: number;
-  doctorName: string;
-  specialisationName: string;
-  sessionDate: string;
-  startTime: string;
-  estimatedTime: string;
-  appointmentType: "PHYSICAL" | "ONLINE";
-  fee: number;
-  roomName: string;
-  nowServing: number | null;
-  status: string;
-  paymentStatus: string;
-}
 
 export default function PatientHome() {
-  const [appointments, setAppointments] = useState<
-    PatientAppointment[]
-  >([]);
+  const [snapshot, setSnapshot] = useState<{ owner: string; version: number; rows: PatientAppointment[] } | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Load logged-in patient's appointments.
+  const { userId, identityVersion } = useRealtime();
+  // Member 4 UI: never paint another identity's consultation shortcut or totals.
+  const appointments = snapshot?.owner === userId && snapshot?.version === identityVersion ? snapshot.rows : [];
+  // Member 4 integration: reload summary data after a committed session change or reconnect.
+  const live = useSessionRefresh({ allSessions: true, enabled: Boolean(userId), refresh: async signal => {
+    try {
+      const data = await portalRequest<PatientAppointment[]>("/patient/appointments", { signal });
+      if (!signal.aborted && userId) { setSnapshot({ owner: userId, version: identityVersion, rows: data }); setError(""); }
+    } finally { if (!signal.aborted) setLoading(false); }
+  }});
+  const waitingForSnapshot = loading || Boolean(userId && (!snapshot || snapshot.owner !== userId || snapshot.version !== identityVersion) && !live.error);
   useEffect(() => {
-    let active = true;
-
-    async function loadAppointments() {
-      setLoading(true);
-      setError("");
-
-      try {
-        const data = await portalRequest<PatientAppointment[]>(
-          "/patient/appointments"
-        );
-
-        if (active) {
-          setAppointments(data);
-        }
-      } catch (err) {
-        console.error("Appointment loading error:", err);
-
-        if (active) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : "Unable to load appointments."
-          );
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    }
-
-    loadAppointments();
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
+    if (!userId) setSnapshot(null);
+    if (!userId && identityVersion > 0) { setLoading(false); setError("Please sign in to view appointments."); }
+  }, [userId, identityVersion]);
   // Calculate appointment statistics.
 
   const totalCount = appointments.length;
@@ -92,9 +53,11 @@ const activeCount = appointments.filter(
 ).length;
 
   return (
-    <main>
-      <section className="hero">
+    <main className={styles.page}>
+      <section className={styles.hero}>
+        <span className={styles.eyebrow}>LANKA CARE · PATIENT DASHBOARD</span>
         <h1>Welcome to MediChannel</h1>
+        <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
 
         <p className="muted">
           Manage your appointments and healthcare records
@@ -104,41 +67,41 @@ const activeCount = appointments.filter(
 
       {/* Dashboard statistics */}
 
-      <section className="grid" style={{ marginTop: 24 }}>
+      <section className={styles.stats} aria-label="Appointment statistics">
 
-        <article className="tile">
-  <h3>Total Appointments</h3>
+        <article className={styles.stat}>
+  <h3><UiIcon name="calendar" /> Total Appointments</h3>
 
-  <h1>{loading ? "..." : totalCount}</h1>
+  <strong>{waitingForSnapshot ? "..." : totalCount}</strong>
 
   <p className="muted">
     All your appointments
   </p>
 </article>
-        <article className="tile">
-          <h3>My Appointments</h3>
+        <article className={styles.stat}>
+          <h3><UiIcon name="ticket" /> My Appointments</h3>
 
-          <h1>{loading ? "..." : activeCount}</h1>
+          <strong>{waitingForSnapshot ? "..." : activeCount}</strong>
 
           <p className="muted">
             Your active appointments
           </p>
         </article>
 
-        <article className="tile">
-          <h3>Completed Visits</h3>
+        <article className={styles.stat}>
+          <h3><UiIcon name="check" /> Completed Visits</h3>
 
-          <h1>{loading ? "..." : completedCount}</h1>
+          <strong>{waitingForSnapshot ? "..." : completedCount}</strong>
 
           <p className="muted">
             Your completed consultations
           </p>
         </article>
 
-        <article className="tile">
-          <h3>Cancelled Appointments</h3>
+        <article className={styles.stat}>
+          <h3><UiIcon name="calendar" /> Cancelled Appointments</h3>
 
-          <h1>{loading ? "..." : cancelledCount}</h1>
+          <strong>{waitingForSnapshot ? "..." : cancelledCount}</strong>
 
           <p className="muted">
             Your cancelled appointments
@@ -146,9 +109,16 @@ const activeCount = appointments.filter(
         </article>
       </section>
 
-      {error && (
+      {/* Member 4 UI: shared private state; owner booking/clinical actions remain below. */}
+      {userId && <div className={styles.overview}>
+        <ActiveConsultations appointments={appointments} loading={waitingForSnapshot && !live.error}
+          unavailable={Boolean(live.error) || live.connectionStatus !== "connected"} />
+        <RecentAlerts />
+      </div>}
+
+      {(error || live.error) && (
         <p className="error" role="alert">
-          {error}
+          {error || live.error}
         </p>
       )}
 
@@ -164,11 +134,7 @@ const activeCount = appointments.filter(
               Search doctors and view available sessions.
             </p>
 
-            <Link href="/doctors">
-              <button type="button">
-                Find Doctors
-              </button>
-            </Link>
+            <Link className={styles.primaryLink} href="/doctors">Find Doctors →</Link>
           </article>
 
           <article className="tile">
@@ -178,11 +144,7 @@ const activeCount = appointments.filter(
               View your appointments and booking details.
             </p>
 
-            <Link href="/patient/appointments">
-              <button type="button">
-                View Appointments
-              </button>
-            </Link>
+            <Link className={styles.primaryLink} href="/patient/appointments">View Appointments →</Link>
           </article>
 
           <article className="tile">
@@ -192,9 +154,11 @@ const activeCount = appointments.filter(
               View consultation summaries and prescriptions.
             </p>
 
-            <button type="button" disabled>
-              Coming Soon
-            </button>
+            <Link href="/patient/appointments">
+  <button type="button">
+    View Post-Visit Records
+  </button>
+</Link>
           </article>
         </div>
       </section>

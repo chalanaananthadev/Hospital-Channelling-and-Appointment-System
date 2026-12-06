@@ -1,0 +1,517 @@
+{
+  "baseline": "2b45ae2",
+  "date": "2026-12-05",
+  "timezone": "Asia/Colombo",
+  "counts": {
+    "Pass": 26,
+    "Partial": 30,
+    "Blocked": 6,
+    "Not run": 1
+  },
+  "cases": [
+    {
+      "id": "AUTH-01",
+      "result": "Pass",
+      "actualMethod": "Browser",
+      "actual": "Wrong-password generic error; valid Amaya dashboard; credential query absent. Patient dashboard evidence.",
+      "scenario": "Normal / invalid login",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "AUTH-02",
+      "result": "Partial",
+      "actualMethod": "Initial browser render + automated fixture",
+      "actual": "Observed Preparing sign in with disabled controls. Three login regression tests pass, including native POST guard. Full JavaScript-disabled browser submission was not executed; no such browser control exposed.",
+      "scenario": "Before hydration / no JavaScript",
+      "plannedMethod": "Browser + fixture"
+    },
+    {
+      "id": "AUTH-03",
+      "result": "Pass",
+      "actualMethod": "Two same-profile browser tabs + fixtures",
+      "actual": "Logout cleared private dashboard/appointment data and bell in both. Second tab showed Please sign in and zero totals; redirect to /login is not required by this case. cross-tab-logout.txt.",
+      "scenario": "Same-tab / cross-tab logout",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "AUTH-04",
+      "result": "Partial",
+      "actualMethod": "Browser + identity fixtures",
+      "actual": "Kamal showed no Amaya name/data after switch; late-response/identity fixtures pass. Did not repeat every search confirmation/reason case in the browser.",
+      "scenario": "Account switch and booking state",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "AUTH-05",
+      "result": "Pass",
+      "actualMethod": "Automated fixture (allowed alternative)",
+      "actual": "Must-change connection refusal and eligibility refresh pass in realtime.test.cjs and RealtimeAccessPolicyTest. No shared demo password changed.",
+      "scenario": "Required password change",
+      "plannedMethod": "Browser or fixture"
+    },
+    {
+      "id": "WS-01",
+      "result": "Partial",
+      "actualMethod": "Browser + separate local transport probe",
+      "actual": "Connected labels and actual authenticated STOMP clients work; local upgrade probe returned 101. Browser transport itself was not captured, so that separate Node 101 is not called a browser observation.",
+      "scenario": "Initial connection and transport",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "WS-02",
+      "result": "Blocked",
+      "actualMethod": "Live production-client integration + fixtures; browser fault blocked",
+      "actual": "Fresh real-backend reconnect recovered an offline message with a fresh ticket, kept draft, no publish. Native Node WebSocket closes the transport; exposed browser controls do not provide isolated forced socket/network outage. Exact browser method remains blocked.",
+      "scenario": "Brief patient transport outage",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "WS-03",
+      "result": "Not run",
+      "actualMethod": "Browser restart scenario outstanding",
+      "actual": "The user-owned backend terminal was not stopped/restarted in this execution. Earlier restart evidence is not imported as a new pass. Needs coordinated restart with loaded patient/manager views.",
+      "scenario": "Backend restart and recovery",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "WS-04",
+      "result": "Blocked",
+      "actualMethod": "Refresh failure fixtures; browser fault blocked",
+      "actual": "Frontend deterministic refresh/error recovery tests pass. No supported browser request-interception control to fail only GET while preserving the socket; exact browser fault scenario blocked.",
+      "scenario": "REST refresh failure",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "WS-05",
+      "result": "Partial",
+      "actualMethod": "Browser navigation + shared-client fixtures",
+      "actual": "Navigated dashboard/search/appointments/chat with connected state. Deterministic one-client/subscription cleanup tests pass; did not inspect stable browser socket counts through five open/close cycles.",
+      "scenario": "Shared connection / cleanup",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "WS-06",
+      "result": "Pass",
+      "actualMethod": "Automated expiry fixtures",
+      "actual": "Expired login blocks existing delivery/sends and disconnects client; ticket lifetime distinct from login expiry. realtime.test.cjs / RealtimeAccessPolicyTest.",
+      "scenario": "Login expiry on existing socket",
+      "plannedMethod": "Automated fixture"
+    },
+    {
+      "id": "WS-07",
+      "result": "Pass",
+      "actualMethod": "Automated configuration fixtures",
+      "actual": "Local HTTP and configured HTTPS accepted; missing hosted URL, wrong protocol, mixed content, credential/query/fragment URLs rejected.",
+      "scenario": "Invalid endpoint / mixed content",
+      "plannedMethod": "Automated fixture"
+    },
+    {
+      "id": "Q-01",
+      "result": "Partial",
+      "actualMethod": "Live REST + browser",
+      "actual": "Fresh doctor/public response included nowServing:null. Doctor unstarted seed showed em dash; patient queue-not-started observed. Same fresh unstarted doctor selection was not captured before call.",
+      "scenario": "Unstarted / explicit null",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "Q-02",
+      "result": "Pass",
+      "actualMethod": "Browser + live API",
+      "actual": "Fresh browser ONLINE booking changed remaining 2 to 1 and showed correct saved reference/number/status/payment. browser-booking.txt; separate four bookings filled API fixture.",
+      "scenario": "Book / live remaining numbers",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "Q-03",
+      "result": "Pass",
+      "actualMethod": "Real PostgreSQL integration requests (allowed method)",
+      "actual": "Two simultaneous patients booked one remaining number: 201 and 409. No duplicate/excess number; criteria-live-result.json.",
+      "scenario": "Concurrent last number",
+      "plannedMethod": "Browser or integration fixture"
+    },
+    {
+      "id": "Q-04",
+      "result": "Partial",
+      "actualMethod": "Live API/STOMP + browser after call",
+      "actual": "Correct fresh session nowServing=1; assigned doctor and patient showed #1/current consultation. The click-to-live-update sequence across independent browser roles was not repeated.",
+      "scenario": "Call / correct session",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "Q-05",
+      "result": "Partial",
+      "actualMethod": "Live API + fixtures",
+      "actual": "Cancelled #4 and authoritative snapshot stayed zero; no reuse. Cancellation was via API, not patient browser button. Separate BR07 cutoff violation is recorded as whole-system defect.",
+      "scenario": "Cancellation allocation policy",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "Q-06",
+      "result": "Pass",
+      "actualMethod": "Browser + state fixtures",
+      "actual": "Native keyboard changed date to empty 2026-01-05, zero totals/no rows; returned to populated 2026-12-05, refreshed correct rows. Fill-only automation did not persist React date state; native keyboard resolved it, not a product defect.",
+      "scenario": "Manager date and empty states",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "Q-07",
+      "result": "Blocked",
+      "actualMethod": "Source/fixture review",
+      "actual": "PHYSICAL fixtures reject chat and count ARRIVED. No reception ARRIVED API/UI exists to perform required owner check-in in a new live physical flow. Did not alter raw SQL to mask this missing feature.",
+      "scenario": "Physical arrival / no chat",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "Q-08",
+      "result": "Partial",
+      "actualMethod": "Live doctor API + fixtures",
+      "actual": "Fresh Dilani appointment became NO_SHOW; history/send restrictions covered by fixtures. All three role screens were not inspected live for this change.",
+      "scenario": "No-show",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "Q-09",
+      "result": "Partial",
+      "actualMethod": "Live lifecycle API + browser",
+      "actual": "Fresh OPEN\u2192IN_PROGRESS\u2192COMPLETED observed in API; active doctor UI verified. SCHEDULED/invalid transition browser sequence not executed completely.",
+      "scenario": "Session lifecycle states",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "Q-10",
+      "result": "Partial",
+      "actualMethod": "Live API + patient browser + fixtures",
+      "actual": "Fresh session/active booking cancelled; browser card became terminal with historical notice. Completed-preservation fixture passes, but simultaneous search/monitor visual sequence not repeated.",
+      "scenario": "Session cancellation",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "N-01",
+      "result": "Partial",
+      "actualMethod": "Live authenticated STOMP + notification fixture",
+      "actual": "Called Amaya received two expected changes (called/start), Saman three-away, Kamal none. Browser later displayed saved alerts; simultaneous bell/toast/card inspection for every recipient not executed.",
+      "scenario": "Called recipient",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "N-02",
+      "result": "Partial",
+      "actualMethod": "Live authenticated STOMP + recipient fixture",
+      "actual": "Calling #1 delivered one three-away private change to #4 only, with nearer patient none. Terminal filtering fixture passes; Saman live browser screen not inspected.",
+      "scenario": "Three-away recipient",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "N-03",
+      "result": "Partial",
+      "actualMethod": "Live API/STOMP + patient browser + physical fixture",
+      "actual": "Session start alone left chat locked; call produced start/called and active shortcut. Physical no-start-alert fixture passes; fresh physical browser call blocked by missing check-in.",
+      "scenario": "Online-start notification",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "N-04",
+      "result": "Pass",
+      "actualMethod": "Live API/STOMP + browser display",
+      "actual": "12 emits, repeat12 silent, reset0 emits. Browser saved alerts show reset; separate new browser booking displayed revised14:07 for7-minute delay.",
+      "scenario": "Delay / duplicate / reset",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "N-05",
+      "result": "Partial",
+      "actualMethod": "Live cancellation + recipient fixtures",
+      "actual": "Fresh active row cancelled; browser historical notice correct. Mixed completed/already-cancelled recipient filtering exercised in NotificationIntegrationTest, not multi-profile live browser.",
+      "scenario": "Cancel recipient filtering",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "N-06",
+      "result": "Pass",
+      "actualMethod": "Two browser tabs + live API/security fixtures",
+      "actual": "Marked only new 7-minute-delay test alert read; both tabs synchronized 3\u21922; recent alert became Read. Foreign notification ID returned404; idempotency fixture passed.",
+      "scenario": "Read / cross-tab / ownership",
+      "plannedMethod": "Browser + fixture"
+    },
+    {
+      "id": "N-07",
+      "result": "Pass",
+      "actualMethod": "Browser + large-history fixture",
+      "actual": "Newest three/read history/time/link displayed. Drawer states latest50; integration fixture verifies total unread beyond latest50; notification state tests cover initial history/no replay.",
+      "scenario": "Recent and latest-50 history",
+      "plannedMethod": "Browser + fixture"
+    },
+    {
+      "id": "C-01",
+      "result": "Partial",
+      "actualMethod": "Live REST/start + fixtures",
+      "actual": "Fresh pre-call and started-session chat remained read-only. Backend start/permission fixtures pass; waiting browser composer was not captured for the fresh fixture.",
+      "scenario": "Waiting / session start only",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-02",
+      "result": "Partial",
+      "actualMethod": "Two authenticated STOMP clients + both-role browser reads",
+      "actual": "Saved patient\u2192doctor and doctor\u2192patient delivered to both with matching saved IDs; both role browsers displayed history. Messages sent by API/STOMP helper, not independent-profile browser composers.",
+      "scenario": "Bidirectional saved messages",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-03",
+      "result": "Pass",
+      "actualMethod": "Browser + live STOMP + boundary fixtures",
+      "actual": "Browser input caps1001 to1000; live1000 saved, blank and1001 rejected; exactly3 valid messages persisted. No automatic send from filled browser draft.",
+      "scenario": "Blank and character boundaries",
+      "plannedMethod": "Browser + fixture"
+    },
+    {
+      "id": "C-04",
+      "result": "Pass",
+      "actualMethod": "Browser",
+      "actual": "Literal Synthetic message <script>alert(1)</script> rendered as text in both roles; no script dialog. active-chat.txt / doctor-active.txt.",
+      "scenario": "Plain text",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-05",
+      "result": "Partial",
+      "actualMethod": "Live STOMP + timing fixture",
+      "actual": "Typing signal reached only doctor (one), not sender (zero). Frontend expiry/throttle fixture passes; browser visible typing/expiry not directly observed.",
+      "scenario": "Typing",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-06",
+      "result": "Pass",
+      "actualMethod": "Fault injection/chat fixture (allowed method)",
+      "actual": "Pending/failed/uncertain timeout and no automatic retry tests passed. This is deterministic fixture evidence, not a real browser packet-loss test.",
+      "scenario": "Uncertain delivery / no resend",
+      "plannedMethod": "Fault injection or chat fixture"
+    },
+    {
+      "id": "C-07",
+      "result": "Partial",
+      "actualMethod": "Live queue completion + browser closed record + fixtures",
+      "actual": "Queue completion made history read-only; subsequent socket send rejected without saving. Browser retained unsaved doctor draft. Mounted patient chat/draft transition without reload not observed.",
+      "scenario": "Queue Complete path",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-08",
+      "result": "Partial",
+      "actualMethod": "Live clinical-end API + integration fixture",
+      "actual": "Separate Kamal clinical End & Lock path locked chat; diagnosis validation fixture passes. Existing clinical browser button itself not used in this execution.",
+      "scenario": "Clinical End & Lock path",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-09",
+      "result": "Partial",
+      "actualMethod": "Live cancellation/no-show + history fixtures",
+      "actual": "Terminal status changes worked and closed chat/history policies pass fixtures. Both terminal clones with pre-existing messages were not re-executed fully through browser.",
+      "scenario": "Cancel / no-show history",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-10",
+      "result": "Pass",
+      "actualMethod": "Backend/frontend paging fixtures (allowed method)",
+      "actual": "Stable timestamp+ID cursor, equal timestamp rows, merge/dedup, latest refresh and older-gap retrieval tests passed.",
+      "scenario": "Pagination / equal timestamps",
+      "plannedMethod": "Integration/frontend fixture"
+    },
+    {
+      "id": "C-11",
+      "result": "Partial",
+      "actualMethod": "Browser + live lifecycle",
+      "actual": "Unsent diagnosis survived Notes\u2192Chat\u2192Notes and queue completion, with locked notice and save/end disabled; then logout. Explicit intervening delay/queue refresh before completion was not repeated while draft mounted.",
+      "scenario": "Unsaved clinical draft",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-12",
+      "result": "Partial",
+      "actualMethod": "Unread-count fixtures + browser layout",
+      "actual": "Other-participant ID-only badge counting, own-message exclusion, duplicate/switch/reset tests pass. New live badge arrival while doctor Notes was not triggered in this run.",
+      "scenario": "Doctor new-message badge",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "C-13",
+      "result": "Pass",
+      "actualMethod": "Security fixtures + live REST",
+      "actual": "Unrelated patient403, manager403 on chat/clinical; participant subscription/send/outbound and physical isolation fixtures passed.",
+      "scenario": "Private participant/role isolation",
+      "plannedMethod": "Security fixtures"
+    },
+    {
+      "id": "C-14",
+      "result": "Partial",
+      "actualMethod": "Browser shortcut + lifecycle fixtures",
+      "actual": "Active shortcut deep-linked and auto-opened exact owned chat; terminal shortcut removed. Wrong/foreign/deep-link and draft/account reset fixture coverage passed; full browser switch/close/reopen matrix not repeated.",
+      "scenario": "Shortcut / draft lifecycle",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "SEC-01",
+      "result": "Pass",
+      "actualMethod": "Automated ticket/security fixtures",
+      "actual": "Purpose-specific ticket, expired/ordinary JWT/tamper/owner and ticket endpoint cases passed.",
+      "scenario": "Ticket purpose / expiry / tamper",
+      "plannedMethod": "Automated fixture"
+    },
+    {
+      "id": "SEC-02",
+      "result": "Pass",
+      "actualMethod": "Automated access policy + live anonymous REST",
+      "actual": "Anonymous allowlisted public subscriptions only; private send/subscription rejected; unauthenticated history returned401.",
+      "scenario": "Anonymous public allowlist",
+      "plannedMethod": "Automated fixture"
+    },
+    {
+      "id": "SEC-03",
+      "result": "Pass",
+      "actualMethod": "Automated current-account/outbound fixtures",
+      "actual": "Inactive/locked/password-change/missing/expired accounts fail closed for existing private deliveries/sends; ownership rechecked.",
+      "scenario": "Outbound current-account recheck",
+      "plannedMethod": "Automated fixture"
+    },
+    {
+      "id": "SEC-04",
+      "result": "Pass",
+      "actualMethod": "Automated limits/configuration fixtures",
+      "actual": "Rate/subscription limits, duplicate IDs, unsubscribe, control-frame and disconnect tracking tests passed. Not a load-test claim.",
+      "scenario": "Limits / heartbeat / cleanup",
+      "plannedMethod": "Automated fixture"
+    },
+    {
+      "id": "SEC-05",
+      "result": "Partial",
+      "actualMethod": "Transactional integration fixtures + live lifecycle",
+      "actual": "Shared lock order, rollback and post-commit transport-failure fixtures pass; live close rejects sends. Did not repeat a true concurrent SQL send-vs-close lock race in this run.",
+      "scenario": "Lifecycle locking / rollback",
+      "plannedMethod": "Automated fixture"
+    },
+    {
+      "id": "SEC-06",
+      "result": "Pass",
+      "actualMethod": "Fixture + live safe payload/database inspection",
+      "actual": "Public snapshot/signal shapes tested; actual current3 chat bodies verified AES-GCM in PostgreSQL. No key, ciphertext, token or auth-frame export. Separate committed-config defect remains a security blocker.",
+      "scenario": "Safe payload / encryption",
+      "plannedMethod": "Fixture + safe inspection"
+    },
+    {
+      "id": "UI-01",
+      "result": "Partial",
+      "actualMethod": "Browser desktop/mobile + selection fixtures",
+      "actual": "Dashboard stats/shortcut/recent alerts/empty active state inspected. Initial loading seen; browser error/last-known fault mode not injected.",
+      "scenario": "Dashboard",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-02",
+      "result": "Partial",
+      "actualMethod": "Browser + live booking",
+      "actual": "Selected doctor, searched sessions, entered reason, booked and checked confirmation/live remaining. All filter/error/reason-preservation combinations not manually completed.",
+      "scenario": "Search and booking",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-03",
+      "result": "Partial",
+      "actualMethod": "Browser + status presentation fixtures",
+      "actual": "BOOKED/IN_CONSULTATION/COMPLETED/CANCELLED, physical/online and paid/pending inspected across views. All six statuses incl ARRIVED/NO_SHOW were not each inspected on patient cards.",
+      "scenario": "Appointment status/type/payment cards",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-04",
+      "result": "Pass",
+      "actualMethod": "Browser",
+      "actual": "Completed seed notice and new cancelled-booking notice explicitly said EARLIER UPDATE / APPOINTMENT CLOSED, with read action retained and terminal queue treatment.",
+      "scenario": "Historical closed-card notice",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-05",
+      "result": "Pass",
+      "actualMethod": "Browser desktop/mobile + fixtures",
+      "actual": "Doctor sessions/stats/now-serving/queue/tabs/clinical fields inspected at390px and default width; unsaved draft survived tab switch. Table has internal horizontal scroll, not all columns simultaneously visible on phone.",
+      "scenario": "Doctor layout",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-06",
+      "result": "Pass",
+      "actualMethod": "Browser desktop/mobile + summary fixtures",
+      "actual": "Manager hero/summary/table/empty date/local activity labels inspected; no clinical fields. Catalog access is separately defective and outside this monitor-layout case.",
+      "scenario": "Manager layout",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-07",
+      "result": "Partial",
+      "actualMethod": "Browser + chat state fixtures",
+      "actual": "Connected, empty/closed, saved-message and composer states inspected. Pending/uncertain/offline/error rendered states checked by logic fixtures, not all visually injected.",
+      "scenario": "Chat states",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-08",
+      "result": "Partial",
+      "actualMethod": "Browser keyboard",
+      "actual": "Drawer focused close control, Escape dismissed and restored View all notifications focus. Mark read worked. Toast appeared but expired before keyboard-dismiss attempt; no full toast keyboard/focus-trap pass claimed.",
+      "scenario": "Drawer and toast keyboard access",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-09",
+      "result": "Partial",
+      "actualMethod": "Browser390px + screenshots/DOM widths",
+      "actual": "Search/appointments/dashboard/doctor/manager checks showed document scroll width375 at viewport390; screenshots for inspected views. Dedicated chat/mobile keyboard and desktop1100 full matrix not completely repeated; nested tables intentionally scroll.",
+      "scenario": "Five-page responsive review",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "UI-10",
+      "result": "Blocked",
+      "actualMethod": "Leader review required",
+      "actual": "Human visual acceptance cannot be supplied by the test runner. Prior user implementation approval does not fabricate leader acceptance.",
+      "scenario": "Leader visual acceptance",
+      "plannedMethod": "Review"
+    },
+    {
+      "id": "HOST-01",
+      "result": "Pass",
+      "actualMethod": "Local browser + endpoint/upgrade probe",
+      "actual": "Frontend3000 and backend8080 healthy; local HTTP, WebSocket upgrade101 and authenticated STOMP functional. No production TLS claim.",
+      "scenario": "Local HTTP",
+      "plannedMethod": "Browser"
+    },
+    {
+      "id": "HOST-02",
+      "result": "Blocked",
+      "actualMethod": "No approved deployment/live URLs",
+      "actual": "Hosted HTTPS/WSS/browser mixed-content/cookie/origin checks require approved live deployment. No push or deploy performed.",
+      "scenario": "Hosted HTTPS/WSS",
+      "plannedMethod": "Hosted browser"
+    },
+    {
+      "id": "HOST-03",
+      "result": "Blocked",
+      "actualMethod": "Isolated production build + tooling tests",
+      "actual": "Fresh isolated build compiled, checked types and generated18pages, then Windows EPERM blocked standalone packaging.15 verification-tool tests pass. Docker CLI absent and remote CI not executed; not a full build pass.",
+      "scenario": "Production / CI / Docker",
+      "plannedMethod": "Build/CI"
+    },
+    {
+      "id": "CLEAN-01",
+      "result": "Pass",
+      "actualMethod": "Live owner APIs + browser cleanup",
+      "actual": "All five new sessions terminal (primary/reconnect completed; race/cutoff/UI cancelled); new alerts read, history retained, original seed rows unchanged. Browser signed out; temporary tabs closed and viewport reset.",
+      "scenario": "Synthetic cleanup",
+      "plannedMethod": "Browser"
+    }
+  ]
+}

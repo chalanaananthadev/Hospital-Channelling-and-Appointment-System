@@ -1,8 +1,13 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { buildQuery, portalRequest } from "@/lib/portalClient";
+import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
+
+import { StatusPill } from "@/components/realtime/StatusPill";
+import { UiIcon } from "@/components/realtime/UiIcon";
+import ui from "@/components/realtime/proposal-ui.module.css";
 
 interface Doctor {
   id: string;
@@ -43,7 +48,7 @@ interface Session {
 }
 
 interface BookingResponse {
-  id: string;
+  appointmentId: string;
   bookingReference: string;
   appointmentNumber: number;
   doctorName: string;
@@ -53,11 +58,14 @@ interface BookingResponse {
   estimatedTime: string;
   sessionType: "PHYSICAL" | "ONLINE";
   fee: number;
-  appointmentStatus: string;
+  status: string;
   paymentStatus: string;
 }
 
 export default function PublicDoctorSearch() {
+  const { userId, identityVersion } = useRealtime();
+  const ownerKey = `${userId}:${identityVersion}`;
+  const owner = useRef(ownerKey); owner.current = ownerKey;
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [specialisations, setSpecialisations] = useState<Specialisation[]>([]);
   const [sessions, setSessions] = useState<Session[]>([]);
@@ -70,6 +78,17 @@ export default function PublicDoctorSearch() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
+  const [searchQuery, setSearchQuery] = useState<string | null>(null);
+  const availabilityRevision = useRef(0);
+
+  // Member 4 integration: follow submitted filters; never clear an in-progress booking reason.
+  const live = useSessionRefresh({ allSessions: true, enabled: searched && searchQuery !== null,
+    initial: false, resourceKey: searchQuery ?? "unsearched", refresh: async signal => {
+      const revision = ++availabilityRevision.current;
+      const rows = await portalRequest<Session[]>(`/public/sessions${searchQuery ?? ""}`, { signal });
+      if (!signal.aborted && revision === availabilityRevision.current) setSessions(rows);
+    }
+  });
 
   // Appointment booking states
   const [bookingSessionId, setBookingSessionId] = useState<string | null>(null);
@@ -83,6 +102,9 @@ export default function PublicDoctorSearch() {
   const [bookingErrors, setBookingErrors] = useState<
     Record<string, string>
   >({});
+
+  // Member 4 UI: do not retain another account's booking confirmation/reason.
+  useEffect(() => { setBookingResults({}); setBookingErrors({}); setReasons({}); setBookingSessionId(null); }, [userId, identityVersion]);
 
   // Load doctors and specialisations when the page opens.
   useEffect(() => {
@@ -131,6 +153,8 @@ export default function PublicDoctorSearch() {
         date,
         sessionType,
       });
+      setSearchQuery(sessionQuery);
+      const availabilityRequest = ++availabilityRevision.current;
 
       const [doctorData, sessionData] = await Promise.all([
         portalRequest<Doctor[]>(`/public/doctors${doctorQuery}`),
@@ -138,7 +162,7 @@ export default function PublicDoctorSearch() {
       ]);
 
       setDoctors(doctorData);
-      setSessions(sessionData);
+      if (availabilityRequest === availabilityRevision.current) setSessions(sessionData);
     } catch (err) {
       console.error("Search error:", err);
       setError("Search failed. Please try again.");
@@ -170,6 +194,7 @@ export default function PublicDoctorSearch() {
       return;
     }
 
+    const bookingOwner = owner.current;
     setBookingSessionId(session.id);
 
     setBookingErrors((prev) => ({
@@ -189,25 +214,16 @@ export default function PublicDoctorSearch() {
         }
       );
 
+      if (owner.current !== bookingOwner) return;
       setBookingResults((prev) => ({
         ...prev,
         [session.id]: result,
       }));
 
-      // Refresh available session information.
-      const sessionQuery = buildQuery({
-        doctorName: doctorName.trim(),
-        specialisationId,
-        date,
-        sessionType,
-      });
-
-      const updatedSessions = await portalRequest<Session[]>(
-        `/public/sessions${sessionQuery}`
-      );
-
-      setSessions(updatedSessions);
+      // Member 4: refresh via the shared queue so a late booking response cannot overwrite newer availability.
+      live.refresh();
     } catch (err) {
+      if (owner.current !== bookingOwner) return;
       console.error("Appointment booking error:", err);
 
       setBookingErrors((prev) => ({
@@ -218,18 +234,20 @@ export default function PublicDoctorSearch() {
             : "Unable to book appointment. Please try again.",
       }));
     } finally {
-      setBookingSessionId(null);
+      if (owner.current === bookingOwner) setBookingSessionId(null);
     }
   }
 
   // Clear all search filters.
   function clearFilters() {
+    ++availabilityRevision.current;
     setDoctorName("");
     setSpecialisationId("");
     setDate("");
     setSessionType("");
     setSessions([]);
     setSearched(false);
+    setSearchQuery(null);
     setError("");
     setBookingResults({});
     setBookingErrors({});
@@ -238,8 +256,10 @@ export default function PublicDoctorSearch() {
 
   // Select a doctor and prepare a new search.
   function selectDoctor(name: string) {
+    ++availabilityRevision.current;
     setDoctorName(name);
     setSearched(false);
+    setSearchQuery(null);
     setSessions([]);
 
     setBookingResults({});
@@ -253,8 +273,9 @@ export default function PublicDoctorSearch() {
   }
 
   return (
-    <main>
-      <section className="hero">
+    <main className={ui.page}>
+      <section className={ui.hero}>
+        <span className={ui.eyebrow}>LANKA CARE · FIND YOUR DOCTOR</span>
         <h1>Find Your Doctor</h1>
 
         <p className="muted">
@@ -262,7 +283,9 @@ export default function PublicDoctorSearch() {
           appointment for your healthcare needs.
         </p>
 
-        <form onSubmit={handleSearch} style={{ maxWidth: "100%" }}>
+        {searched && <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />}
+        {live.error && <p role="alert">Live availability refresh failed. Displayed values may be outdated.</p>}
+        <form onSubmit={handleSearch} className={ui.searchForm}>
           <label>
             Doctor name
 
@@ -318,14 +341,7 @@ export default function PublicDoctorSearch() {
             </select>
           </label>
 
-          <div
-            style={{
-              display: "flex",
-              gap: 10,
-              flexWrap: "wrap",
-              marginTop: 12,
-            }}
-          >
+          <div className={ui.searchActions}>
             <button type="submit" disabled={loading}>
               {loading ? "Searching..." : "Search Doctors"}
             </button>
@@ -360,26 +376,13 @@ export default function PublicDoctorSearch() {
           <p className="muted">No doctors found.</p>
         )}
 
-        <div className="grid">
+        <div className={ui.doctorList}>
           {doctors.map((doctor) => (
-            <article className="tile" key={doctor.id}>
-              <h3>{doctor.fullName}</h3>
-
-              <p>{doctor.specialisation}</p>
-
-              <p className="muted">
-                {doctor.qualifications}
-              </p>
-
-              {doctor.bio && <p>{doctor.bio}</p>}
-
-              <p>
-                <strong>
-                  Consultation fee: LKR{" "}
-                  {Number(doctor.consultationFee).toLocaleString("en-LK")}
-                </strong>
-              </p>
-
+            <article className={ui.card} key={doctor.id}>
+              <div className={ui.cardHeader}><div><h3>{doctor.fullName}</h3><p className={ui.sub}>{doctor.specialisation}</p></div><span className={ui.avatar}><UiIcon name="users" /></span></div>
+              <p className={ui.sub}>{doctor.qualifications}</p>
+              {doctor.bio && <p className={ui.sub}>{doctor.bio}</p>}
+              <p className={ui.fee}>LKR {Number(doctor.consultationFee).toLocaleString("en-LK")} <small className={ui.sub}>/ consultation</small></p>
               <button
                 type="button"
                 onClick={() => selectDoctor(doctor.fullName)}
@@ -402,45 +405,22 @@ export default function PublicDoctorSearch() {
             </p>
           )}
 
-          <div className="grid">
+          <div className={ui.cards}>
             {sessions.map((session) => (
-              <article className="tile" key={session.id}>
-                <h3>{session.doctorName}</h3>
-
-                <p>{session.specialisationName}</p>
-
-                <p>
-                  Date: {session.sessionDate}
-                </p>
-
-                <p>
-                  Time: {session.startTime} - {session.endTime}
-                </p>
-
-                <p>
-                  Session type: {session.sessionType}
-                </p>
-
-                <p>
-                  Room: {session.roomName || "Online"}
-                </p>
-
-                <p>
-                  Fee: LKR{" "}
-                  {Number(session.fee).toLocaleString("en-LK")}
-                </p>
-
-                <p>
-                  Remaining slots: {session.numbersLeft}
-                </p>
-
-                <p>
-                  Status: {session.status}
-                </p>
+              <article className={ui.card} key={session.id}>
+                <div className={ui.cardHeader}><div><h3>{session.doctorName}</h3><p className={ui.sub}>{session.specialisationName}</p></div><StatusPill value={session.status} /></div>
+                <div className={ui.badges}><StatusPill value={session.sessionType} /></div>
+                <dl className={ui.details}>
+                  <div className={ui.detail}><UiIcon name="calendar" /><div><dt>Date</dt><dd>{session.sessionDate}</dd></div></div>
+                  <div className={ui.detail}><UiIcon name="clock" /><div><dt>Time</dt><dd>{session.startTime} - {session.endTime}</dd></div></div>
+                  <div className={ui.detail}><UiIcon name="pin" /><div><dt>Room</dt><dd>{session.roomName || "Online"}</dd></div></div>
+                  <div className={ui.detail}><UiIcon name="wallet" /><div><dt>Fee</dt><dd>LKR {Number(session.fee).toLocaleString("en-LK")}</dd></div></div>
+                </dl>
+                <div className={ui.slots}><span>Remaining slots</span><strong aria-live="polite">{session.numbersLeft}</strong></div>
 
                 {/* Appointment booking */}
                 {bookingResults[session.id] ? (
-                  <div className="success" role="status">
+                  <div className={ui.success} role="status">
                     <h3>Appointment Booked Successfully!</h3>
 
                     <p>
@@ -465,7 +445,7 @@ export default function PublicDoctorSearch() {
 
                     <p>
                       Status:{" "}
-                      {bookingResults[session.id].appointmentStatus}
+                      {bookingResults[session.id].status}
                     </p>
 
                     <p>

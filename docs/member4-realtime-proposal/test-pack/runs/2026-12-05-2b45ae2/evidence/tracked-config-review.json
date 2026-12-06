@@ -1,0 +1,62 @@
+{
+  "commit": "2b45ae2",
+  "file": ".env.example",
+  "assignments": [
+    {
+      "name": "DATABASE_PASSWORD",
+      "line": 6,
+      "placeholder": false
+    },
+    {
+      "name": "AES_256_KEY",
+      "line": 7,
+      "placeholder": false
+    },
+    {
+      "name": "HMAC_SHA256_KEY",
+      "line": 8,
+      "placeholder": false
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "line": 9,
+      "placeholder": false
+    },
+    {
+      "name": "SEED_PASSWORD",
+      "line": 11,
+      "placeholder": false
+    },
+    {
+      "name": "DATABASE_PASSWORD",
+      "line": 15,
+      "placeholder": false
+    },
+    {
+      "name": "AES_256_KEY",
+      "line": 19,
+      "placeholder": true
+    },
+    {
+      "name": "HMAC_SHA256_KEY",
+      "line": 22,
+      "placeholder": true
+    },
+    {
+      "name": "JWT_SECRET",
+      "line": 25,
+      "placeholder": false
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "line": 30,
+      "placeholder": true
+    },
+    {
+      "name": "SEED_PASSWORD",
+      "line": 37,
+      "placeholder": true
+    }
+  ],
+  "valuesExported": false
+}

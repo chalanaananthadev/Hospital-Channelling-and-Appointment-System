@@ -1,0 +1,38 @@
+{
+  "scope": "Public connectivity preflight only",
+  "frontend": "http://localhost:3000",
+  "backend": "http://localhost:8080",
+  "wsEndpoint": "http://localhost:8080/ws",
+  "publicPreflightPassed": true,
+  "secureUpgradeVerified": false,
+  "fullHostedVerificationPassed": false,
+  "checks": [
+    {
+      "name": "frontend",
+      "status": "PASS",
+      "detail": "Frontend returned HTTP 200; expected 200."
+    },
+    {
+      "name": "backend-health",
+      "status": "PASS",
+      "detail": "MediChannel health reports UP."
+    },
+    {
+      "name": "sockjs-discovery",
+      "status": "PASS",
+      "detail": "SockJS advertises WebSocket support and permits the supplied frontend origin."
+    },
+    {
+      "name": "websocket-upgrade",
+      "status": "PASS",
+      "detail": "Local plaintext WebSocket upgrade returned a valid 101 response. STOMP remains untested."
+    }
+  ],
+  "remaining": [
+    "Deployed commit IDs and frontend build settings",
+    "Browser wss transport and STOMP CONNECTED",
+    "Ticket/cookie/origin security",
+    "Private queue, notification and chat isolation",
+    "Both completion paths and reconnect/logout behavior"
+  ]
+}

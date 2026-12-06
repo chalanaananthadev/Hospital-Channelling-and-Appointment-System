@@ -1,0 +1,4 @@
+Temporary Edge DevTools Offline mode applied without reload. Existing doctor page remained Live updates connected; this did not demonstrate an actual transport close. WS-02 patient-only outage remains unverified. Offline restored immediately.
+													581 combo box (settable, string) Throttling Value: Presets: Offline
+																668 combo box (settable, string) Throttling Value: Presets: Offline
+														362 text Live updates connected

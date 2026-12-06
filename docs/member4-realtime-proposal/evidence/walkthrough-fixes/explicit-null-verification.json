@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-05T05:11:20.113Z",
+  "endpoint": "/api/doctor/sessions?date=2026-12-05",
+  "via": "localhost:3000 same-origin proxy to backend localhost:8080",
+  "httpStatus": 200,
+  "sessionId": "d646486e-f868-4d6d-8081-ce223b2d6f98",
+  "status": "OPEN",
+  "hasOwnNowServing": true,
+  "nowServing": null,
+  "result": "PASS: explicit JSON null from running backend",
+  "dataChanges": "None; demo login and read-only session request only"
+}

@@ -1,0 +1,11 @@
+{
+  "patientConnected": true,
+  "doctorConnected": true,
+  "managerConnected": true,
+  "doctorIdentity": true,
+  "managerIdentity": true,
+  "draft": "UNSENT accepted-fixes restart draft",
+  "sendEnabled": true,
+  "savedMessageCount": 1,
+  "reloaded": false
+}

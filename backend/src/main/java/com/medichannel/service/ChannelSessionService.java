@@ -25,6 +25,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import com.medichannel.realtime.ConsultationChatLock;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
@@ -47,6 +48,7 @@ public class ChannelSessionService {
     private final AppointmentRepository appointmentRepository;
     private final AuditService auditService;
     private final ApplicationEventPublisher eventPublisher;
+    private final ConsultationChatLock chatLock;
 
     public ChannelSessionService(
             ChannelSessionRepository sessionRepository,
@@ -54,7 +56,8 @@ public class ChannelSessionService {
             RoomRepository roomRepository,
             AppointmentRepository appointmentRepository,
             AuditService auditService,
-            ApplicationEventPublisher eventPublisher
+            ApplicationEventPublisher eventPublisher,
+            ConsultationChatLock chatLock
     ) {
         this.sessionRepository = sessionRepository;
         this.doctorRepository = doctorRepository;
@@ -62,6 +65,7 @@ public class ChannelSessionService {
         this.appointmentRepository = appointmentRepository;
         this.auditService = auditService;
         this.eventPublisher = eventPublisher;
+        this.chatLock = chatLock;
     }
 
     // ==================== MANAGER OPERATIONS ====================
@@ -173,6 +177,8 @@ public class ChannelSessionService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public SessionResponse updateSession(UUID id, SessionUpdateRequest request) {
+        // Member 4 integration: session state and chat sends share the same first lock.
+        chatLock.session(id);
         ChannelSession session = sessionRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Session not found"));
 
@@ -251,6 +257,8 @@ public class ChannelSessionService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public SessionResponse updateSessionStatus(UUID id, SessionStatus newStatus) {
+        // Member 4 integration: session state and chat sends share the same first lock.
+        chatLock.session(id);
         ChannelSession session = sessionRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Session not found"));
 
@@ -286,6 +294,8 @@ public class ChannelSessionService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public SessionResponse delaySession(UUID id, SessionDelayRequest request) {
+        // Member 4 integration: session state and chat sends share the same first lock.
+        chatLock.session(id);
         ChannelSession session = sessionRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Session not found"));
 
@@ -296,6 +306,8 @@ public class ChannelSessionService {
             );
         }
 
+        // Member 4 integration: same-value updates refresh views without repeating private delay alerts.
+        boolean delayChanged = session.getDelayMinutes() != request.delayMinutes();
         session.setDelayMinutes(request.delayMinutes());
         ChannelSession saved = sessionRepository.save(session);
 
@@ -304,7 +316,7 @@ public class ChannelSessionService {
 
         eventPublisher.publishEvent(new SessionChangedEvent(
                 saved.getId(),
-                SessionChangedEvent.ChangeType.DELAYED,
+                delayChanged ? SessionChangedEvent.ChangeType.DELAYED : SessionChangedEvent.ChangeType.UPDATED,
                 saved.getStatus(),
                 saved.getDelayMinutes(),
                 response.numbersLeft(),
@@ -317,6 +329,8 @@ public class ChannelSessionService {
     @CacheEvict(value = {"publicDoctors", "publicSpecialisations"}, allEntries = true)
     @Transactional
     public SessionResponse cancelSession(UUID id, UserAccount actor, String ipAddress) {
+        // Member 4 integration: session state and chat sends share the same first lock.
+        chatLock.session(id);
         ChannelSession session = sessionRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Session not found"));
 
@@ -336,14 +350,17 @@ public class ChannelSessionService {
         List<UUID> affectedIds = new ArrayList<>();
 
         for (Appointment appointment : appointments) {
-            if (appointment.getStatus() != AppointmentStatus.CANCELLED
-                    && appointment.getStatus() != AppointmentStatus.COMPLETED) {
+            // Member 4 integration: only unresolved visits are affected recipients.
+            // Preserve completed, no-show and previously cancelled history.
+            AppointmentStatus status = appointment.getStatus();
+            boolean cancellable = status == AppointmentStatus.BOOKED
+                    || status == AppointmentStatus.ARRIVED
+                    || status == AppointmentStatus.IN_CONSULTATION;
+            if (cancellable) {
                 appointment.setStatus(AppointmentStatus.CANCELLED);
                 appointment.setCancelledAt(now);
                 updatedAppointments.add(appointment);
-                if (appointment.getPatient() != null && appointment.getPatient().getId() != null) {
-                    affectedIds.add(appointment.getPatient().getId());
-                }
+                addAffectedUser(affectedIds, appointment);
             }
         }
         if (!updatedAppointments.isEmpty()) {
@@ -488,9 +505,7 @@ public class ChannelSessionService {
                         session.getDelayMinutes()
                 ));
                 toSave.add(appointment);
-                if (appointment.getPatient() != null && appointment.getPatient().getId() != null) {
-                    affectedIds.add(appointment.getPatient().getId());
-                }
+                addAffectedUser(affectedIds, appointment);
             }
         }
         if (!toSave.isEmpty()) {
@@ -499,6 +514,12 @@ public class ChannelSessionService {
         return affectedIds;
     }
 
+    // Member 4 integration: private destinations use user-account IDs, never patient-record IDs.
+    private void addAffectedUser(List<UUID> recipients, Appointment appointment) {
+        if (appointment.getPatient() == null || appointment.getPatient().getUser() == null) return;
+        UUID userId = appointment.getPatient().getUser().getId();
+        if (userId != null && !recipients.contains(userId)) recipients.add(userId);
+    }
     private int computeNumbersLeft(ChannelSession session) {
         if (session.getStatus() == SessionStatus.CANCELLED || session.getStatus() == SessionStatus.COMPLETED) {
             return 0;

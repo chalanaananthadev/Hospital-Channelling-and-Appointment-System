@@ -1,0 +1,1 @@
+6 December2026: IAB/doctor/manager explicitly signed out. Only our normal Edge test tab and created InPrivate window closed. Existing user tabs preserved; viewport override reset; no network/JavaScript overrides used in this follow-up.

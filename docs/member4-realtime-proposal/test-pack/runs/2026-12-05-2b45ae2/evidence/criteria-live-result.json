@@ -1,0 +1,295 @@
+{
+  "baseline": "2b45ae2",
+  "day": "2026-12-07",
+  "checks": [
+    {
+      "name": "unstarted public queue explicit null",
+      "result": "PASS",
+      "actual": true,
+      "time": "2026-12-05T12:17:35.795Z"
+    },
+    {
+      "name": "initial available numbers",
+      "result": "PASS",
+      "actual": 4,
+      "time": "2026-12-05T12:17:35.797Z"
+    },
+    {
+      "name": "doctor response explicit null",
+      "result": "PASS",
+      "actual": true,
+      "time": "2026-12-05T12:17:35.864Z"
+    },
+    {
+      "name": "patient denied manager API",
+      "result": "PASS",
+      "actual": 403,
+      "time": "2026-12-05T12:17:35.924Z"
+    },
+    {
+      "name": "anonymous denied private history",
+      "result": "PASS",
+      "actual": 401,
+      "time": "2026-12-05T12:17:35.992Z"
+    },
+    {
+      "name": "sequential number amaya",
+      "result": "PASS",
+      "actual": 1,
+      "time": "2026-12-05T12:17:36.109Z"
+    },
+    {
+      "name": "sequential number kamal",
+      "result": "PASS",
+      "actual": 2,
+      "time": "2026-12-05T12:17:36.198Z"
+    },
+    {
+      "name": "sequential number dilani",
+      "result": "PASS",
+      "actual": 3,
+      "time": "2026-12-05T12:17:36.283Z"
+    },
+    {
+      "name": "sequential number saman",
+      "result": "PASS",
+      "actual": 4,
+      "time": "2026-12-05T12:17:36.395Z"
+    },
+    {
+      "name": "full snapshot",
+      "result": "PASS",
+      "actual": 0,
+      "time": "2026-12-05T12:17:36.515Z"
+    },
+    {
+      "name": "duplicate booking rejected",
+      "result": "PASS",
+      "actual": 409,
+      "time": "2026-12-05T12:17:36.608Z"
+    },
+    {
+      "name": "waiting chat read only",
+      "result": "PASS",
+      "actual": true,
+      "time": "2026-12-05T12:17:36.671Z"
+    },
+    {
+      "name": "session start does not open appointment chat",
+      "result": "PASS",
+      "actual": true,
+      "time": "2026-12-05T12:17:49.141Z"
+    },
+    {
+      "name": "called patient receives two private changes",
+      "result": "PASS",
+      "actual": 2,
+      "time": "2026-12-05T12:17:49.297Z"
+    },
+    {
+      "name": "three away receives one private change",
+      "result": "PASS",
+      "actual": 1,
+      "time": "2026-12-05T12:17:49.297Z"
+    },
+    {
+      "name": "unaffected patient receives none",
+      "result": "PASS",
+      "actual": 0,
+      "time": "2026-12-05T12:17:49.298Z"
+    },
+    {
+      "name": "now serving after call",
+      "result": "PASS",
+      "actual": 1,
+      "time": "2026-12-05T12:17:49.357Z"
+    },
+    {
+      "name": "called chat writable",
+      "result": "PASS",
+      "actual": false,
+      "time": "2026-12-05T12:17:49.430Z"
+    },
+    {
+      "name": "patient message same persisted ID",
+      "result": "PASS",
+      "actual": "f761422b-6a5f-4930-93b5-78af5f8d3b90",
+      "time": "2026-12-05T12:17:51.209Z"
+    },
+    {
+      "name": "only valid messages persisted",
+      "result": "PASS",
+      "actual": 3,
+      "time": "2026-12-05T12:17:51.504Z"
+    },
+    {
+      "name": "unrelated patient denied history",
+      "result": "PASS",
+      "actual": 403,
+      "time": "2026-12-05T12:18:15.708Z"
+    },
+    {
+      "name": "manager denied chat",
+      "result": "PASS",
+      "actual": 403,
+      "time": "2026-12-05T12:18:15.779Z"
+    },
+    {
+      "name": "manager denied medical record",
+      "result": "PASS",
+      "actual": 403,
+      "time": "2026-12-05T12:18:15.842Z"
+    },
+    {
+      "name": "typing only other participant",
+      "result": "PASS",
+      "actual": 0,
+      "time": "2026-12-05T12:18:16.321Z"
+    },
+    {
+      "name": "typing reaches doctor",
+      "result": "PASS",
+      "actual": 1,
+      "time": "2026-12-05T12:18:16.322Z"
+    },
+    {
+      "name": "duplicate delay silent",
+      "result": "PASS",
+      "actual": 1,
+      "time": "2026-12-05T12:18:18.215Z"
+    },
+    {
+      "name": "delay reset emits",
+      "result": "PASS",
+      "actual": 2,
+      "time": "2026-12-05T12:18:18.334Z"
+    },
+    {
+      "name": "foreign mark read hidden",
+      "result": "PASS",
+      "actual": 404,
+      "time": "2026-12-05T12:18:18.505Z"
+    },
+    {
+      "name": "queue complete locks chat",
+      "result": "PASS",
+      "actual": true,
+      "time": "2026-12-05T12:24:21.320Z"
+    },
+    {
+      "name": "closed rejected without save",
+      "result": "PASS",
+      "actual": 3,
+      "time": "2026-12-05T12:24:21.700Z"
+    },
+    {
+      "name": "clinical end locks chat",
+      "result": "PASS",
+      "actual": true,
+      "time": "2026-12-05T12:24:22.190Z"
+    },
+    {
+      "name": "no show visible",
+      "result": "PASS",
+      "actual": "NO_SHOW",
+      "time": "2026-12-05T12:24:22.506Z"
+    },
+    {
+      "name": "cancelled issued number not reused",
+      "result": "PASS",
+      "actual": 0,
+      "time": "2026-12-05T12:24:22.775Z"
+    },
+    {
+      "name": "end session completed",
+      "result": "PASS",
+      "actual": "COMPLETED",
+      "time": "2026-12-05T12:24:23.411Z"
+    },
+    {
+      "name": "concurrent last number one winner",
+      "result": "PASS",
+      "actual": [
+        201,
+        409
+      ],
+      "time": "2026-12-05T12:24:25.153Z"
+    },
+    {
+      "name": "session cancellation snapshot",
+      "result": "PASS",
+      "actual": "CANCELLED",
+      "time": "2026-12-05T12:24:25.355Z"
+    },
+    {
+      "name": "session cancels active booking",
+      "result": "PASS",
+      "actual": "CANCELLED",
+      "time": "2026-12-05T12:24:25.462Z"
+    }
+  ],
+  "fixtures": [
+    "69fa6107-6152-4278-b9e4-15d698b14579",
+    "d03d1b91-ca74-41f7-abcc-3ea168a035a7",
+    "e6f90c89-f4e3-4f63-bc9c-376471b03b96",
+    "1ee8bd85-db6f-4fdc-89e3-5eca49c3f8fc",
+    "291a91c5-6ff6-40b6-aff9-c585e0e0c348"
+  ],
+  "sessionId": "69fa6107-6152-4278-b9e4-15d698b14579",
+  "appointments": {
+    "amaya": "59c2ccec-cb6f-4d03-a465-2d9e06ad98ea",
+    "kamal": "230ec365-8afb-4729-b2fa-df4111291ddb",
+    "dilani": "932a7e67-d99e-47f4-9840-26188d539a6e",
+    "saman": "022e4c01-1d07-4413-8e7f-598d33dcd899"
+  },
+  "started": true,
+  "raceId": "d03d1b91-ca74-41f7-abcc-3ea168a035a7",
+  "defects": [
+    {
+      "id": "BR07-CUTOFF",
+      "expected": "4xx refusal inside 3 hours",
+      "actual": 200,
+      "fixture": "e6f90c89-f4e3-4f63-bc9c-376471b03b96",
+      "result": "FAIL",
+      "minutesBefore": 90
+    }
+  ],
+  "cleanup": {
+    "finished": "2026-12-05T12:38:35.041Z",
+    "description": "Only fresh synthetic fixtures changed; primary session completed, race and BR07 sessions cancelled; generated test alerts read; history/audit retained."
+  },
+  "uiId": "1ee8bd85-db6f-4fdc-89e3-5eca49c3f8fc",
+  "uiAppointment": "6489757d-9397-4bd4-85fe-db0e03e61be5",
+  "reconnectId": "291a91c5-6ff6-40b6-aff9-c585e0e0c348",
+  "reconnectAppointment": "89a6aa84-8f8a-49d0-9631-bb12fecd19a6",
+  "reconnect": "PASS: production RealtimeConnection/ChatStore against live backend reconnected with a fresh ticket, recovered a missed message and retained draft without publishing",
+  "reconnectBoundary": "Native Node WebSocket transport using shared production state/lifecycle; not a forced browser-network outage",
+  "finalVerification": {
+    "time": "2026-12-05T12:44:32.435Z",
+    "states": [
+      {
+        "sessionId": "69fa6107-6152-4278-b9e4-15d698b14579",
+        "status": "COMPLETED"
+      },
+      {
+        "sessionId": "d03d1b91-ca74-41f7-abcc-3ea168a035a7",
+        "status": "CANCELLED"
+      },
+      {
+        "sessionId": "e6f90c89-f4e3-4f63-bc9c-376471b03b96",
+        "status": "CANCELLED"
+      },
+      {
+        "sessionId": "1ee8bd85-db6f-4fdc-89e3-5eca49c3f8fc",
+        "status": "CANCELLED"
+      },
+      {
+        "sessionId": "291a91c5-6ff6-40b6-aff9-c585e0e0c348",
+        "status": "COMPLETED"
+      }
+    ],
+    "allGeneratedVisibleAlertsRead": true,
+    "frontendStatus": 200,
+    "backendStatus": 200
+  }
+}

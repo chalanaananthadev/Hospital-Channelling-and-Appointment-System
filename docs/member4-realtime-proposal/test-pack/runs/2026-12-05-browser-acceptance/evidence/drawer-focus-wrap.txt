@@ -1,0 +1,409 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Patient Dashboard":
+      - /url: /patient
+    - generic: Kamal Gunaratne
+    - button "Notifications, 3 unread" [expanded]:
+      - generic: "3"
+    - button "Log out"
+- button "Open Next.js Dev Tools":
+- alert
+- main:
+  - text: YOUR CARE · APPOINTMENTS
+  - heading "My Appointments" [level=1]
+  - status: Live updates connected
+  - paragraph: View and manage your bookings.
+  - link "← Back to Dashboard":
+    - /url: /patient
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: IN CONSULTATION
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 09, 2026
+    - term: Start / estimated
+    - definition: 10:00 AM / 10:19 AM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 111.00
+    - paragraph: "Booking reference: MC-BE2159463731460FB"
+    - complementary "Appointment alert":
+      - strong: Your online consultation has started
+      - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+      - time: Dec 05, 08:29 PM · Asia/Colombo
+      - button "Mark as read"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - status: Live updates connected
+      - strong: "Now Serving #2"
+      - text: Your number
+      - generic: "#2"
+      - paragraph: Updates automatically for this session.
+      - generic: Your consultation is in progress.
+      - paragraph: "Session delay: 9 minutes"
+    - button "Close chat" [expanded]:
+      - text: Close chat
+    - region "Consultation chat":
+      - text: PRIVATE CONSULTATION
+      - heading "Consultation chat" [level=3]
+      - paragraph: Dr. Asanka Senanayake · Kamal Gunaratne
+      - paragraph: "Appointment #2 · Private text messages"
+      - generic: Private consultation · connected
+      - log "Chat messages":
+        - article:
+          - generic: K
+          - strong: You
+          - paragraph: Synthetic second browser consultation
+          - time: Dec 05, 08:29 PM
+      - status
+      - text: Message
+      - textbox "Chat message":
+        - /placeholder: Write a message…
+        - text: UNSENT patient draft across backend restart
+      - generic: 43/1000 · Times in Asia/Colombo
+      - button "Send message"
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: CANCELLED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 08, 2026
+    - term: Start / estimated
+    - definition: 10:00 AM / 10:10 AM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 109.00
+    - paragraph: "Booking reference: MC-876267C081E546FC8"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Appointment cancelled
+      - paragraph: This booking is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: COMPLETED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 07, 2026
+    - term: Start / estimated
+    - definition: 10:00 AM / 10:10 AM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 104.00
+    - paragraph: "Booking reference: MC-C3168F6C687D402FA"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Visit completed
+      - paragraph: This visit is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: CANCELLED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 05, 2026
+    - term: Start / estimated
+    - definition: 11:00 PM / 11:10 PM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 102.00
+    - paragraph: "Booking reference: MC-8C1743EEF13E41CEA"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Appointment cancelled
+      - paragraph: This booking is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: COMPLETED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 05, 2026
+    - term: Start / estimated
+    - definition: 08:00 PM / 08:22 PM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 100.00
+    - paragraph: "Booking reference: MC-59AF45AE06F844038"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Visit completed
+      - paragraph: This visit is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: COMPLETED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 04, 2026
+    - term: Start / estimated
+    - definition: 11:30 PM / 11:38 PM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 100.00
+    - paragraph: "Booking reference: MC-6F00CE942117465A8"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Visit completed
+      - paragraph: This visit is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: CANCELLED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 04, 2026
+    - term: Start / estimated
+    - definition: 10:30 PM / 10:55 PM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 100.00
+    - paragraph: "Booking reference: MC-61D7FD1541AF4E999"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Appointment cancelled
+      - paragraph: This booking is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: CANCELLED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 04, 2026
+    - term: Start / estimated
+    - definition: 10:00 PM / 10:10 PM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 100.00
+    - paragraph: "Booking reference: MC-615D1E8669B9403D8"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Appointment cancelled
+      - paragraph: This booking is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Rohini Wickramasinghe" [level=2]
+    - paragraph: Dermatology
+    - generic: ●
+    - text: NO SHOW
+    - generic: ●
+    - text: PHYSICAL
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 04, 2026
+    - term: Start / estimated
+    - definition: 04:00 PM / 04:25 PM
+    - term: Location
+    - definition: Room 102
+    - term: Consultation fee
+    - definition: LKR 3,000.00
+    - paragraph: "Booking reference: LC-20261204-006"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Marked as no-show
+      - paragraph: Contact the channelling desk if you need help.
+  - article:
+    - heading "Dr. Kavindu Perera" [level=2]
+    - paragraph: Cardiology
+    - generic: ●
+    - text: COMPLETED
+    - generic: ●
+    - text: PHYSICAL
+    - generic: ●
+    - text: PAID
+    - term: Your number
+    - definition: "#2"
+    - term: Appointment date
+    - definition: Dec 04, 2026
+    - term: Start / estimated
+    - definition: 08:30 AM / 08:42 AM
+    - term: Location
+    - definition: Room 101
+    - term: Consultation fee
+    - definition: LKR 3,500.00
+    - paragraph: "Booking reference: LC-20261204-002"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Visit completed
+      - paragraph: This visit is no longer in the active queue.
+- dialog "Notifications":
+  - generic: YOUR UPDATES
+  - heading "Notifications" [level=2]
+  - paragraph: 3 unread
+  - button "Close notifications": ×
+  - list:
+    - strong:
+      - text: Your online consultation has started
+    - generic "Unread"
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/5/2026, 8:29:42 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-9f76935c-56db-4a1d-b9fa-38162ce325fb
+    - button "Mark as read"
+    - strong:
+      - text: Your number has been called
+    - generic "Unread"
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/5/2026, 8:29:42 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-9f76935c-56db-4a1d-b9fa-38162ce325fb
+    - button "Mark as read"
+    - strong:
+      - text: Your session time has changed
+    - generic "Unread"
+    - paragraph: The session delay is now 9 minutes. Check your updated appointment time.
+    - time: 12/5/2026, 8:25:27 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-9f76935c-56db-4a1d-b9fa-38162ce325fb
+    - button "Mark as read"
+    - strong:
+      - text: Your online consultation has started
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/5/2026, 5:54:21 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-230ec365-8afb-4729-b2fa-df4111291ddb
+    - strong:
+      - text: Your number has been called
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/5/2026, 5:54:21 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-230ec365-8afb-4729-b2fa-df4111291ddb
+    - strong:
+      - text: Your session time has changed
+    - paragraph: The session delay is now 0 minutes. Check your updated appointment time.
+    - time: 12/5/2026, 5:48:18 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-230ec365-8afb-4729-b2fa-df4111291ddb
+    - strong:
+      - text: Your session time has changed
+    - paragraph: The session delay is now 12 minutes. Check your updated appointment time.
+    - time: 12/5/2026, 5:48:17 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-230ec365-8afb-4729-b2fa-df4111291ddb
+    - strong:
+      - text: Your session was cancelled
+    - paragraph: Please check your appointments or contact the channelling desk.
+    - time: 12/5/2026, 11:12:27 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-ccbc421e-4dd6-4357-8172-c50552fc4908
+    - strong:
+      - text: Your online consultation has started
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/5/2026, 9:18:10 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-5e94353c-b527-47db-b4d4-e46732fd9ee4
+    - strong:
+      - text: Your number has been called
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/5/2026, 9:18:10 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-5e94353c-b527-47db-b4d4-e46732fd9ee4
+    - strong:
+      - text: Your session time has changed
+    - paragraph: The session delay is now 12 minutes. Check your updated appointment time.
+    - time: 12/5/2026, 9:13:39 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-5e94353c-b527-47db-b4d4-e46732fd9ee4
+    - strong:
+      - text: Your online consultation has started
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/4/2026, 9:04:21 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-9d55f096-3ae5-45cf-8101-7848e7b13763
+    - strong:
+      - text: Your number has been called
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/4/2026, 9:04:21 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-9d55f096-3ae5-45cf-8101-7848e7b13763
+    - strong:
+      - text: Your session was cancelled
+    - paragraph: Please check your appointments or contact the channelling desk.
+    - time: 12/4/2026, 8:09:56 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-388f0d32-e4c3-489e-a7fc-4eff2f4b249c
+    - strong:
+      - text: Your session time has changed
+    - paragraph: The session delay is now 15 minutes. Check your updated appointment time.
+    - time: 12/4/2026, 8:09:44 PM
+    - link "View appointment" [active]:
+      - /url: /patient/appointments#appointment-388f0d32-e4c3-489e-a7fc-4eff2f4b249c
+  - paragraph: Showing your latest 50 notifications. Times shown in Asia/Colombo.

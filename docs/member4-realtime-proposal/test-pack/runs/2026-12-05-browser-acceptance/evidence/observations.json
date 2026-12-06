@@ -1,0 +1,31 @@
+{
+  "baseline": "2404527",
+  "date": "2026-12-05",
+  "passes": [
+    "Q-01",
+    "Q-04",
+    "C-01",
+    "C-02",
+    "C-05",
+    "C-07",
+    "C-08",
+    "C-11",
+    "C-12",
+    "UI-08",
+    "WS-01",
+    {
+      "id": "C-09",
+      "detail": "Actual doctor No-Show on synthetic active Dilani #3 changed the mounted patient card to NO SHOW and chat to read-only, preserved the saved message and disabled composer/send. Cancellation subcase still pending."
+    }
+  ],
+  "failures": [
+    {
+      "id": "WS-03",
+      "detail": "Patient reconnected with draft preserved; Edge doctor and manager cleared identity and stayed unavailable. Manager manual reload restored valid identity/connection; doctor reload also restored identity. Root cause not proven; no auth frames exported."
+    }
+  ],
+  "otherObservations": [
+    "Doctor inactive Notes/Chat tab text appears low contrast; needs computed-style confirmation.",
+    "Patient five chat open/close cycles showed one saved reply; socket count inspection complete for doctor only."
+  ]
+}

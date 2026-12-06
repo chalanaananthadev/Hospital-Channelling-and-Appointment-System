@@ -1,0 +1,123 @@
+{
+  "day": "2026-12-08",
+  "checks": [
+    {
+      "name": "unstarted count explicit null",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "private snapshot includes session status and delay",
+      "actual": [
+        "OPEN",
+        0
+      ],
+      "result": "PASS"
+    },
+    {
+      "name": "owned response no-store",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "name": "public snapshot unchanged and contains no private count",
+      "actual": [
+        "delayMinutes",
+        "nowServing",
+        "numbersLeft",
+        "sessionId",
+        "status",
+        "timestamp"
+      ],
+      "result": "PASS"
+    },
+    {
+      "name": "doctor denied patient list",
+      "actual": 403,
+      "result": "PASS"
+    },
+    {
+      "name": "manager denied patient list",
+      "actual": 403,
+      "result": "PASS"
+    },
+    {
+      "name": "higher number serving still ahead of number1",
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "number4 counts two ready patients plus current",
+      "actual": 3,
+      "result": "PASS"
+    },
+    {
+      "name": "current patient count zero",
+      "actual": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "private response serving and session state",
+      "actual": [
+        3,
+        "IN_PROGRESS"
+      ],
+      "result": "PASS"
+    },
+    {
+      "name": "cancellation excluded",
+      "actual": 2,
+      "result": "PASS"
+    },
+    {
+      "name": "no-show excluded current still counted",
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "cancelled count null",
+      "actual": null,
+      "result": "PASS"
+    },
+    {
+      "name": "actual PostgreSQL physical count matches doctor queue readiness",
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "completed excluded gives true zero",
+      "actual": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "last serving number not used for arithmetic",
+      "actual": 3,
+      "result": "PASS"
+    },
+    {
+      "name": "own call count zero",
+      "actual": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "closed count null",
+      "actual": null,
+      "result": "PASS"
+    }
+  ],
+  "sessionId": "14a03778-947e-4c4d-a1c6-061851cf810e",
+  "a": {
+    "amaya": "8d02a3a6-8cc8-4716-bda9-e3baedd8ad6d",
+    "kamal": "8f78347c-4dd3-4157-8153-5023b1f9b4bf",
+    "dilani": "607eb298-12f6-4d46-af06-b1b4ba53fc41",
+    "saman": "881d7c26-3afb-4cce-b1b6-2aae9adf0f1c"
+  },
+  "physicalRead": {
+    "sessionId": "82ab8e1f-964d-42f6-aa31-dcdab4646f82",
+    "appointmentId": "00f4c8cf-6d3d-4a55-86d8-84877d9c5cc7",
+    "expected": 1,
+    "actual": 1,
+    "method": "Read-only existing fictional seed; no check-in API or seed mutation"
+  },
+  "cleanup": "Synthetic session COMPLETED; two completed, one no-show, one cancelled; generated alerts read; history retained"
+}

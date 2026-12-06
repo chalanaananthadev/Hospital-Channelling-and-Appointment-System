@@ -1,0 +1,2 @@
+PASS: npx.cmd tsc --noEmit --incremental false
+Exit0,6 December2026; no TypeScript errors.

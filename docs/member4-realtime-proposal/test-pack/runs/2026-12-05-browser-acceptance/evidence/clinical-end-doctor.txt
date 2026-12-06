@@ -1,0 +1,113 @@
+ ```
+Lanka Care · MediChannel
+Doctors
+Log in
+Register
+Live updates unavailable · showing last known data
+LANKA CARE HOSPITAL · CONSULTANT CLINICAL COCKPIT
+Doctor Workspace & Live Queue
+Manage your clinic queue and keep clinical notes alongside private consultation messages.
+Asia/Colombo
+·
+Sat, Dec 05, 09:45 PM
+My Channelling Sessions
+Only sessions assigned to your consultant profile are shown (server-enforced ownership).
+Month
+/
+Day
+/
+Year
+￼
+Today
+View All Dates
+Refresh
+IN PROGRESS
+ONLINE
+2026-12-09 · 10:00 AM – 11:00 AM
+Online Consultation Room · 4/4 booked
+LKR 111.00 · Delayed +9m
+OPEN
+ONLINE
+2026-12-09 · 12:00 PM – 12:45 PM
+Online Consultation Room · 0/2 booked
+LKR 112.00
+SCHEDULED
+ONLINE
+2026-12-09 · 2:00 PM – 2:30 PM
+Online Consultation Room · 0/1 booked
+LKR 113.00
+ACTIVE BOOKINGS
+4
+Max capacity: 4
+BOOKED & READY
+2
+Ready for online call
+COMPLETED
+2
+Consultations finished
+NO-SHOW
+0
+Missed appointments
+NOW SERVING
+#2
+Ready to call the next patient in queue
+Call Next Patient
+End Session
+Patient Queue Call List
+BR-08: Online patients move directly from BOOKED to IN CONSULTATION.
+Reload Queue
+#
+PATIENT & PAYMENT
+EST. TIME
+STATUS
+ACTIONS
+#1
+Amaya Silva
+MC-E123A427969D4D08A · PENDING
+10:09 AM
+COMPLETED
+View Notes
+#2
+Kamal Gunaratne
+MC-BE2159463731460FB · PENDING
+10:19 AM
+COMPLETED
+View Notes
+#3
+Dilani Jayawardena
+MC-AB5E5A17A84442F59 · PENDING
+10:29 AM
+BOOKED
+Call
+No-Show
+#4
+Saman Kumara
+MC-8A0C75F9648C4BC98 · PENDING
+10:39 AM
+BOOKED
+Call
+No-Show
+Clinical Notes
+Chat
+Clinical Consultation · #2
+Kamal Gunaratne · Ref MC-BE2159463731460FB
+AES-256 Encrypted · Doctor & Patient Only
+Locked Read-Only (BR-09)
+Consultation ended, locked read-only (BR-09), and appointment marked COMPLETED.
+Dismiss
+Dr. Asanka Senanayake (SLMC-52104)
+Paediatrics · MBBS (Ruhuna), DCH, MD (Paediatrics)
+2026-12-09 · 10:00 AM
+Online Consultation
+Patient Reason for Visit: Synthetic browser acceptance only
+Diagnosis Summary
+Synthetic browser clinical-end acceptance diagnosis
+Medical Advice
+No additional advice recorded
+Prescription (Rx)
+No medication prescribed
+Print Summary / Prescription
+￼
+￼
+￼
+```

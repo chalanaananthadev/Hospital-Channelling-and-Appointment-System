@@ -1,5 +1,6 @@
 package com.medichannel.dto.doctor;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.medichannel.enums.SessionStatus;
 import com.medichannel.enums.SessionType;
 
@@ -21,7 +22,7 @@ public record DoctorSessionDto(
         BigDecimal fee,
         int delayMinutes,
         SessionStatus status,
-        Integer nowServing,
+        @JsonInclude(JsonInclude.Include.ALWAYS) Integer nowServing,
         int totalActiveBookings,
         int arrivedCount,
         int completedCount,

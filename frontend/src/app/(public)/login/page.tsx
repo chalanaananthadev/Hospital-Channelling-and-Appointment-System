@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, Suspense, useState } from "react";
+import { FormEvent, Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 const ROLE_HOME: Record<string, string> = {
@@ -15,6 +15,12 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  // Member 4 walkthrough fix: native HTML must stay safe before hydration.
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setReady(true);
+  }, []);
 
   // Validate next redirect to prevent open redirect attacks
   const rawNext = searchParams.get("next");
@@ -22,6 +28,7 @@ function LoginForm() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!ready || pending) return;
     setError("");
     setPending(true);
     const form = new FormData(event.currentTarget);
@@ -54,19 +61,20 @@ function LoginForm() {
       <section className="card">
         <h1>Log in</h1>
         <p className="muted">One generic error is returned for a wrong password or a locked account.</p>
-        <form onSubmit={onSubmit}>
+        <form method="post" action="/api/auth/login" onSubmit={onSubmit}>
           <label>
             Email
-            <input name="email" type="email" required autoComplete="username" />
+            <input name="email" type="email" required autoComplete="username" disabled={!ready || pending} />
           </label>
           <label>
             Password
-            <input name="password" type="password" required autoComplete="current-password" />
+            <input name="password" type="password" required autoComplete="current-password" disabled={!ready || pending} />
           </label>
           {error && <p className="error">{error}</p>}
-          <button type="submit" disabled={pending}>
-            {pending ? "Signing in…" : "Sign in"}
+          <button type="submit" disabled={!ready || pending}>
+            {!ready ? "Preparing sign in…" : pending ? "Signing in…" : "Sign in"}
           </button>
+          <noscript><p>Enable JavaScript to sign in.</p></noscript>
         </form>
       </section>
     </main>

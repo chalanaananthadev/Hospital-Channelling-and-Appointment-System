@@ -1,0 +1,54 @@
+{
+  "baseline": "2404527",
+  "day": "2026-12-09",
+  "sessions": [
+    "d56ea6eb-b5ac-4f54-b5a3-72e2a1bdc093",
+    "26cd79d0-eeaa-451b-9279-eeab59eefead",
+    "c334b3e5-b1eb-4537-92cf-643c73aff8bb"
+  ],
+  "appointments": {
+    "amaya": "a3c236a8-64b0-40c2-92af-5e415a01c31c",
+    "kamal": "9f76935c-56db-4a1d-b9fa-38162ce325fb",
+    "dilani": "a0a6e0fd-7029-4133-8f5c-29ddeebe7fef",
+    "saman": "2bab2280-0aed-4bc3-8f1c-07b2e19449ee"
+  },
+  "checks": [
+    {
+      "name": "Both browser completion paths lock server writes; Amaya draft not implicitly saved; history2/1 retained",
+      "result": "PASS"
+    }
+  ],
+  "main": "d56ea6eb-b5ac-4f54-b5a3-72e2a1bdc093",
+  "booking": "26cd79d0-eeaa-451b-9279-eeab59eefead",
+  "scheduled": "c334b3e5-b1eb-4537-92cf-643c73aff8bb",
+  "bookingAppointments": {
+    "saman": "7eb3fec8-280d-4030-a8aa-b2c68707b91a",
+    "amaya": "683ee973-1f61-46b6-ba7f-995bacfcf43b"
+  },
+  "cleanup": [
+    {
+      "sessionId": "d56ea6eb-b5ac-4f54-b5a3-72e2a1bdc093",
+      "nowServing": 4,
+      "numbersLeft": 0,
+      "delayMinutes": 9,
+      "status": "CANCELLED",
+      "timestamp": "2026-12-06T01:16:06.543987400Z"
+    },
+    {
+      "sessionId": "26cd79d0-eeaa-451b-9279-eeab59eefead",
+      "nowServing": null,
+      "numbersLeft": 0,
+      "delayMinutes": 0,
+      "status": "CANCELLED",
+      "timestamp": "2026-12-06T01:16:06.652712100Z"
+    },
+    {
+      "sessionId": "c334b3e5-b1eb-4537-92cf-643c73aff8bb",
+      "nowServing": null,
+      "numbersLeft": 0,
+      "delayMinutes": 0,
+      "status": "CANCELLED",
+      "timestamp": "2026-12-06T01:16:06.755462200Z"
+    }
+  ]
+}
