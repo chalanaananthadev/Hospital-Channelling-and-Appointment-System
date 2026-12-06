@@ -154,9 +154,11 @@ const activeCount = appointments.filter(
               View consultation summaries and prescriptions.
             </p>
 
-            <button type="button" disabled>
-              Coming Soon
-            </button>
+            <Link href="/patient/appointments">
+  <button type="button">
+    View Post-Visit Records
+  </button>
+</Link>
           </article>
         </div>
       </section>

@@ -296,8 +296,8 @@ public class AppointmentService {
                 .count());
     }
 
-   @Transactional
-public void cancelAppointment(
+    @Transactional
+    public void cancelAppointment(
         UUID userId,
         UUID appointmentId
 ) {
@@ -326,7 +326,29 @@ public void cancelAppointment(
         );
     }
 
-    // 4. Lock session.
+    // 4. Check payment status.
+    if (appointment.getPaymentStatus() != PaymentStatus.PENDING) {
+        throw new ApiException(
+                HttpStatus.CONFLICT,
+                "Only unpaid appointments can be cancelled"
+        );
+    }
+
+    // 5. Check 3-hour cancellation deadline.
+    LocalDateTime now = LocalDateTime.now(COLOMBO_ZONE);
+
+    LocalDateTime sessionStart = appointment.getSession()
+            .getSessionDate()
+            .atTime(appointment.getSession().getStartTime());
+
+    if (!now.isBefore(sessionStart.minusHours(3))) {
+        throw new ApiException(
+                HttpStatus.CONFLICT,
+                "Appointments cannot be cancelled within 3 hours of the session"
+        );
+    }
+
+    // 6. Lock session.
     UUID sessionId = appointment.getSession().getId();
 
     ChannelSession session = sessionRepository
@@ -336,19 +358,19 @@ public void cancelAppointment(
                     "Session not found"
             ));
 
-    // 5. Cancel appointment.
+    // 7. Cancel appointment (do not delete).
     appointment.setStatus(AppointmentStatus.CANCELLED);
     appointment.setCancelledAt(Instant.now());
 
     appointmentRepository.saveAndFlush(appointment);
 
-    // 6. Calculate remaining slots.
+    // 8. Calculate remaining slots.
     int numbersLeft = session.getMaxPatients()
             - (int) appointmentRepository.countActiveBySessionId(
                     sessionId
             );
 
-    // 7. Notify session updates.
+    // 9. Notify session updates.
     eventPublisher.publishEvent(new SessionChangedEvent(
             sessionId,
             SessionChangedEvent.ChangeType.UPDATED,
@@ -358,5 +380,6 @@ public void cancelAppointment(
             List.of()
     ));
 }
+
 
 }
