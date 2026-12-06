@@ -228,6 +228,28 @@ export default function MyAppointmentsPage() {
                       : "Cancel Appointment"}
                   </button>
                 )}
+
+                {appointment.status === "COMPLETED" && (
+  <div style={{ marginTop: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
+
+    <Link
+      href={`/patient/appointments/${appointment.appointmentId}/post-visit`}
+    >
+      <button type="button">
+        View Consultation Summary
+      </button>
+    </Link>
+
+    <Link
+      href={`/patient/appointments/${appointment.appointmentId}/rating`}
+    >
+      <button type="button">
+        ⭐ Rate Doctor
+      </button>
+    </Link>
+
+  </div>
+)}
               </article>
             ))}
           </div>
