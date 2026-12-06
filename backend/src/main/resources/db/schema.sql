@@ -244,8 +244,12 @@ CREATE TRIGGER trg_audit_logs_no_truncate
 
 CREATE INDEX idx_sessions_doctor_date ON sessions (doctor_id, session_date);
 CREATE INDEX idx_sessions_room_date ON sessions (room_id, session_date);
+CREATE INDEX idx_doctors_specialisation ON doctors (specialisation_id, is_active);
 CREATE INDEX idx_appointments_session_status ON appointments (session_id, status);
+CREATE INDEX idx_appointments_patient ON appointments (patient_id, created_at DESC);
 CREATE INDEX idx_notifications_user_created ON notifications (user_id, created_at DESC);
+CREATE INDEX idx_feedback_doctor_status ON feedback (doctor_id, status);
+CREATE INDEX idx_notices_published ON notices (is_published, published_at DESC);
 CREATE INDEX idx_audit_logs_created ON audit_logs (created_at DESC);
 CREATE INDEX idx_chat_messages_consultation ON chat_messages (consultation_id, created_at);
 

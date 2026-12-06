@@ -1,0 +1,50 @@
+commit 410b3a6f7f984f4e1b6d59a3713bf70115cd5800
+Author: Lakshan-hub <iconsting2@gmail.com>
+Date:   Mon Nov 23 00:20:33 2026 +0530
+
+    Refactor code structure for improved readability and maintainability
+
+diff --git a/frontend/src/app/admin/page.tsx b/frontend/src/app/admin/page.tsx
+index 587ac1a..9d65207 100644
+--- a/frontend/src/app/admin/page.tsx
++++ b/frontend/src/app/admin/page.tsx
+@@ -1,10 +1,5 @@
+-export default function AdminHome() {
+-  return (
+-    <main>
+-      <section className="card">
+-        <h1>Admin console</h1>
+-        <p className="muted">Staff accounts and the audit log will live here. Medical records remain inaccessible.</p>
+-      </section>
+-    </main>
+-  );
+-}
++import { ManagerPortal } from "@/components/manager/ManagerPortal";
++
++export default function ManagerHomePage() {
++  return <ManagerPortal />;
++}
+\ No newline at end of file
+
+commit 662176a3910442e3c023e538e6b00e98b62828dd
+Author: Chalana Anantha <chalanaanantha.dev@gmail.com>
+Date:   Thu Nov 12 00:47:56 2026 +0530
+
+    chore: initial monorepo architecture, security baseline, and db schema
+
+diff --git a/frontend/src/app/admin/page.tsx b/frontend/src/app/admin/page.tsx
+new file mode 100644
+index 0000000..587ac1a
+--- /dev/null
++++ b/frontend/src/app/admin/page.tsx
+@@ -0,0 +1,10 @@
++export default function AdminHome() {
++  return (
++    <main>
++      <section className="card">
++        <h1>Admin console</h1>
++        <p className="muted">Staff accounts and the audit log will live here. Medical records remain inaccessible.</p>
++      </section>
++    </main>
++  );
++}

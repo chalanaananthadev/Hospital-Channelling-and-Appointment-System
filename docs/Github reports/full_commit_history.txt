@@ -1,0 +1,2090 @@
+commit 79752bb99750c06eab6181c67ea7b2982a1185de
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-06 12:36:28 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-12-06 12:36:28 +0530
+
+    docs(chalana): update all_code archives with latest merged codebase
+
+M	docs/chalana/all_code.md
+M	docs/chalana/all_code.txt
+
+commit 54b43e6e59748473b1638125e349a929bd568ef3
+Merge: af65969 61bf608
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-06 12:20:17 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-12-06 12:20:17 +0530
+
+    Merge pull request #10 from chalanaananthadev/main
+    
+    Merge pull request #9 from chalanaananthadev/chalana
+
+commit 61bf60801fb543456c280ea11d6e1ebc21730f9a
+Merge: 1701673 af65969
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-06 12:19:41 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-12-06 12:19:41 +0530
+
+    Merge pull request #9 from chalanaananthadev/chalana
+    
+    Chalana
+
+commit af65969eec08514abb6ae6220cd0a787f00c633d
+Merge: ac1f86e 1701673
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-06 12:14:53 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-12-06 12:14:53 +0530
+
+    Merge pull request #8 from chalanaananthadev/main
+    
+    merge supun and sareek parts
+
+commit 1701673fed37e1b95e798b748db2aee7e6c63fd1
+Merge: c796ded 47cc6ce
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-06 12:08:18 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-12-06 12:08:18 +0530
+
+    chore(merge): resolve AppointmentService conflict with main
+
+commit 47cc6ce0096f586bfc0440ad2ecf751f5bcec208
+Merge: 5fe38bc 72d2def
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-06 11:38:55 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-12-06 11:38:55 +0530
+
+    Merge pull request #6 from chalanaananthadev/MohamedSareek
+    
+    Mohamed sareek final
+
+commit 72d2def4b3954ed21e6d059b10bf069c6c76a0e6
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-06 11:06:21 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-06 11:06:21 +0530
+
+    feat: update button to link to Post-Visit Records for viewing consultation summaries
+
+M	frontend/src/app/patient/page.tsx
+
+commit f11c3f07c101577182516996e1f08411a6f550fe
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-06 11:01:55 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-06 11:01:55 +0530
+
+    feat: create PostVisitPage for displaying consultation summary and prescription details
+
+A	frontend/src/app/patient/appointments/[appointmentId]/post-visit/page.tsx
+
+commit 354a39b5357fd6b33748a82858ea4db0120641f4
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-06 10:42:58 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-06 10:42:58 +0530
+
+    feat: add rating functionality for completed appointments with link to feedback page
+
+A	frontend/src/app/patient/appointments/[appointmentId]/rating/page.tsx
+M	frontend/src/app/patient/appointments/page.tsx
+
+commit 8e03fe3e136c87069f7047d74076372c29c2deac
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-06 10:42:42 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-06 10:42:42 +0530
+
+    feat: implement FeedbackService for submitting and managing feedback on appointments
+
+M	backend/src/main/java/com/medichannel/service/AppointmentService.java
+A	backend/src/main/java/com/medichannel/service/FeedbackService.java
+
+commit 8bec58c597dc499f1fb1a23f617f29af6152d2a9
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-06 10:42:14 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-06 10:42:14 +0530
+
+    feat: add methods to find and check existence of feedback by appointment ID in FeedbackRepository
+
+M	backend/src/main/java/com/medichannel/repository/FeedbackRepository.java
+
+commit 0ce68b24181cc9f76292d1363d9af1a1059c6edd
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-06 10:42:02 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-06 10:42:02 +0530
+
+    feat: add FeedbackResponse DTO for handling feedback responses
+
+A	backend/src/main/java/com/medichannel/dto/feedback/FeedbackResponse.java
+
+commit 309ff69cb90a81c8bc28cee3b4b0ef60ae1bdf34
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-06 10:41:51 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-06 10:41:51 +0530
+
+    feat: add FeedbackRequest DTO for feedback submission
+
+A	backend/src/main/java/com/medichannel/dto/feedback/FeedbackRequest.java
+
+commit 5ddbeab14a3040638bc50a9361541876115a3c8b
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-06 10:41:27 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-06 10:41:27 +0530
+
+    feat: add FeedbackController for submitting feedback on appointments
+
+A	backend/src/main/java/com/medichannel/controller/FeedbackController.java
+
+commit c796ded0c323bf4e695479ef774d1d2bbaeddc28
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-06 10:31:49 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-06 10:31:49 +0530
+
+    docs(member4): record accepted fixes and verified recovery
+    
+    Archive the browser acceptance findings and the focused passing retest. Document source blocks, team integration, separate local commits and fixture cleanup in the Member 4 tracker and handoff.
+    
+    Validation: 181 backend tests, 119 frontend tests and TypeScript passed. Three independent role browsers recovered after a real backend restart without reload or draft resend. Mixed-state cancellation and corrected doctor indicators passed. Cumulative acceptance is 42 Pass, 15 Partial and 6 Blocked with prior evidence explicitly retained; hosting and production sign-off remain pending.
+
+M	docs/member4-realtime-proposal/README.md
+A	docs/member4-realtime-proposal/acceptance-fixes.md
+M	docs/member4-realtime-proposal/leader-handoff.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+M	docs/member4-realtime-proposal/team-brief-completion-status.md
+M	docs/member4-realtime-proposal/test-pack/README.md
+M	docs/member4-realtime-proposal/test-pack/execution-record.md
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/case-results.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/case-results.md
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence-manifest.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/appointments-desktop.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/backend-restart-manager-final.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/backend-restart-manager-recovered.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/backend-restart-patient-recovered.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/backend-stop-manager.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/backend-stop-patient.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/bidirectional-browser-messages.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/booking-before.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/booking-cancelled.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/booking-confirmation.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/booking-last-number.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/booking-logout-cleared.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/booking-second-account-cleared.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/browser-cleanup.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/browser-transport.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/called-live-patient.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/chat-1000-boundary.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/clinical-end-doctor.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/clinical-end-patient.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/dashboard-desktop.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/dashboard-mobile.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/doctor-desktop.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/doctor-mobile.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/doctor-tab-style.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/doctor-terminal-state.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/doctor-unstarted.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/drawer-focus-wrap.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/drawer-keyboard-overlay-complete.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/fault-settings-restored.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/five-chat-open-close-cycles.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/fixtures-and-cleanup.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/login-javascript-restored.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/login-no-javascript.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/manager-date9-before-restart.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/manager-date9-final.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/manager-desktop.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/manager-empty-date.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/manager-manual-reload-result.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/manager-mobile.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/manager-recovery-failed.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/no-show-patient.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/observations.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/offline-control-attempt.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/patient-first-message.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/patient-mobile-active.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/patient-observed-doctor-typing.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/patient-waiting.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/queue-complete-patient-draft.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/responsive-measurements.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/search-desktop.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/search-mobile.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/second-active-shortcut.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/session-cancel-patient.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/session-start-alone.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/shortcut-negatives.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/evidence/terminal-live-checks.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/report.md
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-browser-acceptance/runner-observations.md
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/case-results.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/case-results.md
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence-manifest.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/backend-tests.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/cleanup-browser.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/doctor-after-cancellation.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/doctor-before-restart.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/doctor-cancelled-dom.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/doctor-desktop.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/doctor-disconnected.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/doctor-inactive-tab-style.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/doctor-mobile.png
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/doctor-recovered.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/frontend-tests.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/live-fixture-and-checks.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/manager-after-cancellation.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/manager-before-restart.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/manager-disconnected.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/manager-recovered.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/patient-after-cancellation.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/patient-before-restart.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/patient-disconnected.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/patient-recovered.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/restart-result.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/evidence/typescript.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-06-acceptance-fixes/report.md
+
+commit 4de901b6a8aaec0e999769917b4d8dbf332548b0
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-06 10:20:19 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-06 10:20:19 +0530
+
+    fix(sessions): preserve terminal visits during cancellation
+    
+    Cancel only BOOKED, ARRIVED and IN_CONSULTATION appointments. Preserve NO_SHOW, COMPLETED and previously cancelled rows and exclude them from newly affected notification recipients. Retain session-first lifecycle locking and readable closed chat history.
+    
+    Validation: 181 backend tests passed. Fresh PostgreSQL/API/STOMP verification preserved terminal statuses, notified only active patients and rejected closed chat writes.
+
+M	backend/src/main/java/com/medichannel/service/ChannelSessionService.java
+M	backend/src/test/java/com/medichannel/realtime/ChatIntegrationTest.java
+M	backend/src/test/java/com/medichannel/realtime/NotificationIntegrationTest.java
+M	backend/src/test/java/com/medichannel/service/ChannelSessionServiceTest.java
+
+commit c52a7a734bc0869d6b6d964e0b09e5772a202f8e
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-06 10:20:17 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-06 10:20:17 +0530
+
+    fix(doctor-ui): correct tab contrast and terminal queue indicators
+    
+    Give inactive consultation tabs an explicit readable foreground and keyboard focus outline. Show a serving number only for an ongoing consultation and derive the active KPI from unresolved queue entries. Preserve the existing backend count contract and clarify the session-list label.
+    
+    Validation: 119 frontend tests and TypeScript passed. Browser verified both inactive tabs, keyboard focus, cancelled-session zero/dash indicators and mobile overflow.
+
+M	frontend/src/components/doctor/DoctorCockpit.tsx
+M	frontend/src/components/realtime/consultation-chat.module.css
+M	frontend/src/lib/uiPresentation.ts
+M	frontend/tests/proposalUi.test.cjs
+
+commit 99cefbbc09e2bfeb7f541a2fea4e1ad932610b3b
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-06 10:18:19 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-06 10:18:19 +0530
+
+    fix(realtime): recover broker failures without clearing login
+    
+    Recheck the session and obtain a fresh ticket after generic STOMP errors. Bound repeated broker rejection, expose an explicit retry, and keep the original login expiry active across transport shutdowns. Preserve confirmed authentication rejection and logout cleanup.
+    
+    Validation: 41 realtime lifecycle tests passed; three-role browser restart recovered without reload, preserved the patient draft and did not resend it.
+
+M	frontend/src/components/realtime/ConnectionIndicator.tsx
+M	frontend/src/lib/realtimeClient.ts
+M	frontend/tests/realtime.test.cjs
+
+commit 2404527f5fa739807b95d5c2c777581769d1063b
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 19:43:27 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 19:43:27 +0530
+
+    docs(member4): finalise team ownership and acceptance handoff
+    
+    Map remaining requirements to the supplied five-member delegation guide.
+    Mark Member 4 local implementation delivered while retaining hosted WSS and final acceptance checks.
+    Update reusable integration notes, leader handoff and contribution tracker with local commit checkpoints.
+    
+    No push, merge or deployment. Other members may have unmerged work outside the reviewed checkout.
+
+M	docs/member4-realtime-proposal/README.md
+M	docs/member4-realtime-proposal/integration-guide.md
+M	docs/member4-realtime-proposal/integration-map.md
+M	docs/member4-realtime-proposal/leader-handoff.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+A	docs/member4-realtime-proposal/team-brief-completion-status.md
+
+commit 59adc1ee4a19e77c63568fe17e5ab58bc30054dd
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 19:26:16 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 19:26:16 +0530
+
+    docs(verification): record criteria audit and executed test evidence
+    
+    Record whole-system brief alignment, confirmed defects and actual test methods/results.
+    Add baseline 63-case outcomes and patients-before-me follow-up evidence, including normal-port restart verification.
+    Preserve partial/blocked/unexecuted cases and omit secret values.
+    
+    Validation: documentation targets and evidence counts checked; known-secret value scan passed.
+
+A	docs/member4-realtime-proposal/patients-before-me-implementation.md
+M	docs/member4-realtime-proposal/test-pack/README.md
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/case-results.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/case-results.md
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/account-switch-kamal.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/active-chat.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/active-chat.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/active-dashboard.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/appointments.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/appointments.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/backend-test-results.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/browser-booking.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/cancelled-browser-booking.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/closed-chat.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/criteria-live-reconnect.log
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/criteria-live-result.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/criteria-run-database.log
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/criteria-run-frontend.log
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/criteria-run-host-tool.log
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/criteria-run-isolated-build.log
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/criteria-run-local-probe.log
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/cross-tab-logout.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/doctor-active.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/doctor-active.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/doctor-draft-after-complete.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/manager-admin-route-redirect.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/manager-date-restored.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/manager-empty-date.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/manager.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/mobile-appointments.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/mobile-doctor.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/mobile-manager.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/mobile-search.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/notification-read-sync.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/notifications.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/patient-dashboard.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/patient-dashboard.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/search.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/evidence/tracked-config-review.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-2b45ae2/report.md
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/backend-test-results.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/before-outage.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/before-zero.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/closed.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/disconnected-count3.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/disconnected-count3.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/frontend-tests.log
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/live-results.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/logout.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/mobile-count1.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/normal-port-browser.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/normal-port-restart.json
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/out-of-order-count3.jpg
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/out-of-order-count3.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/physical-arrived.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/realtime-command.log
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/reconnected-count1.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/true-zero.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/evidence/unstarted.txt
+A	docs/member4-realtime-proposal/test-pack/runs/2026-12-05-patients-before-me/report.md
+A	docs/member4-realtime-proposal/whole-system-criteria-review.md
+
+commit cea145e6ff88ae96a21be70d2085fcdade46d8e0
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 19:21:23 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 19:21:23 +0530
+
+    feat(realtime-ui): display private queue position and stale states
+    
+    Render the private queue count with coherent serving/status/delay data.
+    Preserve public-only consumers and label disconnected or failed-refresh values as last known.
+    Add 12 frontend tests and include them in the existing CI realtime command.
+    
+    Validation: 110 frontend tests and TypeScript passed; CI realtime command 88 passed.
+    Browser verified live 3-to-1-to-0 counts, disconnect/recovery, terminal/logout cleanup and mobile layout.
+
+M	frontend/package.json
+M	frontend/src/app/patient/appointments/page.tsx
+M	frontend/src/components/realtime/LiveQueueIndicator.tsx
+M	frontend/src/components/realtime/realtime.module.css
+M	frontend/src/lib/liveSession.ts
+M	frontend/src/types/portal.ts
+A	frontend/tests/patientQueue.test.cjs
+
+commit 4e804d14bdd150fa0b36e234f6591a789082aa90
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 19:19:38 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 19:19:38 +0530
+
+    feat(queue): calculate owned patients-before-me counts
+    
+    Add a scalar queue projection and batch calculation to the owned appointment response.
+    Apply physical ARRIVED readiness, out-of-order consultation handling and null/zero semantics.
+    Use a consistent read-only snapshot and add 13 backend tests.
+    
+    Validation: full backend suite 178 passed; actual PostgreSQL/API checks recorded.
+
+M	backend/src/main/java/com/medichannel/dto/appointment/PatientAppointmentResponse.java
+M	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+M	backend/src/main/java/com/medichannel/service/AppointmentService.java
+A	backend/src/test/java/com/medichannel/service/PatientQueuePositionTest.java
+
+commit 2b45ae2f99e86ad70688a9fdfbbafd75d44f9662
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 17:33:39 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 17:33:39 +0530
+
+    docs(member4): record UI alignment and demo-account test plan
+    
+    - Update the tracker, integration notes and leader handoff.
+    - Save five-screen screenshots and cleanup evidence.
+    - Add 63 test cases, demo setup and an execution-record template.
+    - Record remaining production and hosting checks.
+    
+    Validation: documentation links and whitespace checks passed.
+    New manual-execution outcomes remain Not run until the separate test run.
+
+M	docs/member4-realtime-proposal/README.md
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/appointment-cards.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/appointment-overview.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/dashboard-mobile.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/doctor-chat.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/doctor-mobile.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/doctor-notes-after-complete.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/doctor-search-booking.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/doctor-search-mobile.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/doctor-unread-notes.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/manager-initial.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/manager-mobile.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/manager-updates.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/notification-drawer.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/patient-chat-active.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/patient-chat-mobile.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/patient-completed-chat.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/patient-dashboard-active.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/patient-dashboard.jpg
+A	docs/member4-realtime-proposal/evidence/five-screen-alignment/proposal-ui-browser-result.json
+A	docs/member4-realtime-proposal/five-screen-ui-alignment.md
+M	docs/member4-realtime-proposal/integration-guide.md
+M	docs/member4-realtime-proposal/integration-map.md
+M	docs/member4-realtime-proposal/leader-handoff.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+A	docs/member4-realtime-proposal/test-pack/README.md
+A	docs/member4-realtime-proposal/test-pack/execution-record.md
+A	docs/member4-realtime-proposal/test-pack/test-cases.md
+M	docs/member4-realtime-proposal/ui-proposal-comparison.md
+M	docs/member4-realtime-proposal/visual-proposals.md
+
+commit 33ad4408d2383801126fffa1eae171588de9d0b4
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 17:33:04 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 17:33:04 +0530
+
+    fix(ui): prevent shared navigation overflow on mobile
+    
+    - Wrap navigation links, profile and controls on narrow screens.
+    - Preserve role links, notification bell and logout.
+    - Retain keyboard focus indicators.
+    
+    Validation: all five page groups fit the checked 390px viewport.
+
+M	frontend/src/app/globals.css
+M	frontend/src/components/SiteHeader.tsx
+
+commit a29cc74a83c97b7b8e03ea730cdec0ceb3d13488
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 17:32:55 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 17:32:55 +0530
+
+    feat(portals): align doctor workspace and manager overview
+    
+    - Apply scoped doctor workspace styling.
+    - Connect the local Chat new-message badge.
+    - Preserve the mounted clinical editor and unsaved notes.
+    - Update the manager overview without moving reception actions.
+    
+    Validation: doctor badge, draft preservation and completion checks passed;
+    manager summary and observed-change view checked in the browser.
+
+M	frontend/src/app/manager/page.tsx
+M	frontend/src/components/doctor/DoctorCockpit.tsx
+
+commit 629090cebb92268646f5605fcc0afbd88c141c7f
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 17:32:46 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 17:32:46 +0530
+
+    feat(patient): align dashboard search and appointment cards
+    
+    - Add compact search and appointment layouts.
+    - Display status, type, payment and historical-alert context.
+    - Preserve booking, cancellation and chat actions.
+    - Clear booking state and reject stale callbacks on identity changes.
+    
+    Validation: browser booking, chat, completion and mobile checks passed.
+
+M	frontend/src/app/patient/appointments/page.tsx
+M	frontend/src/app/patient/page.tsx
+M	frontend/src/components/PublicDoctorSearch.tsx
+
+commit 499736a491ae3c93816d6b51b05013f11d81e3e7
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 17:32:37 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 17:32:37 +0530
+
+    feat(realtime-ui): add shared presentation and state components
+    
+    - Add reusable icons, status pills and presentation helpers.
+    - Align chat, notifications, queues and operational monitor styling.
+    - Add manager summaries and view-local observed updates.
+    - Add the doctor's local new-message counter.
+    - Add presentation tests and update shared exports/test commands.
+    
+    Validation: 98 frontend checks and TypeScript checks passed.
+
+M	frontend/package.json
+M	frontend/src/components/realtime/ConsultationChat.tsx
+M	frontend/src/components/realtime/LiveQueueIndicator.tsx
+M	frontend/src/components/realtime/NotificationAlerts.tsx
+M	frontend/src/components/realtime/NotificationDrawer.tsx
+M	frontend/src/components/realtime/NotificationToast.tsx
+M	frontend/src/components/realtime/OperationalQueueMonitor.tsx
+A	frontend/src/components/realtime/StatusPill.tsx
+A	frontend/src/components/realtime/UiIcon.tsx
+M	frontend/src/components/realtime/consultation-chat.module.css
+M	frontend/src/components/realtime/index.ts
+M	frontend/src/components/realtime/notifications.module.css
+M	frontend/src/components/realtime/patient-dashboard.module.css
+A	frontend/src/components/realtime/proposal-ui.module.css
+M	frontend/src/components/realtime/realtime.module.css
+A	frontend/src/components/realtime/useChatUnread.ts
+A	frontend/src/lib/uiPresentation.ts
+M	frontend/tests/patientDashboard.test.cjs
+A	frontend/tests/proposalUi.test.cjs
+
+commit fed43fb4296c5f335b0d7f941d9696ef28e52603
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 11:20:08 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 11:20:08 +0530
+
+    docs(member4): record UI Block 1 delivery and verification
+    
+    - Document changed files, data flow and reusable integration points.
+    - Update the Member 4 tracker and UI proposal comparison.
+    - Save dashboard and chat screenshots with synthetic-data cleanup evidence.
+    - Record mobile shared-header overflow and remaining UI work.
+    - Preserve production-packaging and hosted-verification limitations.
+    
+    Validation: documentation links and whitespace checks passed.
+
+M	docs/member4-realtime-proposal/README.md
+A	docs/member4-realtime-proposal/evidence/ui-block1/dashboard-active.jpg
+A	docs/member4-realtime-proposal/evidence/ui-block1/dashboard-completed.jpg
+A	docs/member4-realtime-proposal/evidence/ui-block1/dashboard-desktop.jpg
+A	docs/member4-realtime-proposal/evidence/ui-block1/dashboard-mobile.jpg
+A	docs/member4-realtime-proposal/evidence/ui-block1/dashboard-waiting.jpg
+A	docs/member4-realtime-proposal/evidence/ui-block1/shortcut-chat.jpg
+A	docs/member4-realtime-proposal/evidence/ui-block1/ui1-browser-result.json
+M	docs/member4-realtime-proposal/integration-guide.md
+M	docs/member4-realtime-proposal/integration-map.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+A	docs/member4-realtime-proposal/ui-block1-implementation.md
+M	docs/member4-realtime-proposal/ui-proposal-comparison.md
+
+commit c0c4dabb6aad1249d7f1d4adbd26be9366e62480
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 11:19:05 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 11:19:05 +0530
+
+    feat(patient): connect dashboard shortcuts to owned consultation chat
+    
+    - Integrate consultation and recent-alert panels into the patient dashboard.
+    - Preserve existing appointment totals and quick actions.
+    - Bind patient snapshots to the current user and identity version.
+    - Validate chat link targets against owned active online appointments.
+    - Add optional chat auto-open behavior while preserving manual close.
+    
+    Validation: 88 frontend tests and TypeScript checks passed.
+    Browser checks covered live updates, matching chat links,
+    invalid/foreign/completed targets, alert reads and account cleanup.
+
+M	frontend/src/app/patient/appointments/page.tsx
+M	frontend/src/app/patient/page.tsx
+M	frontend/src/components/realtime/ConsultationChat.tsx
+
+commit c85572096fc20c5b934eedb89d0470a6b38d5fbb
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 11:18:56 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 11:18:56 +0530
+
+    feat(ui): add reusable patient dashboard consultation and alert panels
+    
+    - Add active online consultation selection and safe appointment links.
+    - Add reusable ActiveConsultations and RecentAlerts components.
+    - Display the latest three saved alerts with read states and Colombo timestamps.
+    - Add scoped responsive dashboard styles and shared exports.
+    - Add nine dashboard tests and their npm command.
+    
+    Validation: 9 dashboard tests passed; TypeScript checks passed.
+
+M	frontend/package.json
+A	frontend/src/components/realtime/ActiveConsultations.tsx
+M	frontend/src/components/realtime/NotificationAlerts.tsx
+M	frontend/src/components/realtime/index.ts
+A	frontend/src/components/realtime/patient-dashboard.module.css
+A	frontend/src/lib/patientDashboard.ts
+A	frontend/tests/patientDashboard.test.cjs
+
+commit 2dae5f05938a45d8782398db0bef3308afd5c00c
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 10:46:35 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 10:46:35 +0530
+
+    docs(member4): record walkthrough findings and verified fixes
+    
+    - Record the local walkthrough and five-proposal UI comparison.
+    - Prepare the leader handoff and reusable integration references.
+    - Explain the three accepted fixes and their verification.
+    - Save demo screenshots and credential-free response evidence.
+    - Update the Member 4 tracker and documentation index.
+    - Record remaining production-packaging and hosting checks.
+    
+    Validation: documentation links and git diff whitespace checks passed.
+
+M	docs/member4-realtime-proposal/README.md
+A	docs/member4-realtime-proposal/evidence/local-review/01-patient-dashboard.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/02-doctor-search-booking.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/04-notification-drawer.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/05-manager-monitor-before.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/06-manager-monitor-live.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/07-doctor-chat.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/08-doctor-notes-preserved.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/09-patient-chat-and-live-queue.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/10-patient-chat-readonly.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/11-manager-cancelled.jpg
+A	docs/member4-realtime-proposal/evidence/local-review/walkthrough-results.json
+A	docs/member4-realtime-proposal/evidence/walkthrough-fixes/booking-status.jpg
+A	docs/member4-realtime-proposal/evidence/walkthrough-fixes/doctor-serving-placeholder.jpg
+A	docs/member4-realtime-proposal/evidence/walkthrough-fixes/explicit-null-verification.json
+A	docs/member4-realtime-proposal/evidence/walkthrough-fixes/login-ready.jpg
+A	docs/member4-realtime-proposal/evidence/walkthrough-fixes/walkthrough-fixes-browser-result.json
+A	docs/member4-realtime-proposal/leader-handoff.md
+A	docs/member4-realtime-proposal/local-walkthrough-review.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+A	docs/member4-realtime-proposal/ui-proposal-comparison.md
+M	docs/member4-realtime-proposal/visual-proposals.md
+A	docs/member4-realtime-proposal/walkthrough-fixes.md
+
+commit 6e209ef5139af5747b8e97e9eeb71c75f1b69034
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 10:45:21 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 10:45:21 +0530
+
+    fix(booking): align confirmation with appointment response
+    
+    - Match BookingResponse fields to appointmentId and status.
+    - Display the returned appointment status in the confirmation.
+    
+    Validation: a fresh browser booking displayed Status: BOOKED.
+    Synthetic booking and session cancelled after verification.
+
+M	frontend/src/components/PublicDoctorSearch.tsx
+
+commit db08ad3ba8b22d3e233c5d1865337e4c562db136
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 10:45:03 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 10:45:03 +0530
+
+    fix(doctor): handle empty serving numbers consistently
+    
+    - Render a placeholder for missing or null serving numbers.
+    - Preserve explicit null nowServing in DoctorSessionDto.
+    - Add serialization checks for null and numeric values.
+    - Preserve existing serialization of other nullable fields.
+    
+    Validation: full backend suite passed all 165 tests.
+    Browser placeholder and post-restart explicit-null response verified.
+
+M	backend/src/main/java/com/medichannel/dto/doctor/DoctorSessionDto.java
+A	backend/src/test/java/com/medichannel/realtime/DoctorSessionSerializationTest.java
+M	frontend/src/components/doctor/DoctorCockpit.tsx
+
+commit 88cc1ebb4e58c0bb3892c923d38e898109c10929
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-05 10:44:54 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-05 10:44:54 +0530
+
+    fix(auth): prevent native GET login submissions
+    
+    - Explicitly submit login forms using POST.
+    - Disable credential controls until React is ready.
+    - Guard submission while initializing or signing in.
+    - Explain the JavaScript requirement.
+    - Reject non-JSON login requests before backend authentication.
+    - Add three login regression tests and their npm command.
+    
+    Validation: 3 login tests passed; normal and invalid demo
+    login checked in the browser; native form POST returns 415.
+
+M	frontend/package.json
+M	frontend/src/app/(public)/login/page.tsx
+M	frontend/src/app/api/auth/login/route.ts
+A	frontend/tests/login.test.cjs
+
+commit 77a6a869f3746509c66dd565a2cb62c328dd1b90
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 21:55:10 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 21:55:10 +0530
+
+    docs(realtime): document Block 9 configuration and verification preparation
+    
+    - Add the local and hosted realtime verification runbook.
+    - Document Docker build arguments and hosting settings.
+    - Explain preflight results and their verification boundaries.
+    - Record local test evidence and pending container/hosted checks.
+    - Update the Member 4 tracker, integration guide and file map.
+
+M	docs/member4-realtime-proposal/README.md
+A	docs/member4-realtime-proposal/hosted-wss-verification.md
+M	docs/member4-realtime-proposal/integration-guide.md
+M	docs/member4-realtime-proposal/integration-map.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+
+commit 62426e66ea32dfa666d3f8aaede2e888c88632a5
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 21:54:38 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 21:54:38 +0530
+
+    ci: validate realtime features and verification tooling
+    
+    - Add test and Supun-Jayawardana branch coverage.
+    - Preserve existing branch triggers and backend tests.
+    - Use npm ci and lockfile-based dependency caching.
+    - Run frontend realtime tests and verification-tool tests.
+    - Supply a build-only HTTPS WebSocket endpoint placeholder.
+    - Limit workflow permissions to reading repository contents.
+    
+    Validation: 76 frontend tests and 15 tool tests passed locally.
+    Remote GitHub Actions execution remains pending.
+
+M	.github/workflows/ci.yml
+
+commit 0a6ebf7cc2c9c19b42e089b0415b38961cff5e80
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 21:54:36 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 21:54:36 +0530
+
+    feat(tooling): add local and hosted realtime connectivity checks
+    
+    - Add a dependency-free public realtime preflight script.
+    - Check frontend availability, backend health and SockJS discovery.
+    - Add an optional WebSocket upgrade probe with Origin validation.
+    - Require HTTPS by default and explicitly allow loopback HTTP.
+    - Reject credential URLs and disabled TLS verification.
+    - Distinguish public connectivity from full hosted verification.
+    - Add 15 automated tests.
+    
+    Validation: all 15 tests passed.
+    Local preview checks passed, including a valid WebSocket 101 upgrade.
+
+A	scripts/member4/verify-hosted-realtime.mjs
+A	scripts/member4/verify-hosted-realtime.test.mjs
+
+commit 466d9543baac8bbedbe18db0d63d3e96700581dd
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 21:54:20 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 21:54:20 +0530
+
+    build(frontend): configure realtime endpoints for local and hosted builds
+    
+    - Pass NEXT_PUBLIC_WS_URL into the frontend Docker build.
+    - Require a nonempty endpoint for direct Docker builds.
+    - Preserve the localhost WebSocket default in Docker Compose.
+    - Document separate browser and container REST addresses.
+    - Add local and hosted environment examples.
+    
+    Validation: configuration reviewed; Docker execution remains
+    pending because Docker is unavailable in this environment.
+
+M	docker-compose.yml
+M	frontend/.env.example
+M	frontend/Dockerfile
+
+commit 1e00947276a5b9ada92d3fc7df2349fec2f3e827
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 21:19:41 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 21:19:41 +0530
+
+    docs(realtime): document Block 8 chat delivery and lifecycle contracts
+    
+    - Record Block 8 changes, reasons and verification results.
+    - Document chat endpoints, payloads and history pagination.
+    - Explain confirmation, reconnect and uncertain-delivery behavior.
+    - Document shared lifecycle lock ordering and draft preservation.
+    - Update the integration map and historical security-contract notice.
+    - Record the successful production build and remaining hosted checks.
+
+M	docs/member4-realtime-proposal/integration-guide.md
+M	docs/member4-realtime-proposal/integration-map.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+M	docs/websocket-security-contract.md
+
+commit 84791d61b5a02a834a639149cdf2ae885790bebd
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 21:19:02 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 21:19:02 +0530
+
+    feat(ui): connect consultation chat and preserve clinical drafts
+    
+    - Add online-only chat entries to patient appointment cards.
+    - Add Clinical Notes and Chat views to the doctor workspace.
+    - Keep the clinical editor mounted when switching views.
+    - Preserve unsaved clinical text during background updates.
+    - Disable clinical writes when the appointment closes elsewhere.
+    - Retain existing booking, cancellation and clinical actions.
+    
+    Validation: browser messaging, read-only completion and unsaved
+    clinical draft preservation verified; full production build passed.
+
+M	frontend/src/app/patient/appointments/page.tsx
+M	frontend/src/components/doctor/ConsultationPad.tsx
+M	frontend/src/components/doctor/DoctorCockpit.tsx
+
+commit f03a5edf86edd5fc338e58b4eab81c6207322bf1
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 21:18:49 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 21:18:49 +0530
+
+    feat(chat): add reusable frontend chat state and components
+    
+    - Add validated chat contracts and account-owned conversation state.
+    - Reuse the existing WebSocket provider and subscriptions.
+    - Add message history, pagination, typing and in-memory drafts.
+    - Track pending messages until server confirmation.
+    - Handle uncertain delivery without automatic resending.
+    - Add reusable chat components, scoped styles and team exports.
+    - Add 16 frontend chat tests.
+    
+    Validation: all 76 frontend tests and TypeScript checks passed.
+
+M	frontend/package.json
+A	frontend/src/components/realtime/ConsultationChat.tsx
+A	frontend/src/components/realtime/consultation-chat.module.css
+M	frontend/src/components/realtime/index.ts
+A	frontend/src/components/realtime/useConsultationChat.ts
+A	frontend/src/lib/chat.ts
+M	frontend/src/types/realtime.ts
+A	frontend/tests/chat.test.cjs
+
+commit 3aeeb6f961fc2f4cd64ab8272c3c744f0676bb75
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 21:17:54 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 21:17:54 +0530
+
+    feat(chat): add private consultation messaging and lifecycle locking
+    
+    - Add appointment-scoped chat history, messaging and typing endpoints.
+    - Persist messages using the existing AES-256-GCM converter.
+    - Deliver saved messages and private state updates after commit.
+    - Add stable history pagination and correlated message errors.
+    - Share session-first locks across chat and lifecycle mutations.
+    - Enforce read-only chat through both completion paths.
+    - Preserve existing clinical validation and participant restrictions.
+    - Add 19 chat integration tests and update affected test wiring.
+    
+    Validation: all 163 backend tests passed.
+    Live checks verified private delivery, both completion paths,
+    encrypted storage and PostgreSQL locking during cancellation.
+
+A	backend/src/main/java/com/medichannel/realtime/ChatController.java
+A	backend/src/main/java/com/medichannel/realtime/ChatEventListener.java
+A	backend/src/main/java/com/medichannel/realtime/ChatMessagingController.java
+M	backend/src/main/java/com/medichannel/realtime/ChatService.java
+A	backend/src/main/java/com/medichannel/realtime/ConsultationChatLock.java
+M	backend/src/main/java/com/medichannel/realtime/RealtimeModels.java
+M	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+M	backend/src/main/java/com/medichannel/repository/ChatMessageRepository.java
+M	backend/src/main/java/com/medichannel/service/ChannelSessionService.java
+M	backend/src/main/java/com/medichannel/service/ConsultationService.java
+M	backend/src/main/java/com/medichannel/service/DoctorWorkspaceService.java
+M	backend/src/test/java/com/medichannel/realtime/ChatAccessServiceTest.java
+A	backend/src/test/java/com/medichannel/realtime/ChatIntegrationTest.java
+M	backend/src/test/java/com/medichannel/realtime/NotificationIntegrationTest.java
+M	backend/src/test/java/com/medichannel/realtime/WebSocketConfigurationTest.java
+M	backend/src/test/java/com/medichannel/service/ChannelSessionCacheEvictionTest.java
+M	backend/src/test/java/com/medichannel/service/ChannelSessionServiceTest.java
+M	backend/src/test/java/com/medichannel/service/ConsultationServiceTest.java
+M	backend/src/test/java/com/medichannel/service/DoctorWorkspaceServiceTest.java
+
+commit 9d390d150a3495228e8b89a11795b3c992fad99c
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 20:29:58 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 20:29:58 +0530
+
+    docs(realtime): record Block 7 delivery and notification integration
+    
+    - Record Block 7 changes, reasons and verification results.
+    - Document notification REST endpoints and private signal contracts.
+    - Explain reusable frontend components and Member 5 integration.
+    - Update the owner-file integration map.
+    - Record successful production build and remaining limitations.
+
+M	docs/member4-realtime-proposal/integration-guide.md
+M	docs/member4-realtime-proposal/integration-map.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+
+commit 385f149fef770cb309cafff959bcd34041f8ca0d
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 20:29:25 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 20:29:25 +0530
+
+    feat(ui): connect appointment alerts and refresh account navigation
+    
+    - Mount the shared notification provider, drawer and toast.
+    - Add the notification bell to the signed-in header.
+    - Add unread summaries to the patient dashboard.
+    - Show relevant alerts on appointment cards with stable deep links.
+    - Refresh header names and role navigation after account changes.
+    - Preserve existing booking, cancellation and clinical workflows.
+    
+    Validation: live delivery, cross-tab read counts, logout and
+    account switching verified; full production build passed.
+
+M	frontend/src/app/layout.tsx
+M	frontend/src/app/patient/appointments/page.tsx
+M	frontend/src/app/patient/page.tsx
+M	frontend/src/components/SiteHeader.tsx
+
+commit 8557a9c90e7924b3f9b6bcdb6182331abb60dea3
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 20:29:09 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 20:29:09 +0530
+
+    feat(notifications): add shared frontend notification state and components
+    
+    - Add validated, account-owned notification state and a shared provider.
+    - Refresh history on private signals and reconnects.
+    - Add reusable bell, drawer, toast, summary and appointment-alert components.
+    - Synchronize unread counts and clear private state on account changes.
+    - Preserve bodyless proxy responses for successful mark-read requests.
+    - Add notification-state and proxy regression tests.
+    
+    Validation: 60 frontend tests and TypeScript checks passed.
+
+M	frontend/package.json
+M	frontend/src/app/api/proxy/[...path]/route.ts
+A	frontend/src/components/realtime/NotificationAlerts.tsx
+A	frontend/src/components/realtime/NotificationBell.tsx
+A	frontend/src/components/realtime/NotificationDrawer.tsx
+A	frontend/src/components/realtime/NotificationProvider.tsx
+A	frontend/src/components/realtime/NotificationToast.tsx
+M	frontend/src/components/realtime/index.ts
+A	frontend/src/components/realtime/notifications.module.css
+A	frontend/src/lib/notifications.ts
+M	frontend/src/types/realtime.ts
+A	frontend/tests/notifications.test.cjs
+
+commit 2f1e74d9cf244f912db33af008dc449dc1a21675
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 20:28:18 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 20:28:18 +0530
+
+    feat(notifications): add private appointment alerts and owned history
+    
+    - Generate called, three-away, consultation-started, delay and cancellation alerts.
+    - Save notifications after business transactions commit.
+    - Send private change signals after notification persistence.
+    - Add user-owned history and idempotent mark-as-read endpoints.
+    - Fix affected recipients to use user-account IDs.
+    - Prevent repeated alerts for unchanged session delays.
+    - Add 15 notification integration tests.
+    
+    Validation: 78 focused backend tests passed.
+
+A	backend/src/main/java/com/medichannel/realtime/NotificationController.java
+A	backend/src/main/java/com/medichannel/realtime/NotificationEventListener.java
+A	backend/src/main/java/com/medichannel/realtime/NotificationService.java
+M	backend/src/main/java/com/medichannel/realtime/RealtimeModels.java
+M	backend/src/main/java/com/medichannel/repository/AppNotificationRepository.java
+M	backend/src/main/java/com/medichannel/service/ChannelSessionService.java
+A	backend/src/test/java/com/medichannel/realtime/NotificationIntegrationTest.java
+
+commit 81a1105cddd9ae2b0461e011a2e2563ca48533dd
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 18:26:51 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 18:26:51 +0530
+
+    docs(realtime): document team integration and Block 6 delivery
+    
+    - Explain shared hooks, component props and transaction-bound refreshes.
+    - Map Member 4 changes inside existing member-owned files.
+    - Mark shared-provider, logout and password-refresh integration points.
+    - Record implementation rationale, verification and synthetic test data.
+    - Record the approved four-commit split and remaining feature boundaries.
+    
+    Validation: documentation and source-comment changes checked for whitespace
+    and consistency with the accepted Block 6 implementation.
+
+M	docs/member4-realtime-proposal/README.md
+A	docs/member4-realtime-proposal/integration-guide.md
+A	docs/member4-realtime-proposal/integration-map.md
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+M	frontend/src/app/(public)/change-password/page.tsx
+M	frontend/src/app/layout.tsx
+M	frontend/src/components/LogoutButton.tsx
+
+commit 0f96dea0b39cd9f867f753c80435c84936276a50
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 18:26:08 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 18:26:08 +0530
+
+    feat(ui): connect patient doctor and manager screens to live updates
+    
+    - Connect appointment cards and dashboard summaries to live session data.
+    - Refresh doctor-search availability using submitted filters.
+    - Update doctor queues in the background without switching the editor.
+    - Preserve booking input and unsaved clinical notes during refresh.
+    - Embed the reusable monitor beside the Member 5 manager placeholder.
+    - Show connection, synchronization and stale-data states.
+    
+    Validation: scoped frontend TypeScript checks passed. The complete Block 6
+    implementation also passed live patient/manager updates, unsaved-input
+    preservation checks and the user-run production build.
+
+M	frontend/src/app/manager/page.tsx
+M	frontend/src/app/patient/appointments/page.tsx
+M	frontend/src/app/patient/page.tsx
+M	frontend/src/components/PublicDoctorSearch.tsx
+M	frontend/src/components/doctor/DoctorCockpit.tsx
+
+commit cf443270fecf8f5c38285017e847f01fcc936b71
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 18:25:43 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 18:25:43 +0530
+
+    feat(realtime): add reusable live data hooks and components
+    
+    - Add shared session types, validated topics and coalesced refresh helpers.
+    - Add live queue, connection indicator and operational monitor components.
+    - Export stable team-facing hooks and components from one entry point.
+    - Restore current REST data after updates and reconnects.
+    - Disable caching for live snapshots and mutable session availability.
+    - Add public-payload, queue-state, cache and refresh lifecycle tests.
+    
+    Validation: 44 frontend tests and TypeScript checks passed against the
+    scoped snapshot before screen integration.
+
+M	frontend/package.json
+M	frontend/src/app/api/proxy/[...path]/route.ts
+A	frontend/src/components/realtime/ConnectionIndicator.tsx
+A	frontend/src/components/realtime/LiveQueueIndicator.tsx
+A	frontend/src/components/realtime/OperationalQueueMonitor.tsx
+A	frontend/src/components/realtime/index.ts
+A	frontend/src/components/realtime/realtime.module.css
+A	frontend/src/components/realtime/useLiveSession.ts
+A	frontend/src/components/realtime/useSessionRefresh.ts
+A	frontend/src/lib/liveSession.ts
+A	frontend/src/lib/proxyCache.ts
+M	frontend/src/types/realtime.ts
+A	frontend/tests/liveSession.test.cjs
+
+commit 7a1eec152471d3d38d569d3bbedf5d4ee408fceb
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 18:24:58 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 18:24:58 +0530
+
+    feat(realtime): add committed session updates and monitoring APIs
+    
+    - Broadcast safe queue and slot snapshots only after transaction commit.
+    - Add public snapshot and protected operational monitoring endpoints.
+    - Match remaining numbers to the existing non-reuse allocation rule.
+    - Include explicit nullable serving values and appointment session IDs.
+    - Add a transaction-bound refresh helper for Member 5 workflows.
+    - Make duplicate WebSocket disconnect cleanup safe.
+    - Cover snapshots, roles, commit/rollback delivery and transport boundaries.
+    
+    Validation: 63 focused backend tests and frontend TypeScript checks passed
+    against the scoped commit snapshot, excluding unfinished chat/alert drafts.
+
+M	backend/src/main/java/com/medichannel/dto/appointment/PatientAppointmentResponse.java
+M	backend/src/main/java/com/medichannel/realtime/RealtimeAccessPolicy.java
+M	backend/src/main/java/com/medichannel/realtime/RealtimeController.java
+A	backend/src/main/java/com/medichannel/realtime/RealtimeEventListener.java
+A	backend/src/main/java/com/medichannel/realtime/RealtimeModels.java
+A	backend/src/main/java/com/medichannel/realtime/RealtimeService.java
+A	backend/src/main/java/com/medichannel/realtime/RealtimeSessionEvents.java
+M	backend/src/main/java/com/medichannel/service/AppointmentService.java
+M	backend/src/test/java/com/medichannel/realtime/RealtimeAccessPolicyTest.java
+M	backend/src/test/java/com/medichannel/realtime/RealtimeTicketEndpointTest.java
+A	backend/src/test/java/com/medichannel/realtime/SessionRealtimeIntegrationTest.java
+M	frontend/src/types/portal.ts
+
+commit 572295dd7601da750426743709ae9813821663fc
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 17:24:15 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 17:24:15 +0530
+
+    feat(realtime): add shared frontend connection provider
+    
+    - Add a shared STOMP/SockJS connection provider.
+    - Request fresh tickets for authenticated reconnects.
+    - Restore active subscriptions without duplicating connections.
+    - Handle account changes, login expiry and stale callbacks.
+    - Stop connections on logout, including across browser tabs.
+    - Refresh connection eligibility after password changes.
+    - Validate the configured browser connection endpoint.
+
+M	docs/member4-realtime-proposal/member4-implementation-tracker.md
+M	frontend/.env.example
+M	frontend/package.json
+M	frontend/src/app/(public)/change-password/page.tsx
+M	frontend/src/app/layout.tsx
+M	frontend/src/components/LogoutButton.tsx
+A	frontend/src/components/realtime/RealtimeProvider.tsx
+A	frontend/src/lib/realtimeClient.ts
+A	frontend/src/lib/realtimeLogout.ts
+A	frontend/src/types/realtime.ts
+A	frontend/tests/realtime.test.cjs
+
+commit b4ded886a81d018d5c104457f160b13661971e91
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 16:49:34 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 16:49:34 +0530
+
+    feat(realtime): add Member 4 connection security foundation
+    
+    - Add frontend STOMP and SockJS dependencies.
+    - Add short-lived WebSocket tickets and authenticated ticket endpoint.
+    - Enforce connection, subscription and publishing permissions.
+    - Extract shared chat ownership checks into ChatAccessService.
+    - Recheck account status, login expiry and private message delivery.
+    - Add connection limits, heartbeats and disconnect cleanup.
+    - Document changes, reasons and verification in the Member 4 tracker.
+    
+    Validation: 51 focused tests passed, including broker startup
+    and private message routing.
+
+M	backend/src/main/java/com/medichannel/config/WebSocketConfig.java
+A	backend/src/main/java/com/medichannel/realtime/ChatAccessService.java
+A	backend/src/main/java/com/medichannel/realtime/ChatService.java
+A	backend/src/main/java/com/medichannel/realtime/RealtimeAccessPolicy.java
+A	backend/src/main/java/com/medichannel/realtime/RealtimeController.java
+A	backend/src/main/java/com/medichannel/realtime/WebSocketTicketService.java
+A	backend/src/test/java/com/medichannel/realtime/ChatAccessServiceTest.java
+A	backend/src/test/java/com/medichannel/realtime/RealtimeAccessPolicyTest.java
+A	backend/src/test/java/com/medichannel/realtime/RealtimeTestData.java
+A	backend/src/test/java/com/medichannel/realtime/RealtimeTicketEndpointTest.java
+A	backend/src/test/java/com/medichannel/realtime/WebSocketConfigurationTest.java
+A	backend/src/test/java/com/medichannel/realtime/WebSocketTicketServiceTest.java
+M	docs/member4-realtime-proposal/README.md
+A	docs/member4-realtime-proposal/member4-implementation-tracker.md
+M	frontend/package-lock.json
+M	frontend/package.json
+
+commit f7060578be9e46e1982fc928d277da1a7c0c844d
+Author:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+AuthorDate: 2026-12-04 14:26:19 +0530
+Commit:     asthraksha <146541057+asthraksha@users.noreply.github.com>
+CommitDate: 2026-12-04 14:26:19 +0530
+
+    Suggestions from member 4 after reviewing existing UI for web socket and assigned tasks - approval for leader
+
+A	docs/member4-realtime-proposal/README.md
+A	docs/member4-realtime-proposal/images/01-patient-dashboard-and-search.png
+A	docs/member4-realtime-proposal/images/02-my-appointments.png
+A	docs/member4-realtime-proposal/images/03-doctor-workspace.png
+A	docs/member4-realtime-proposal/images/04-manager-monitor.png
+A	docs/member4-realtime-proposal/images/05-chat-and-notification-states.png
+A	docs/member4-realtime-proposal/implementation-scope.md
+A	docs/member4-realtime-proposal/optional/home-page.md
+A	docs/member4-realtime-proposal/optional/home-page.png
+A	docs/member4-realtime-proposal/references/websocket-security-contract.md
+A	docs/member4-realtime-proposal/visual-proposals.md
+
+commit ac1f86e513fd931bc5deae2f09f5b00d542034fa
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-02 23:56:41 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-12-02 23:56:41 +0530
+
+    docs(chalana): update all_code archives with merged main branch features
+
+M	docs/chalana/all_code.md
+M	docs/chalana/all_code.txt
+
+commit 8d398b010014fe30a82c3455e67b2e20e106a9ca
+Merge: 8ed94a5 5fe38bc
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-02 23:56:40 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-12-02 23:56:40 +0530
+
+    chore(merge): merge origin/main into chalana preserving hardened security configs
+
+commit 5fe38bc74b6d2c8f806b8cd9030d9bfe971d6c3a
+Merge: cc9fef6 0d1c3d6
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-02 23:29:52 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-12-02 23:29:52 +0530
+
+    Merge pull request #5 from chalanaananthadev/MohamedSareek
+    
+    Mohamed sareek
+
+commit 208296989db5c738dbbe536a687962873379415f
+Merge: 1ff1a81 0d1c3d6
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-02 23:21:53 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-12-02 23:21:53 +0530
+
+    Merge pull request #3 from chalanaananthadev/MohamedSareek
+    
+    Mohamed sareek
+
+commit 0d1c3d617929dfe10b8b14a28ab750dcb9ffc9ab
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 15:10:42 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 15:10:42 +0530
+
+    feat: add total appointment count display in PatientHome component
+
+M	frontend/src/app/patient/page.tsx
+
+commit dc25308340d59054d987d8f2c0addc3eb32d2a7b
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 15:10:14 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 15:10:14 +0530
+
+    feat: implement appointment cancellation functionality in MyAppointmentsPage
+
+M	frontend/src/app/patient/appointments/page.tsx
+
+commit d5b9ae43d772d294a4056bfdda301b0a2c86ce35
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 15:10:04 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 15:10:04 +0530
+
+    feat: implement cancel appointment functionality in AppointmentService
+
+M	backend/src/main/java/com/medichannel/service/AppointmentService.java
+
+commit e2a9d913ee28741d5c7e617704497c5c0cf7e9be
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 15:09:47 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 15:09:47 +0530
+
+    feat: reorganize AppointmentRepository methods and add pessimistic locking for appointment retrieval
+
+M	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+
+commit cf4d4d30c4a4a5bf99c1cefe04a8fc7c9c7019ac
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 15:09:22 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 15:09:22 +0530
+
+    feat: add cancel appointment functionality to AppointmentController
+
+M	backend/src/main/java/com/medichannel/controller/AppointmentController.java
+
+commit c776c3d7bb196b8c64d7274ddacc639f3a237fe5
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 08:46:43 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 08:46:43 +0530
+
+    feat: add PatientAppointment interface to define appointment details
+
+M	frontend/src/types/portal.ts
+
+commit 08c3038fae3592618a394609e5eb783f714fe837
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 08:46:25 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 08:46:25 +0530
+
+    feat: add appointment booking functionality in PublicDoctorSearch component
+
+M	frontend/src/components/PublicDoctorSearch.tsx
+
+commit 0e40147c3bd999c745580f0c51fe8579fb0c3beb
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 08:46:11 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 08:46:11 +0530
+
+    feat: implement PatientHome component to display and manage patient appointments
+
+M	frontend/src/app/patient/page.tsx
+
+commit 8d57883b34f768a4bdb4ac4f261229223f04f977
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 08:45:59 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 08:45:59 +0530
+
+    feat: create MyAppointmentsPage component for displaying patient appointments
+
+A	frontend/src/app/patient/appointments/page.tsx
+
+commit 35c28e531346e79825514ff65a0ca024b14b0fff
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 08:45:31 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 08:45:31 +0530
+
+    refactor: improve comments and formatting in AppointmentService
+
+M	backend/src/main/java/com/medichannel/service/AppointmentService.java
+
+commit c315024281647f58533f67c55f5914c573a757f6
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 08:45:16 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 08:45:16 +0530
+
+    feat: rename method to findMyAppointments and change order to descending by session date and time
+
+M	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+
+commit 9a469e99fc0715bcee0fa336e8ee61d5dd9114bc
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-12-02 08:44:58 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-12-02 08:44:58 +0530
+
+    refactor: reorganize imports and improve code formatting in AppointmentController
+
+M	backend/src/main/java/com/medichannel/controller/AppointmentController.java
+
+commit 1ff1a816759f18afe015c9a604c40bc15644ec5a
+Merge: cc9fef6 eba5b1d
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-12-02 00:17:49 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-12-02 00:17:49 +0530
+
+    Merge pull request #2 from chalanaananthadev/MohamedSareek
+    
+    Mohamed sareek & lakshan part test 3
+
+commit eba5b1d145c909db886bcbae93a5c88256f8d4db
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 13:34:48 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 13:34:48 +0530
+
+    feat: implement AppointmentService for managing appointment bookings and retrieval
+
+A	backend/src/main/java/com/medichannel/service/AppointmentService.java
+
+commit c501893a6ab8eacc22a9eeea3667b3530907dd44
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 13:34:34 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 13:34:34 +0530
+
+    feat: add method to retrieve all appointments for a patient ordered by session date and time
+
+M	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+
+commit bc84320776ce4aa054d3c4ba2cdec9006c6956c1
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 13:34:22 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 13:34:22 +0530
+
+    feat: add BookingRequest, BookingResponse, and PatientAppointmentResponse records for appointment management
+
+A	backend/src/main/java/com/medichannel/dto/appointment/BookingRequest.java
+A	backend/src/main/java/com/medichannel/dto/appointment/BookingResponse.java
+A	backend/src/main/java/com/medichannel/dto/appointment/PatientAppointmentResponse.java
+
+commit 62fc928489e10721f2787b6f64b89b4daaa3f426
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 13:33:43 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 13:33:43 +0530
+
+    feat: add AppointmentController for managing patient appointments
+
+A	backend/src/main/java/com/medichannel/controller/AppointmentController.java
+
+commit 90cec20345c181f69fee2bf3facf18669d596468
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 10:24:29 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 10:24:29 +0530
+
+    fix: update DATABASE_URL in .env.example for correct PostgreSQL port
+
+M	.env.example
+M	frontend/package-lock.json
+
+commit 8a1abd0d1bcdc9562bd44e517dcf729392a2d200
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 10:23:25 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 10:23:25 +0530
+
+    feat: enhance PatientHome component with dashboard statistics and quick actions
+
+M	frontend/src/app/patient/page.tsx
+
+commit 2428f1bb021c13b68bbb33438b70c9338a20238b
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 10:22:59 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 10:22:59 +0530
+
+    feat: enhance RegisterPage with improved validation and user experience
+
+M	frontend/src/app/(public)/doctors/page.tsx
+M	frontend/src/app/(public)/page.tsx
+M	frontend/src/app/(public)/register/page.tsx
+
+commit 2d7d54650257523819ca6c1afe8f43fcbf71b3b8
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 10:22:25 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 10:22:25 +0530
+
+    feat: add NoticeBanner and PublicDoctorSearch components for displaying hospital notices and searching doctors
+
+A	frontend/src/components/NoticeBanner.tsx
+A	frontend/src/components/PublicDoctorSearch.tsx
+
+commit 174efcfbb0c17925e1a629012d51de271c60ce53
+Author:     MohamedSareek <sareekjahan@gmail.com>
+AuthorDate: 2026-11-30 10:21:01 +0530
+Commit:     MohamedSareek <sareekjahan@gmail.com>
+CommitDate: 2026-11-30 10:21:01 +0530
+
+    fix: update database connection details and improve audit logging in AuthService
+
+M	backend/.env.example
+A	backend/backend-error.txt
+M	backend/src/main/java/com/medichannel/service/AuditService.java
+M	backend/src/main/java/com/medichannel/service/AuthService.java
+
+commit 21d863ba09d6bf772040e22cb90fdf174821098b
+Author:     Lakshan-hub <iconsting2@gmail.com>
+AuthorDate: 2026-11-24 20:33:01 +0530
+Commit:     Lakshan-hub <iconsting2@gmail.com>
+CommitDate: 2026-11-24 20:33:01 +0530
+
+    fix: update environment configuration with actual values for database and JWT secrets
+
+M	.env.example
+
+commit daca3ff74aec185fdcd4ee1b7c649458365a44a4
+Author:     Lakshan-hub <iconsting2@gmail.com>
+AuthorDate: 2026-11-23 00:30:59 +0530
+Commit:     Lakshan-hub <iconsting2@gmail.com>
+CommitDate: 2026-11-23 00:30:59 +0530
+
+    feat: add ConsultationPad and DoctorCockpit components for clinical consultation management
+    
+    - Implemented ConsultationPad for managing patient consultations, including saving drafts and locking records.
+    - Developed DoctorCockpit to handle session management, patient queue, and integration with ConsultationPad.
+    - Added error handling and feedback mechanisms for user interactions.
+    - Enhanced UI with loading states and informative banners for better user experience.
+
+M	frontend/src/app/doctor/page.tsx
+A	frontend/src/components/doctor/ConsultationPad.tsx
+A	frontend/src/components/doctor/DoctorCockpit.tsx
+M	frontend/tsconfig.tsbuildinfo
+
+commit 410b3a6f7f984f4e1b6d59a3713bf70115cd5800
+Author:     Lakshan-hub <iconsting2@gmail.com>
+AuthorDate: 2026-11-23 00:20:33 +0530
+Commit:     Lakshan-hub <iconsting2@gmail.com>
+CommitDate: 2026-11-23 00:20:33 +0530
+
+    Refactor code structure for improved readability and maintainability
+
+M	frontend/src/app/admin/page.tsx
+A	frontend/src/components/manager/DoctorsTab.tsx
+A	frontend/src/components/manager/ManagerPortal.tsx
+A	frontend/src/components/manager/RoomsTab.tsx
+A	frontend/src/components/manager/SessionsTab.tsx
+A	frontend/src/components/manager/SpecialisationsTab.tsx
+A	frontend/src/components/portal/FeedbackStates.tsx
+A	frontend/src/components/portal/Modal.tsx
+A	frontend/src/components/portal/PaginationBar.tsx
+A	frontend/src/components/portal/StatusBadge.tsx
+A	frontend/src/lib/portalClient.ts
+A	frontend/src/styles/portal.css
+A	frontend/src/types/portal.ts
+A	frontend/tsconfig.tsbuildinfo
+
+commit 0077a43055e519eb96b10c3cccc87e659cc622e0
+Author:     Lakshan-hub <iconsting2@gmail.com>
+AuthorDate: 2026-11-20 23:10:40 +0530
+Commit:     Lakshan-hub <iconsting2@gmail.com>
+CommitDate: 2026-11-20 23:10:40 +0530
+
+    feat: Implement consultation management with ConsultationController, service, and DTOs
+
+A	backend/src/main/java/com/medichannel/controller/ConsultationController.java
+A	backend/src/main/java/com/medichannel/dto/consultation/ConsultationResponse.java
+A	backend/src/main/java/com/medichannel/dto/consultation/ConsultationUpsertRequest.java
+A	backend/src/main/java/com/medichannel/service/ConsultationService.java
+A	backend/src/test/java/com/medichannel/service/ConsultationServiceTest.java
+
+commit 39b70e702dc4229c2d3a8dc43d37c3fe69b95bc8
+Author:     Lakshan-hub <iconsting2@gmail.com>
+AuthorDate: 2026-11-20 22:56:14 +0530
+Commit:     Lakshan-hub <iconsting2@gmail.com>
+CommitDate: 2026-11-20 22:56:14 +0530
+
+    feat: Enhance doctor workspace functionality with session management and queue handling
+
+A	backend/src/main/java/com/medichannel/controller/DoctorWorkspaceController.java
+A	backend/src/main/java/com/medichannel/dto/doctor/DoctorSessionDto.java
+A	backend/src/main/java/com/medichannel/dto/doctor/DoctorSessionQueueDto.java
+A	backend/src/main/java/com/medichannel/dto/doctor/QueueAppointmentDto.java
+A	backend/src/main/java/com/medichannel/event/QueueUpdatedEvent.java
+M	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+M	backend/src/main/java/com/medichannel/repository/ChannelSessionRepository.java
+M	backend/src/main/java/com/medichannel/repository/ConsultationRepository.java
+M	backend/src/main/java/com/medichannel/repository/DoctorRepository.java
+A	backend/src/main/java/com/medichannel/service/DoctorWorkspaceService.java
+A	backend/src/test/java/com/medichannel/service/DoctorWorkspaceServiceTest.java
+
+commit c3cc59bdad660ae41b2e11f6a17bc6191c4e6297
+Author:     Lakshan-hub <iconsting2@gmail.com>
+AuthorDate: 2026-11-20 22:31:50 +0530
+Commit:     Lakshan-hub <iconsting2@gmail.com>
+CommitDate: 2026-11-20 22:31:50 +0530
+
+    feat: Implement session management features including creation, update, delay, and cancellation
+    
+    - Added DTOs for session creation, delay, response, status update, and update requests.
+    - Introduced SessionChangedEvent to handle session state changes.
+    - Developed ChannelSessionService to manage session operations with validation and event publishing.
+    - Implemented cache eviction for public doctors and specializations on session creation and updates.
+    - Created unit tests for session service to ensure proper functionality and business rule adherence.
+
+A	backend/src/main/java/com/medichannel/controller/ManagerSessionController.java
+A	backend/src/main/java/com/medichannel/controller/PublicSessionController.java
+A	backend/src/main/java/com/medichannel/dto/session/PublicSessionDto.java
+A	backend/src/main/java/com/medichannel/dto/session/SessionCreateRequest.java
+A	backend/src/main/java/com/medichannel/dto/session/SessionDelayRequest.java
+A	backend/src/main/java/com/medichannel/dto/session/SessionResponse.java
+A	backend/src/main/java/com/medichannel/dto/session/SessionStatusUpdateRequest.java
+A	backend/src/main/java/com/medichannel/dto/session/SessionUpdateRequest.java
+A	backend/src/main/java/com/medichannel/event/SessionChangedEvent.java
+M	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+M	backend/src/main/java/com/medichannel/repository/ChannelSessionRepository.java
+A	backend/src/main/java/com/medichannel/service/ChannelSessionService.java
+A	backend/src/test/java/com/medichannel/service/ChannelSessionCacheEvictionTest.java
+A	backend/src/test/java/com/medichannel/service/ChannelSessionServiceTest.java
+
+commit 76609aff0401520219e442c3a9834b313ac67c39
+Author:     Lakshan-hub <iconsting2@gmail.com>
+AuthorDate: 2026-11-19 22:32:18 +0530
+Commit:     Lakshan-hub <iconsting2@gmail.com>
+CommitDate: 2026-11-19 22:32:18 +0530
+
+    feat: implement ManagerCatalogController and ManagerCatalogService with CRUD operations for doctors, rooms, and specialisations
+
+A	backend/src/main/java/com/medichannel/controller/ManagerCatalogController.java
+A	backend/src/main/java/com/medichannel/service/ManagerCatalogService.java
+A	backend/src/test/java/com/medichannel/service/ManagerCatalogCacheEvictionTest.java
+A	backend/src/test/java/com/medichannel/service/ManagerCatalogServiceTest.java
+A	backend/src/test/java/com/medichannel/validation/SlmcNumberValidatorTest.java
+
+commit 40c4e761cef59a1b6db21ff316ab599efd824f11
+Author:     Lakshan-hub <iconsting2@gmail.com>
+AuthorDate: 2026-11-19 21:39:03 +0530
+Commit:     Lakshan-hub <iconsting2@gmail.com>
+CommitDate: 2026-11-19 21:39:03 +0530
+
+    feat: add Doctor, Room, and Specialisation management DTOs and validation logic
+
+A	backend/src/main/java/com/medichannel/dto/common/PageResponse.java
+A	backend/src/main/java/com/medichannel/dto/manager/DoctorCreateRequest.java
+A	backend/src/main/java/com/medichannel/dto/manager/DoctorResponse.java
+A	backend/src/main/java/com/medichannel/dto/manager/DoctorUpdateRequest.java
+A	backend/src/main/java/com/medichannel/dto/manager/DoctorUserOptionDto.java
+A	backend/src/main/java/com/medichannel/dto/manager/RoomRequest.java
+A	backend/src/main/java/com/medichannel/dto/manager/RoomResponse.java
+A	backend/src/main/java/com/medichannel/dto/manager/SpecialisationRequest.java
+A	backend/src/main/java/com/medichannel/dto/manager/SpecialisationResponse.java
+A	backend/src/main/java/com/medichannel/dto/manager/StatusUpdateRequest.java
+M	backend/src/main/java/com/medichannel/repository/DoctorRepository.java
+M	backend/src/main/java/com/medichannel/repository/RoomRepository.java
+M	backend/src/main/java/com/medichannel/repository/SpecialisationRepository.java
+A	backend/src/main/java/com/medichannel/validation/SlmcNumber.java
+A	backend/src/main/java/com/medichannel/validation/SlmcNumberValidator.java
+
+commit 8ed94a50bbb0d2529f281bd80421836d7d8c6d19
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-17 01:07:39 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-17 01:07:39 +0530
+
+    docs(chalana): clean and synchronize complete project code archive for AI analysis
+
+M	docs/chalana/all_code.md
+M	docs/chalana/all_code.txt
+
+commit cc9fef6f41ac0d36acb222e4c0432d2a3f156a25
+Merge: 4585911 adc705a
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 23:11:20 +0530
+Commit:     GitHub <noreply@github.com>
+CommitDate: 2026-11-16 23:11:20 +0530
+
+    Merge pull request #1 from chalanaananthadev/chalana
+    
+    feat(ui): display minimal Hello World status message on home screen
+
+commit adc705aed5a55a7a26385fe9816e19e45f563b45
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 22:08:01 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 22:08:01 +0530
+
+    docs(chalana): synchronize all_code archives with latest room repository and seeder changes
+
+M	docs/chalana/all_code.md
+M	docs/chalana/all_code.txt
+
+commit c3c75cef9049de1d3959e624c7f2f20d6619e386
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 22:05:52 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 22:05:52 +0530
+
+    fix(seed): ensure room repository lookup and match notification types
+
+M	backend/src/main/java/com/medichannel/bootstrap/DataSeeder.java
+M	backend/src/main/java/com/medichannel/repository/RoomRepository.java
+
+commit cf159ad98faa3e40291e170e3eb239e23f17dda1
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:53:38 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:53:38 +0530
+
+    docs(chalana): update complete project code archives in markdown and text formats
+
+M	docs/chalana/all_code.md
+M	docs/chalana/all_code.txt
+
+commit e284a43e23c1701c7d1cc475891c726eaffe37cf
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:51:48 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:51:48 +0530
+
+    feat(seed): expand comprehensive demo clinical dataset for evaluation
+
+M	backend/src/main/java/com/medichannel/bootstrap/DataSeeder.java
+
+commit ecf9f8612b5ba43d889cb0cbfcea2d3930af5b96
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:49:01 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:49:01 +0530
+
+    docs(architecture): align environment specifications, security contracts, and checklists
+
+M	README.md
+A	docs/ai-usage-declaration.md
+M	docs/architecture.md
+A	docs/security-evidence-checklist.md
+A	docs/websocket-security-contract.md
+
+commit cc9e914e57875bc907be3ffaa75163fc5f91d3da
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:46:46 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:46:46 +0530
+
+    feat(core): add repository locking helpers and comprehensive security access tests
+
+M	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+M	backend/src/main/java/com/medichannel/repository/ChannelSessionRepository.java
+M	backend/src/main/resources/db/schema.sql
+A	backend/src/test/java/com/medichannel/security/SecurityIntegrationTest.java
+M	database/schema.sql
+
+commit a2a8ca57bf7b67bc0cbe353c45b42f394ed5064c
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:41:07 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:41:07 +0530
+
+    feat(auth): implement change-password endpoint with audit logging and frontend form
+
+M	backend/src/main/java/com/medichannel/controller/AuthController.java
+A	backend/src/main/java/com/medichannel/dto/auth/ChangePasswordRequest.java
+M	backend/src/main/java/com/medichannel/dto/auth/LoginRequest.java
+M	backend/src/main/java/com/medichannel/dto/auth/RegisterPatientRequest.java
+M	backend/src/main/java/com/medichannel/enums/AuditAction.java
+M	backend/src/main/java/com/medichannel/service/AuthService.java
+M	backend/src/test/java/com/medichannel/service/AuthServiceTest.java
+A	frontend/src/app/(public)/change-password/page.tsx
+A	frontend/src/app/api/auth/change-password/route.ts
+
+commit 212d66a854e703c964f11c4ff865ba4a76a9e211
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:35:10 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:35:10 +0530
+
+    fix(audit): forward client ip from nextjs handlers and use native remote address
+
+M	backend/src/main/java/com/medichannel/controller/AuthController.java
+M	backend/src/main/java/com/medichannel/service/AuditService.java
+M	backend/src/main/resources/application.yml
+M	frontend/src/app/api/auth/login/route.ts
+M	frontend/src/app/api/auth/me/route.ts
+M	frontend/src/app/api/auth/register/route.ts
+M	frontend/src/app/api/proxy/[...path]/route.ts
+M	frontend/src/lib/api.ts
+
+commit 6bb00eac5a9d27024bb9a74635830183ce063bc9
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:30:41 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:30:41 +0530
+
+    feat(auth): implement frontend middleware route protection, logout button, and header
+
+M	frontend/src/app/(public)/login/page.tsx
+M	frontend/src/app/api/auth/login/route.ts
+M	frontend/src/app/layout.tsx
+A	frontend/src/components/LogoutButton.tsx
+A	frontend/src/components/SiteHeader.tsx
+A	frontend/src/middleware.ts
+
+commit 927a53f9f1ec6edcad7848ce48b7a7b343ed21f9
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:27:27 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:27:27 +0530
+
+    feat(audit): enforce audit log immutability via database triggers and entity constraints
+
+M	backend/src/main/java/com/medichannel/entity/AuditLog.java
+M	backend/src/main/resources/db/schema.sql
+M	database/schema.sql
+A	docs/audit-log-immutability-verification.md
+M	docs/erd.md
+
+commit 446384fd7a9a653b1c576b772389bb3bcd4bcb27
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:23:51 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:23:51 +0530
+
+    fix(api): map client exceptions to accurate HTTP status codes in GlobalExceptionHandler
+
+M	backend/src/main/java/com/medichannel/exception/GlobalExceptionHandler.java
+M	backend/src/main/java/com/medichannel/service/AuthService.java
+A	backend/src/test/java/com/medichannel/exception/GlobalExceptionHandlerTest.java
+
+commit b4b10ffdb7f4cbfe2ec751ddb185287c9bc78be9
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:18:59 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:18:59 +0530
+
+    fix(cache): resolve Spring proxy self-invocation bug with dedicated PublicDoctorCatalogCache
+
+M	backend/src/main/java/com/medichannel/config/WebMvcConfig.java
+M	backend/src/main/java/com/medichannel/service/PublicCatalogService.java
+A	backend/src/main/java/com/medichannel/service/PublicDoctorCatalogCache.java
+A	backend/src/test/java/com/medichannel/service/PublicCatalogServiceCacheTest.java
+
+commit 3a76140b5132aa27dac7d9b1d00dfaeb4984033a
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-16 21:15:26 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-16 21:15:26 +0530
+
+    fix(security): remove hard-coded secret defaults and enforce runtime configuration
+
+M	.env.example
+M	.github/workflows/ci.yml
+M	.gitignore
+M	README.md
+M	backend/.env.example
+M	backend/src/main/java/com/medichannel/bootstrap/DataSeeder.java
+M	backend/src/main/java/com/medichannel/security/EncryptionService.java
+M	backend/src/main/resources/application.yml
+A	backend/src/test/java/com/medichannel/security/EncryptionServiceTest.java
+A	backend/src/test/resources/application-test.yml
+A	backend/src/test/resources/application.yml
+M	docker-compose.yml
+M	docs/chalana/all_code.md
+M	docs/chalana/all_code.txt
+
+commit abf7d5c32c90fe9ecdab28bd45c1ede9c13c8fda
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-12 02:14:57 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-12 02:14:57 +0530
+
+    docs(archive): add consolidated all_code archive for AI review
+
+A	docs/chalana/all_code.md
+A	docs/chalana/all_code.txt
+
+commit 66678ca350036b698d202dac481fe0a50ef157d7
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-12 02:03:18 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-12 02:03:18 +0530
+
+    feat(ui): display minimal Hello World status message on home screen
+
+M	frontend/src/app/(public)/page.tsx
+M	frontend/src/app/layout.tsx
+
+commit 458591153c9d65690d0646770175cea00c9ba89b
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-12 01:57:08 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-12 01:57:08 +0530
+
+    feat(core): enhance entities, verify account lockout and UI test banner
+
+M	.env.example
+M	backend/.env.example
+M	backend/pom.xml
+M	backend/src/main/java/com/medichannel/entity/AppNotification.java
+M	backend/src/main/java/com/medichannel/entity/Appointment.java
+M	backend/src/main/java/com/medichannel/entity/AuditLog.java
+M	backend/src/main/java/com/medichannel/entity/ChannelSession.java
+M	backend/src/main/java/com/medichannel/entity/ChatMessage.java
+M	backend/src/main/java/com/medichannel/entity/Consultation.java
+M	backend/src/main/java/com/medichannel/entity/Doctor.java
+M	backend/src/main/java/com/medichannel/entity/Feedback.java
+M	backend/src/main/java/com/medichannel/entity/Notice.java
+M	backend/src/main/java/com/medichannel/entity/Patient.java
+M	backend/src/main/java/com/medichannel/entity/Room.java
+M	backend/src/main/java/com/medichannel/entity/Specialisation.java
+M	backend/src/main/java/com/medichannel/entity/UserAccount.java
+M	backend/src/main/java/com/medichannel/service/AuthService.java
+M	backend/src/main/resources/application.yml
+M	docker-compose.yml
+M	frontend/next-env.d.ts
+A	frontend/package-lock.json
+M	frontend/src/app/(public)/page.tsx
+M	frontend/src/lib/api.ts
+
+commit 011d2388b0c7fd63009adedf7c5f437b465900e2
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-12 01:09:55 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-12 01:09:55 +0530
+
+    docs: add architecture documentation and GitHub Actions CI workflow
+
+A	.github/workflows/ci.yml
+A	docs/architecture.md
+
+commit 42363caac1253423c2f685e893ecb803c3616fd0
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-12 01:05:57 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-12 01:05:57 +0530
+
+    feat(database): initialize medichannel database with 13 tables and configure connection
+
+M	.env.example
+M	README.md
+M	backend/.dockerignore
+M	backend/.env.example
+M	backend/Dockerfile
+M	backend/src/main/resources/application.yml
+M	backend/src/test/java/com/medichannel/security/JwtServiceTest.java
+M	backend/src/test/java/com/medichannel/security/MedicalPrivacyGuardTest.java
+M	backend/src/test/java/com/medichannel/service/AuthServiceTest.java
+M	docker-compose.yml
+M	docs/erd.md
+M	docs/pgadmin-setup-guide.md
+M	frontend/.dockerignore
+M	frontend/.env.example
+M	frontend/Dockerfile
+A	start-postgres-service.bat
+
+commit 662176a3910442e3c023e538e6b00e98b62828dd
+Author:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+AuthorDate: 2026-11-12 00:47:56 +0530
+Commit:     Chalana Anantha <chalanaanantha.dev@gmail.com>
+CommitDate: 2026-11-12 00:47:56 +0530
+
+    chore: initial monorepo architecture, security baseline, and db schema
+
+A	.env.example
+A	.gitignore
+A	README.md
+A	backend/.dockerignore
+A	backend/.env.example
+A	backend/Dockerfile
+A	backend/pom.xml
+A	backend/src/main/java/com/medichannel/MediChannelApplication.java
+A	backend/src/main/java/com/medichannel/bootstrap/DataSeeder.java
+A	backend/src/main/java/com/medichannel/config/CacheConfig.java
+A	backend/src/main/java/com/medichannel/config/SecurityConfig.java
+A	backend/src/main/java/com/medichannel/config/WebMvcConfig.java
+A	backend/src/main/java/com/medichannel/config/WebSocketConfig.java
+A	backend/src/main/java/com/medichannel/controller/AuthController.java
+A	backend/src/main/java/com/medichannel/controller/ClinicalGuardController.java
+A	backend/src/main/java/com/medichannel/controller/HealthController.java
+A	backend/src/main/java/com/medichannel/controller/PublicCatalogController.java
+A	backend/src/main/java/com/medichannel/dto/auth/AuthResponse.java
+A	backend/src/main/java/com/medichannel/dto/auth/LoginRequest.java
+A	backend/src/main/java/com/medichannel/dto/auth/MeResponse.java
+A	backend/src/main/java/com/medichannel/dto/auth/RegisterPatientRequest.java
+A	backend/src/main/java/com/medichannel/dto/catalog/NoticeDto.java
+A	backend/src/main/java/com/medichannel/dto/catalog/PublicDoctorDto.java
+A	backend/src/main/java/com/medichannel/dto/catalog/SpecialisationDto.java
+A	backend/src/main/java/com/medichannel/dto/common/ApiError.java
+A	backend/src/main/java/com/medichannel/entity/AppNotification.java
+A	backend/src/main/java/com/medichannel/entity/Appointment.java
+A	backend/src/main/java/com/medichannel/entity/AuditLog.java
+A	backend/src/main/java/com/medichannel/entity/ChannelSession.java
+A	backend/src/main/java/com/medichannel/entity/ChatMessage.java
+A	backend/src/main/java/com/medichannel/entity/Consultation.java
+A	backend/src/main/java/com/medichannel/entity/Doctor.java
+A	backend/src/main/java/com/medichannel/entity/Feedback.java
+A	backend/src/main/java/com/medichannel/entity/Notice.java
+A	backend/src/main/java/com/medichannel/entity/Patient.java
+A	backend/src/main/java/com/medichannel/entity/Room.java
+A	backend/src/main/java/com/medichannel/entity/Specialisation.java
+A	backend/src/main/java/com/medichannel/entity/UserAccount.java
+A	backend/src/main/java/com/medichannel/enums/AppointmentStatus.java
+A	backend/src/main/java/com/medichannel/enums/AuditAction.java
+A	backend/src/main/java/com/medichannel/enums/FeedbackStatus.java
+A	backend/src/main/java/com/medichannel/enums/Gender.java
+A	backend/src/main/java/com/medichannel/enums/NotificationType.java
+A	backend/src/main/java/com/medichannel/enums/PaymentMethod.java
+A	backend/src/main/java/com/medichannel/enums/PaymentStatus.java
+A	backend/src/main/java/com/medichannel/enums/Role.java
+A	backend/src/main/java/com/medichannel/enums/SessionStatus.java
+A	backend/src/main/java/com/medichannel/enums/SessionType.java
+A	backend/src/main/java/com/medichannel/exception/ApiException.java
+A	backend/src/main/java/com/medichannel/exception/GlobalExceptionHandler.java
+A	backend/src/main/java/com/medichannel/repository/AppNotificationRepository.java
+A	backend/src/main/java/com/medichannel/repository/AppointmentRepository.java
+A	backend/src/main/java/com/medichannel/repository/AuditLogRepository.java
+A	backend/src/main/java/com/medichannel/repository/ChannelSessionRepository.java
+A	backend/src/main/java/com/medichannel/repository/ChatMessageRepository.java
+A	backend/src/main/java/com/medichannel/repository/ConsultationRepository.java
+A	backend/src/main/java/com/medichannel/repository/DoctorRepository.java
+A	backend/src/main/java/com/medichannel/repository/FeedbackRepository.java
+A	backend/src/main/java/com/medichannel/repository/NoticeRepository.java
+A	backend/src/main/java/com/medichannel/repository/PatientRepository.java
+A	backend/src/main/java/com/medichannel/repository/RoomRepository.java
+A	backend/src/main/java/com/medichannel/repository/SpecialisationRepository.java
+A	backend/src/main/java/com/medichannel/repository/UserAccountRepository.java
+A	backend/src/main/java/com/medichannel/security/AesGcmAttributeConverter.java
+A	backend/src/main/java/com/medichannel/security/AuthenticatedUser.java
+A	backend/src/main/java/com/medichannel/security/EncryptionService.java
+A	backend/src/main/java/com/medichannel/security/HmacSha256Hasher.java
+A	backend/src/main/java/com/medichannel/security/JwtAuthenticationFilter.java
+A	backend/src/main/java/com/medichannel/security/JwtService.java
+A	backend/src/main/java/com/medichannel/security/MedicalPrivacyFilter.java
+A	backend/src/main/java/com/medichannel/security/MedicalPrivacyGuard.java
+A	backend/src/main/java/com/medichannel/security/RestAccessDeniedHandler.java
+A	backend/src/main/java/com/medichannel/security/RestAuthenticationEntryPoint.java
+A	backend/src/main/java/com/medichannel/service/AuditService.java
+A	backend/src/main/java/com/medichannel/service/AuthService.java
+A	backend/src/main/java/com/medichannel/service/PublicCatalogService.java
+A	backend/src/main/java/com/medichannel/validation/SriLankanNic.java
+A	backend/src/main/java/com/medichannel/validation/SriLankanNicValidator.java
+A	backend/src/main/java/com/medichannel/validation/SriLankanPhone.java
+A	backend/src/main/java/com/medichannel/validation/SriLankanPhoneValidator.java
+A	backend/src/main/java/com/medichannel/validation/StrongPassword.java
+A	backend/src/main/java/com/medichannel/validation/StrongPasswordValidator.java
+A	backend/src/main/resources/application.yml
+A	backend/src/main/resources/db/schema.sql
+A	backend/src/main/resources/db/seed-data.sql
+A	backend/src/test/java/com/medichannel/security/AesGcmAttributeConverterTest.java
+A	backend/src/test/java/com/medichannel/security/HmacSha256HasherTest.java
+A	backend/src/test/java/com/medichannel/security/JwtServiceTest.java
+A	backend/src/test/java/com/medichannel/security/MedicalPrivacyGuardTest.java
+A	backend/src/test/java/com/medichannel/service/AuthServiceTest.java
+A	database/schema.sql
+A	database/seed-data.sql
+A	docker-compose.yml
+A	docs/erd.md
+A	docs/pgadmin-setup-guide.md
+A	frontend/.dockerignore
+A	frontend/.env.example
+A	frontend/Dockerfile
+A	frontend/next-env.d.ts
+A	frontend/next.config.ts
+A	frontend/package.json
+A	frontend/src/app/(public)/doctors/page.tsx
+A	frontend/src/app/(public)/login/page.tsx
+A	frontend/src/app/(public)/page.tsx
+A	frontend/src/app/(public)/register/page.tsx
+A	frontend/src/app/admin/page.tsx
+A	frontend/src/app/api/auth/login/route.ts
+A	frontend/src/app/api/auth/logout/route.ts
+A	frontend/src/app/api/auth/me/route.ts
+A	frontend/src/app/api/auth/register/route.ts
+A	frontend/src/app/api/proxy/[...path]/route.ts
+A	frontend/src/app/doctor/page.tsx
+A	frontend/src/app/globals.css
+A	frontend/src/app/layout.tsx
+A	frontend/src/app/manager/page.tsx
+A	frontend/src/app/patient/page.tsx
+A	frontend/src/lib/api.ts
+A	frontend/src/lib/cookies.ts
+A	frontend/tsconfig.json

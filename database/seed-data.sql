@@ -24,5 +24,7 @@ INSERT INTO rooms (id, name, location) VALUES
     ('22222222-2222-4222-8222-222222222002', 'Room 102', 'Block A, Ground Floor'),
     ('22222222-2222-4222-8222-222222222003', 'Room 201', 'Block B, First Floor'),
     ('22222222-2222-4222-8222-222222222004', 'Room 202', 'Block B, First Floor'),
-    ('22222222-2222-4222-8222-222222222005', 'Paediatric Clinic', 'Block C, Ground Floor')
+    ('22222222-2222-4222-8222-222222222005', 'Paediatric Clinic', 'Block C, Ground Floor'),
+    ('22222222-2222-4222-8222-222222222006', 'Room 203', 'Block B, First Floor'),
+    ('22222222-2222-4222-8222-222222222007', 'Neurology Suite', 'Block A, Second Floor')
 ON CONFLICT (name) DO NOTHING;
