@@ -20,6 +20,7 @@ const authFailure = (error: unknown) => {
 };
 
 export class RealtimeConfigurationError extends Error {}
+class RealtimeBrokerError extends Error {}
 
 export function resolveRealtimeEndpoint(
   configured: string | undefined,
@@ -86,6 +87,7 @@ export class RealtimeConnection {
   private loginExpiresAt = 0;
   private expiry: ReturnType<typeof setTimeout> | undefined;
   private retry: ReturnType<typeof setTimeout> | undefined;
+  private brokerFailures: number[] = [];
   private listeners = new Map<string, Set<Listener>>();
   private subscriptions = new Map<string, StompSubscription>();
   private now: () => number;
@@ -94,7 +96,10 @@ export class RealtimeConnection {
 
   async refreshSession(resume = false): Promise<void> {
     if (this.paused && !resume) return;
-    if (resume) this.paused = false;
+    if (resume) {
+      if (this.paused) this.brokerFailures = [];
+      this.paused = false;
+    }
     const revision = ++this.refreshGeneration;
     try {
       const session = await this.options.loadSession();
@@ -102,6 +107,8 @@ export class RealtimeConnection {
       const identity = session ? `${session.userId}:${session.mustChangePassword}` : "anonymous";
       const changed = identity !== this.identity;
       if (changed) {
+        this.clearLoginExpiry();
+        this.brokerFailures = [];
         if (this.identity !== undefined) this.listeners.clear();
         this.identity = identity;
         this.options.onIdentityChange(session?.userId ?? null);
@@ -134,11 +141,7 @@ export class RealtimeConnection {
             if (!ticket.token || ticket.userId !== this.session.userId || !Number.isFinite(expiresAt) || expiresAt <= this.now())
               throw Object.assign(new Error("Invalid connection ticket"), { status: 401 });
             client.connectHeaders = { Authorization: `Bearer ${ticket.token}` };
-            this.loginExpiresAt = expiresAt;
-            clearTimeout(this.expiry);
-            this.expiry = setTimeout(() => {
-              if (current()) void this.disconnect();
-            }, Math.min(expiresAt - this.now(), 2_147_483_647));
+            this.trackLoginExpiry(expiresAt);
           }
         } catch (error) {
           if (current()) await this.failed(error);
@@ -157,7 +160,9 @@ export class RealtimeConnection {
       };
       client.onWebSocketError = () => { if (current()) this.options.onStatus("reconnecting"); };
       client.onStompError = () => {
-        if (current()) void this.failed(Object.assign(new Error("Realtime access rejected"), { status: 403 }));
+        // A STOMP ERROR is not an HTTP authentication response. Recovery rechecks
+        // the session and obtains a fresh ticket; real REST 401/403 still fail closed.
+        if (current()) void this.failed(new RealtimeBrokerError("Realtime broker connection failed"));
       };
       client.activate();
     } catch (error) {
@@ -203,6 +208,8 @@ export class RealtimeConnection {
     this.listeners.clear();
     this.identity = undefined;
     this.session = undefined;
+    this.clearLoginExpiry();
+    this.brokerFailures = [];
     this.options.onIdentityChange(null);
     const stoppedGeneration = this.generation + 1;
     await this.stopTransport();
@@ -230,9 +237,8 @@ export class RealtimeConnection {
 
   private async stopTransport(): Promise<void> {
     ++this.generation;
-    clearTimeout(this.expiry); clearTimeout(this.retry);
+    clearTimeout(this.retry);
     this.subscriptions.clear();
-    this.loginExpiresAt = 0;
     const client = this.client;
     this.client = null;
     if (client) {
@@ -241,18 +247,45 @@ export class RealtimeConnection {
     }
   }
 
+  private clearLoginExpiry(): void {
+    clearTimeout(this.expiry);
+    this.loginExpiresAt = 0;
+  }
+
+  private trackLoginExpiry(expiresAt: number): void {
+    this.clearLoginExpiry();
+    this.loginExpiresAt = expiresAt;
+    const identity = this.identity;
+    // Login lifetime belongs to the identity, not a particular socket generation.
+    this.expiry = setTimeout(() => {
+      if (this.identity === identity && this.loginExpiresAt === expiresAt) void this.disconnect();
+    }, Math.min(expiresAt - this.now(), 2_147_483_647));
+  }
+
   private async failed(error: unknown): Promise<void> {
     const stoppedGeneration = this.generation + 1;
     await this.stopTransport();
     if (this.generation !== stoppedGeneration || this.paused) return;
-    if (authFailure(error) || error instanceof RealtimeConfigurationError) {
+    if (authFailure(error)) {
       this.paused = true;
       this.listeners.clear();
       this.identity = undefined;
       this.session = undefined;
+      this.clearLoginExpiry();
       this.options.onIdentityChange(null);
       this.options.onStatus("error");
     } else {
+      if (error instanceof RealtimeBrokerError) {
+        this.brokerFailures = this.brokerFailures.filter(time => this.now() - time < 60_000);
+        this.brokerFailures.push(this.now());
+      }
+      if (error instanceof RealtimeConfigurationError || this.brokerFailures.length >= 3) {
+        // Stop repeated broker rejection without pretending the user logged out.
+        // Explicit Retry may resume; expiry/logout still clear identity and listeners.
+        this.paused = true;
+        this.options.onStatus("error");
+        return;
+      }
       this.options.onStatus("reconnecting");
       this.retry = setTimeout(() => { void this.refreshSession(); }, 5000);
     }

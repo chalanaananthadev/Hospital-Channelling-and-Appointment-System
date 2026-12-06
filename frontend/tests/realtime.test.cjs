@@ -244,9 +244,76 @@ test("temporary ticket failure retries with a new client and ticket request", as
   t.mock.timers.tick(5000); await flush(); await f.state.clients.at(-1).ready;
   assert.equal(f.state.clients.length, 2); assert.equal(f.state.clients[1].connected, true);
 });
-test("an authentication error from the broker stops the connection", async t => {
+test("a generic broker error preserves identity and retries with a fresh ticket", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
   const f = fixture(t); const client = await f.start(); client.onStompError({}); await flush();
-  assert.equal(client.active, false); assert.equal(f.state.statuses.at(-1), "error");
+  assert.equal(client.active, false); assert.equal(f.state.statuses.at(-1), "reconnecting");
+  assert.deepEqual(f.state.identities, [ID]);
+  t.mock.timers.tick(5000); await flush(); await f.state.clients.at(-1).ready;
+  assert.equal(f.state.clients.at(-1).connected, true); assert.equal(f.state.tickets, 2);
+});
+
+test("three broker failures in a minute stop retrying without clearing identity; explicit Retry restores listeners", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const f = fixture(t); await f.start(); let received = 0;
+  f.connection.subscribe(PRIVATE, () => received++);
+  for (let failure = 0; failure < 3; failure++) {
+    f.state.clients.at(-1).onStompError({}); await flush();
+    if (failure < 2) { t.mock.timers.tick(5000); await flush(); await f.state.clients.at(-1).ready; }
+  }
+  assert.equal(f.state.statuses.at(-1), "error"); assert.deepEqual(f.state.identities, [ID]);
+  t.mock.timers.tick(5000); await flush(); assert.equal(f.state.clients.length, 3);
+  await f.start(); const recovered = f.state.clients.at(-1);
+  assert.equal(recovered.connected, true); assert.equal(recovered.subscriptions.length, 1);
+  recovered.subscriptions[0].callback({ body: "{}" }); assert.equal(received, 1);
+  assert.equal(f.state.clients.filter(c => c.active).length, 1);
+});
+
+for (const status of [401, 403]) test(`broker recovery with confirmed session ${status} clears private identity`, async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] }); let forbidden = false;
+  const f = fixture(t, { loadSession: async () => {
+    if (forbidden) throw { status };
+    return { userId: ID, mustChangePassword: false };
+  }});
+  const client = await f.start(); f.connection.subscribe(PRIVATE, () => assert.fail("old delivery"));
+  forbidden = true; client.onStompError({}); await flush();
+  t.mock.timers.tick(5000); await flush();
+  assert.equal(f.state.identities.at(-1), null); assert.equal(f.state.statuses.at(-1), "error");
+  client.subscriptions[0].callback({ body: "{}" }); assert.equal(f.connection.publish(SEND, {}), false);
+  t.mock.timers.tick(5000); await flush(); assert.equal(f.state.clients.length, 1);
+});
+
+test("original login expiry still clears identity while broker recovery session checks are unavailable", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] }); let unavailable = false;
+  const f = fixture(t, {
+    loadSession: async () => { if (unavailable) throw { status: 502 }; return { userId: ID, mustChangePassword: false }; },
+    requestTicket: async () => ({ token: "short-lived", userId: ID, loginExpiresAt: new Date(f.state.now + 10000).toISOString() })
+  });
+  const client = await f.start(); unavailable = true; client.onStompError({}); await flush();
+  f.state.now += 5000; t.mock.timers.tick(5000); await flush();
+  assert.deepEqual(f.state.identities, [ID]);
+  f.state.now += 5001; t.mock.timers.tick(5001); await flush();
+  assert.equal(f.state.identities.at(-1), null); assert.equal(f.state.statuses.at(-1), "disconnected");
+  t.mock.timers.tick(10000); await flush(); assert.equal(f.state.clients.length, 1);
+});
+
+test("broker recovery checks the session again and restores current listeners without accepting old callbacks", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] }); let loads = 0;
+  const f = fixture(t, { loadSession: async () => { loads++; return { userId: ID, mustChangePassword: false }; } });
+  const first = await f.start(); let received = 0;
+  f.connection.subscribe(PRIVATE, () => received++); const stale = first.subscriptions[0];
+  first.onStompError({}); await flush(); assert.equal(f.connection.publish(SEND, {}), false);
+  t.mock.timers.tick(5000); await flush(); await f.state.clients.at(-1).ready;
+  assert.equal(loads, 2); stale.callback({ body: "{}" }); assert.equal(received, 0);
+  f.state.clients.at(-1).subscriptions[0].callback({ body: "{}" }); assert.equal(received, 1);
+});
+
+test("logout during broker recovery cancels the retry and clears retained identity", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const f = fixture(t); const client = await f.start(); client.onStompError({}); await flush();
+  await f.connection.disconnect(); t.mock.timers.tick(60000); await flush();
+  assert.equal(f.state.clients.length, 1); assert.equal(f.state.identities.at(-1), null);
+  assert.equal(f.state.statuses.at(-1), "disconnected");
 });
 test("logout clears a pending network retry", async t => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
