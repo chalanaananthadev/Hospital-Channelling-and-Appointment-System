@@ -1,5 +1,13 @@
 import type { MonitorSession, NotificationType } from "../types/realtime";
 export const isTerminalAppointment = (status: string) => ["COMPLETED", "CANCELLED", "NO_SHOW"].includes(status);
+/** Member 4 presentation: retain the owner's DTO count contract for other consumers. */
+export function activeAppointmentCount(sessionStatus: string, queue: ReadonlyArray<{ status: string }>) {
+  if (["COMPLETED", "CANCELLED"].includes(sessionStatus)) return 0;
+  return queue.filter(appointment => !isTerminalAppointment(appointment.status)).length;
+}
+export function doctorServingNumber(sessionStatus: string, appointment: { appointmentNumber: number } | null) {
+  return sessionStatus === "IN_PROGRESS" && appointment ? appointment.appointmentNumber : null;
+}
 export function notificationTone(type: NotificationType) {
   return type === "SESSION_CANCELLED" ? "danger" : type === "SESSION_DELAYED" ? "warning"
     : type === "CONSULTATION_STARTED" ? "success" : "info";

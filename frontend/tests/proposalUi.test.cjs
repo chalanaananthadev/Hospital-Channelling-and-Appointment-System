@@ -13,6 +13,28 @@ function load(file, dependencies = {}) {
   return module.exports;
 }
 const presentation = load("src/lib/uiPresentation.ts");
+test("doctor active KPI excludes terminal visits and terminal sessions", () => {
+  const queue = ["BOOKED", "ARRIVED", "IN_CONSULTATION", "COMPLETED", "NO_SHOW", "CANCELLED"].map(status => ({ status }));
+  assert.equal(presentation.activeAppointmentCount("IN_PROGRESS", queue), 3);
+  for (const status of ["CANCELLED", "COMPLETED"]) assert.equal(presentation.activeAppointmentCount(status, queue), 0);
+  assert.equal(presentation.activeAppointmentCount("OPEN", []), 0);
+});
+test("doctor serving number requires an ongoing session and a current consultation", () => {
+  assert.equal(presentation.doctorServingNumber("IN_PROGRESS", { appointmentNumber: 4 }), 4);
+  assert.equal(presentation.doctorServingNumber("IN_PROGRESS", null), null);
+  for (const status of ["SCHEDULED", "OPEN", "COMPLETED", "CANCELLED"])
+    assert.equal(presentation.doctorServingNumber(status, { appointmentNumber: 4 }), null);
+});
+test("connection retry is offered only for a retained identity in the error state", () => {
+  let state = { status: "error", userId: "synthetic", refreshSession: async () => {} };
+  const { ConnectionIndicator } = load("src/components/realtime/ConnectionIndicator.tsx", {
+    "./RealtimeProvider": { useRealtime: () => state }, "./realtime.module.css": {}
+  });
+  const render = () => renderToStaticMarkup(React.createElement(ConnectionIndicator));
+  assert.match(render(), /Retry live updates/);
+  state = { ...state, userId: null }; assert.doesNotMatch(render(), /Retry live updates/);
+  state = { ...state, userId: "synthetic", status: "reconnecting" }; assert.doesNotMatch(render(), /Retry live updates/);
+});
 const row = extra => ({ sessionId: "one", doctorName: "Synthetic Doctor", status: "OPEN", waiting: 3,
   numbersLeft: 2, delayMinutes: 0, nowServing: null, ...extra });
 test("operations totals exclude terminal waits/availability and historical delays", () => {

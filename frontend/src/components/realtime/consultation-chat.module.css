@@ -6,3 +6,8 @@
 /* Member 4 proposal alignment; no global form/theme overrides. */
 .chat,.entry,.tabs{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.composer{width:100%;max-width:none;margin:0;box-sizing:border-box}.header{background:linear-gradient(120deg,#edf8f2,#f6fbfa)}.headerIdentity{display:flex;align-items:center;gap:12px;min-width:0}.avatar{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;background:#d6eee3;color:#276d56;border-radius:13px;font-size:.8rem;font-weight:750}.state{padding:7px 10px;background:#e6f4ec;border-radius:20px;color:#346553;line-height:1.4}.message{line-height:1.5}.message small{display:block;margin-top:8px}.messages{scrollbar-width:thin}.context{font-size:.72rem;color:#5c797c;margin:4px 0}.entry>button{display:inline-flex;align-items:center;gap:8px;background:#eaf6f0;color:#176454;border-color:#cde4d8;width:100%;justify-content:center;padding:11px}.entry>button[aria-expanded=true]{background:#087d78;color:white}.tabs button{font-size:.8rem}.tabs button:disabled{opacity:.5}.chat button:hover:not(:disabled){background:#07635f}.chat textarea:disabled{background:#f3f6f6;color:#687b82}
 .messageIdentity{display:flex;align-items:center;gap:7px}.messageAvatar{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#d5e6e0;color:#356352;font-size:.65rem;font-weight:700}.tabs button{display:inline-flex;align-items:center;gap:6px}.composer>div{flex-wrap:wrap}.headerIdentity p{overflow-wrap:anywhere}
+
+/* Member 4: explicit scoped foreground avoids the global white button text. */
+.tabs button{color:#183347;background:#f1f6f9}
+.tabs button[aria-pressed=true]{color:#fff;background:#087d83}
+.tabs button:focus-visible{outline:3px solid #73b7e2;outline-offset:2px}

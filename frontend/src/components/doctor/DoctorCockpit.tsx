@@ -8,6 +8,7 @@ import chatStyles from "@/components/realtime/consultation-chat.module.css";
 import proposalStyles from "@/components/realtime/proposal-ui.module.css";
 import { UiIcon } from "@/components/realtime/UiIcon";
 import { useChatUnread } from "@/components/realtime/useChatUnread";
+import { activeAppointmentCount, doctorServingNumber } from "@/lib/uiPresentation";
 import { ConsultationPad } from "@/components/doctor/ConsultationPad";
 import {
   AlertBanner,
@@ -209,6 +210,7 @@ export function DoctorCockpit() {
   const waitingReadyCount = queue.filter(
     (a) => a.status === readyStatus
   ).length;
+  const servingNumber = doctorServingNumber(activeSession?.status ?? "SCHEDULED", inConsultationAppt);
 
   return (
     <main className={`mc-shell ${proposalStyles.doctor}`}>
@@ -376,7 +378,7 @@ export function DoctorCockpit() {
                     {s.sessionType === "PHYSICAL"
                       ? s.roomName ?? "Assigned Room"
                       : "Online Consultation Room"}{" "}
-                    · {s.totalActiveBookings}/{s.maxPatients} booked
+                    · {s.totalActiveBookings} retained bookings · Capacity {s.maxPatients}
                   </div>
                   <div className="mc-cell-sub">
                     {formatLkr(s.fee)}
@@ -399,7 +401,7 @@ export function DoctorCockpit() {
             <div className="mc-stat-card">
               <div className="mc-stat-label">Active Bookings</div>
               <div className="mc-stat-value">
-                {activeSession.totalActiveBookings}
+                {activeAppointmentCount(activeSession.status, queue)}
               </div>
               <div className="mc-stat-sub">
                 Max capacity: {activeSession.maxPatients}
@@ -457,12 +459,12 @@ export function DoctorCockpit() {
                       Now Serving
                     </div>
                     <div className="mc-serving-number">
-                      {activeSession.nowServing != null
-                        ? `#${activeSession.nowServing}`
+                      {servingNumber !== null
+                        ? `#${servingNumber}`
                         : "—"}
                     </div>
                     <div style={{ fontSize: "0.9rem", marginTop: 6, opacity: 0.95 }}>
-                      {inConsultationAppt
+                      {servingNumber !== null && inConsultationAppt
                         ? `${inConsultationAppt.patientName} (${inConsultationAppt.bookingReference})`
                         : activeSession.status === "IN_PROGRESS"
                           ? "Ready to call the next patient in queue"
