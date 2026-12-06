@@ -1,5 +1,9 @@
 # Member 4 demo-account test plan
 
+Latest actual [6 December accepted-fix retest](runs/2026-12-06-acceptance-fixes/report.md) resolves the three recorded failures; [cumulative results](runs/2026-12-06-acceptance-fixes/case-results.md) disclose retained/partial/blocked evidence.
+
+Latest actual [5–6 December browser follow-up](runs/2026-12-05-browser-acceptance/report.md) and [cumulative63-case results](runs/2026-12-05-browser-acceptance/case-results.md) disclose new failures and retained prior evidence. This blank template is not an executed pass record.
+
 Accepted patients-before-me addition: [separate actual verification run](runs/2026-12-05-patients-before-me/report.md). It supplements the original63-case baseline without rewriting its historical results; includes physical readiness, out-of-order calls, null/zero and real preview-backend disconnect/recovery.
 
 Actual execution: [5 December 2026 report](runs/2026-12-05-2b45ae2/report.md) and [all 63 results](runs/2026-12-05-2b45ae2/case-results.md). New-run templates below remain blank intentionally. Whole-project compliance is assessed separately in [the supplied-criteria review](../whole-system-criteria-review.md).

@@ -1,0 +1,112 @@
+[
+  {
+    "file": "backend-tests.txt",
+    "bytes": 20371,
+    "sha256": "240fdae930343ca6f02db6df1a55a29a347a559b1ee4e270f5be0864c60d92d6"
+  },
+  {
+    "file": "cleanup-browser.txt",
+    "bytes": 237,
+    "sha256": "d4b72da9f8bca3702452322563880989a718bf7bb0eb9d2e195bd0078c2d0305"
+  },
+  {
+    "file": "doctor-after-cancellation.txt",
+    "bytes": 6758,
+    "sha256": "ac6180ef484df522e9d5954e1d02beb784326813b3bce487639dba992e68a0d2"
+  },
+  {
+    "file": "doctor-before-restart.txt",
+    "bytes": 6875,
+    "sha256": "3f1611abf45cfe99c76e99b762858fc48a585e43f151378a1b46d18a512e9bdd"
+  },
+  {
+    "file": "doctor-cancelled-dom.txt",
+    "bytes": 10994,
+    "sha256": "7a0c1f20de06627aa4848bded4297e536e71944c21fd4317e3683d50b38876ba"
+  },
+  {
+    "file": "doctor-desktop.png",
+    "bytes": 318221,
+    "sha256": "bf855c5ef1747e3142e4853747f1fd63415327c57b0738027dda55b711e8a284"
+  },
+  {
+    "file": "doctor-disconnected.txt",
+    "bytes": 6892,
+    "sha256": "4a1dfac1e768e7e256c4c2bb6c64d4c317e23aa80668edb2fd237dc4422e40ad"
+  },
+  {
+    "file": "doctor-inactive-tab-style.json",
+    "bytes": 97,
+    "sha256": "d3b367c8bc38c4e2be456960db8a433429d3d46769e526b5f3343cdabcf41b33"
+  },
+  {
+    "file": "doctor-mobile.png",
+    "bytes": 283722,
+    "sha256": "e60d225f532e0b430f7253ce0b7c20d518f64391e74544921fc813da2a0d012a"
+  },
+  {
+    "file": "doctor-recovered.txt",
+    "bytes": 6875,
+    "sha256": "872b79fb7c540d985d4df6a5ed0270f7757d6833eba30ad313ed374ce333cba1"
+  },
+  {
+    "file": "frontend-tests.txt",
+    "bytes": 25283,
+    "sha256": "51c11a17edcf1efd60007c2f8f383cf305e54defe0a8a687dfbc938baca26137"
+  },
+  {
+    "file": "live-fixture-and-checks.json",
+    "bytes": 844,
+    "sha256": "73ccbbd84cbfb9f77ef44b1db6d5a30912f89ca03a2df7ae5ccb730a8e36db88"
+  },
+  {
+    "file": "manager-after-cancellation.txt",
+    "bytes": 3703,
+    "sha256": "53cfe7039f478251c5b30946a6f9b11783d5044abcf3a8ec86df1d0a5ba3afcc"
+  },
+  {
+    "file": "manager-before-restart.txt",
+    "bytes": 3559,
+    "sha256": "647eed54c71e891654461a44a6b3bf2dd386e7eaedf9e3ab9cef96011d1545be"
+  },
+  {
+    "file": "manager-disconnected.txt",
+    "bytes": 3576,
+    "sha256": "f207256c72df8594acef59146b7b0e8c265f9b0e52f3de66ebd6082a2665c4a2"
+  },
+  {
+    "file": "manager-recovered.txt",
+    "bytes": 3559,
+    "sha256": "647eed54c71e891654461a44a6b3bf2dd386e7eaedf9e3ab9cef96011d1545be"
+  },
+  {
+    "file": "patient-after-cancellation.txt",
+    "bytes": 846,
+    "sha256": "619480fce1915ee36e06672921e114bab65a36bde086658de77d6f58e3b851eb"
+  },
+  {
+    "file": "patient-before-restart.txt",
+    "bytes": 905,
+    "sha256": "5bbabffc8a0a62c909072130ba37877ea7f332e56221b261c31e13f2a623e1ac"
+  },
+  {
+    "file": "patient-disconnected.txt",
+    "bytes": 919,
+    "sha256": "a127797ce7637aa682a87d3f4d898d621742be1d6ccbfa4d7baf50bf79232808"
+  },
+  {
+    "file": "patient-recovered.txt",
+    "bytes": 905,
+    "sha256": "5bbabffc8a0a62c909072130ba37877ea7f332e56221b261c31e13f2a623e1ac"
+  },
+  {
+    "file": "restart-result.json",
+    "bytes": 270,
+    "sha256": "addcfab24fcff84540540a36907cd63521181b3ba2b067f0fcfb1b96d891cfd1"
+  },
+  {
+    "file": "typescript.txt",
+    "bytes": 93,
+    "sha256": "eb841041196ae83915647b2a46b128d91f10f0a5631d822348c0a421352d2258"
+  }
+]

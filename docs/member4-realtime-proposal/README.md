@@ -1,5 +1,7 @@
 # Member 4 realtime UI proposal for leader acceptance
 
+**Latest6 December2026:** all three accepted local corrections are implemented and passed focused retests: [verified fixes](test-pack/runs/2026-12-06-acceptance-fixes/report.md) and [file/block explanation](acceptance-fixes.md). Cumulative42Pass/15Partial/0Fail/6Blocked retains disclosed earlier evidence. The prior failure narrative below records the earlier checkpoint; it is superseded for BA01/BA02/BA03 by this accepted-fix follow-up. Hosted WSS, remaining acceptance and leader sign-off remain pending. Local commits only; no push/deployment.
+
 Supun Jayawardana proposes the following UI additions for Criteria F: secure WebSockets, live queues, remaining slots, private consultation chat and targeted notifications. The visual direction has been approved by Supun; **group leader acceptance is pending**. The images are the original design concepts. Blocks 1–9 now provide the realtime implementation; the 4–5 December review found a partial visual match and follow-up defects.
 
 | Review detail | Value |
@@ -14,7 +16,7 @@ Supun Jayawardana proposes the following UI additions for Criteria F: secure Web
 
 ## Final local delivery status
 
-[Final team ownership/completion map](team-brief-completion-status.md) identifies missing requirements by the delegation guide. Member4 local implementation is delivered; hosted WSS and remaining acceptance are pending. [Patients-before-me delivery](patients-before-me-implementation.md) includes normal3000/8080 verification after restart. The final handoff and tracker record the approved local commits; no push/deployment.
+[Final team ownership/completion map](team-brief-completion-status.md) identifies missing requirements by the delegation guide. Member4 implementation is delivered; the [5–6 December acceptance follow-up](test-pack/runs/2026-12-05-browser-acceptance/report.md) recorded local recovery/UI/terminal-recipient defects; the accepted6 December fixes resolve those defects. Hosted WSS and remaining formal acceptance are pending. [Patients-before-me delivery](patients-before-me-implementation.md) includes normal3000/8080 verification after restart. The final handoff and tracker record the approved local commits; no push/deployment.
 
 ## Implementation tracking
 

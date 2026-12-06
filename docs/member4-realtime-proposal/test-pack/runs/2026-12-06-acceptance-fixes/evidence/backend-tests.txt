@@ -1,0 +1,206 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------< com.medichannel:medichannel-api >-------------------
+[INFO] Building MediChannel API 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ medichannel-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ medichannel-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ medichannel-api ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ medichannel-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ medichannel-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.medichannel.exception.GlobalExceptionHandlerTest
+08:52:10.869 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.2.Final
+08:52:11.606 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:11.606 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:11.611 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 4 ms
+08:52:12.159 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:12.159 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:12.159 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:12.207 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:12.207 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:12.207 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:12.223 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:12.231 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:12.231 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:12.251 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:12.251 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:12.251 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:12.345 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:12.345 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:12.345 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.666 s -- in com.medichannel.exception.GlobalExceptionHandlerTest
+[INFO] Running com.medichannel.realtime.ChatAccessServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.123 s -- in com.medichannel.realtime.ChatAccessServiceTest
+[INFO] Running com.medichannel.realtime.ChatIntegrationTest
+08:52:14.026 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:14.026 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:14.026 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:14.087 [main] WARN com.medichannel.realtime.ChatEventListener -- Private chat delivery failed; saved history remains available
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.685 s -- in com.medichannel.realtime.ChatIntegrationTest
+[INFO] Running com.medichannel.realtime.DoctorSessionSerializationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.medichannel.realtime.DoctorSessionSerializationTest
+[INFO] Running com.medichannel.realtime.NotificationIntegrationTest
+08:52:14.381 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:14.381 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:14.382 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:14.399 [main] WARN com.medichannel.realtime.NotificationEventListener -- Unable to store notifications after a committed queue change
+08:52:14.403 [main] WARN com.medichannel.realtime.NotificationEventListener -- Private notification signal failed; saved notifications remain available by REST
+08:52:14.403 [main] WARN com.medichannel.realtime.NotificationEventListener -- Private notification signal failed; saved notifications remain available by REST
+08:52:14.404 [main] WARN com.medichannel.realtime.NotificationEventListener -- Private notification signal failed; saved notifications remain available by REST
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.283 s -- in com.medichannel.realtime.NotificationIntegrationTest
+[INFO] Running com.medichannel.realtime.RealtimeAccessPolicyTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.342 s -- in com.medichannel.realtime.RealtimeAccessPolicyTest
+[INFO] Running com.medichannel.realtime.RealtimeTicketEndpointTest
+08:52:14.874 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:14.874 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:14.874 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:14.912 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:14.912 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:14.913 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+08:52:14.936 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:14.936 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:14.936 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:14.958 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:14.958 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:14.959 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+08:52:14.964 [main] WARN org.springframework.web.servlet.mvc.support.DefaultHandlerExceptionResolver -- Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+08:52:14.985 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:14.985 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:14.985 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:14.995 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:14.995 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:14.995 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:15.008 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:15.008 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:15.008 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:15.021 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:15.021 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:15.021 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:15.030 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:15.030 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:15.030 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:15.030 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:15.030 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:15.030 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:15.052 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:15.052 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:15.052 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:15.057 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:15.057 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:15.057 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+08:52:15.074 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:15.074 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:15.074 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in com.medichannel.realtime.RealtimeTicketEndpointTest
+[INFO] Running com.medichannel.realtime.SessionRealtimeIntegrationTest
+08:52:15.321 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+08:52:15.321 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+08:52:15.323 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 2 ms
+08:52:15.411 [main] WARN com.medichannel.realtime.RealtimeEventListener -- Live session refresh failed for session f4c2dc22-ca88-4549-ae41-0a8ab798604c; clients can reload the snapshot
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.365 s -- in com.medichannel.realtime.SessionRealtimeIntegrationTest
+[INFO] Running com.medichannel.realtime.WebSocketConfigurationTest
+08:52:15.629 [main] INFO org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler -- Starting...
+08:52:15.632 [main] INFO org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler -- BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5776a9f8]]
+08:52:15.633 [main] INFO org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler -- Started.
+08:52:15.634 [main] INFO org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler -- Stopping...
+08:52:15.634 [main] INFO org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler -- BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5776a9f8]]
+08:52:15.634 [main] INFO org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler -- Stopped.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in com.medichannel.realtime.WebSocketConfigurationTest
+[INFO] Running com.medichannel.realtime.WebSocketTicketServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.medichannel.realtime.WebSocketTicketServiceTest
+[INFO] Running com.medichannel.security.AesGcmAttributeConverterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.medichannel.security.AesGcmAttributeConverterTest
+[INFO] Running com.medichannel.security.EncryptionServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.medichannel.security.EncryptionServiceTest
+[INFO] Running com.medichannel.security.HmacSha256HasherTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.medichannel.security.HmacSha256HasherTest
+[INFO] Running com.medichannel.security.JwtServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.medichannel.security.JwtServiceTest
+[INFO] Running com.medichannel.security.MedicalPrivacyGuardTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.medichannel.security.MedicalPrivacyGuardTest
+[INFO] Running com.medichannel.security.SecurityIntegrationTest
+08:52:15.865 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.medichannel.MediChannelApplication for test class com.medichannel.security.SecurityIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-12-06T08:52:16.312+05:30  INFO 22788 --- [medichannel-api-test] [           main] c.m.security.SecurityIntegrationTest     : Starting SecurityIntegrationTest using Java 21.0.12 with PID 22788 (started by ADMIN in C:\Users\ADMIN\Source\repos\Hospital-Channelling-and-Appointment-System\backend)
+2026-12-06T08:52:16.314+05:30  INFO 22788 --- [medichannel-api-test] [           main] c.m.security.SecurityIntegrationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T08:52:17.315+05:30  WARN 22788 --- [medichannel-api-test] [           main] .s.s.UserDetailsServiceAutoConfiguration :
+
+Using generated security password: cc8dc2da-4a73-4259-bfb7-e343b93fec14
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-06T08:52:17.315+05:30  INFO 22788 --- [medichannel-api-test] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-06T08:52:17.598+05:30  INFO 22788 --- [medichannel-api-test] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-06T08:52:17.598+05:30  INFO 22788 --- [medichannel-api-test] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-06T08:52:17.598+05:30  INFO 22788 --- [medichannel-api-test] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-06T08:52:17.614+05:30  INFO 22788 --- [medichannel-api-test] [           main] c.m.security.SecurityIntegrationTest     : Started SecurityIntegrationTest in 1.696 seconds (process running for 8.898)
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.144 s -- in com.medichannel.security.SecurityIntegrationTest
+[INFO] Running com.medichannel.service.AuthServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.204 s -- in com.medichannel.service.AuthServiceTest
+[INFO] Running com.medichannel.service.ChannelSessionCacheEvictionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.679 s -- in com.medichannel.service.ChannelSessionCacheEvictionTest
+[INFO] Running com.medichannel.service.ChannelSessionServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in com.medichannel.service.ChannelSessionServiceTest
+[INFO] Running com.medichannel.service.ConsultationServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.medichannel.service.ConsultationServiceTest
+[INFO] Running com.medichannel.service.DoctorWorkspaceServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.medichannel.service.DoctorWorkspaceServiceTest
+[INFO] Running com.medichannel.service.ManagerCatalogCacheEvictionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.096 s -- in com.medichannel.service.ManagerCatalogCacheEvictionTest
+[INFO] Running com.medichannel.service.ManagerCatalogServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.medichannel.service.ManagerCatalogServiceTest
+[INFO] Running com.medichannel.service.PatientQueuePositionTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.medichannel.service.PatientQueuePositionTest
+[INFO] Running com.medichannel.service.PublicCatalogServiceCacheTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-12-06T08:52:19.196+05:30  INFO 22788 --- [medichannel-api-test] [           main] c.m.s.PublicCatalogServiceCacheTest      : Starting PublicCatalogServiceCacheTest using Java 21.0.12 with PID 22788 (started by ADMIN in C:\Users\ADMIN\Source\repos\Hospital-Channelling-and-Appointment-System\backend)
+2026-12-06T08:52:19.196+05:30  INFO 22788 --- [medichannel-api-test] [           main] c.m.s.PublicCatalogServiceCacheTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T08:52:19.215+05:30  INFO 22788 --- [medichannel-api-test] [           main] c.m.s.PublicCatalogServiceCacheTest      : Started PublicCatalogServiceCacheTest in 0.048 seconds (process running for 10.494)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.medichannel.service.PublicCatalogServiceCacheTest
+[INFO] Running com.medichannel.validation.SlmcNumberValidatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.medichannel.validation.SlmcNumberValidatorTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 181, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.757 s
+[INFO] Finished at: 2026-12-06T08:52:19+05:30
+[INFO] ------------------------------------------------------------------------

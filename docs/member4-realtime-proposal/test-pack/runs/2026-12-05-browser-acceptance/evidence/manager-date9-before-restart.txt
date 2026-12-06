@@ -1,0 +1,62 @@
+ ```
+Lanka Care · MediChannel
+Doctors
+Manager Desk
+Nimali Fernando
+Notifications, 0 unread
+Log out
+￼
+￼
+LANKA CARE · OPERATIONS
+Manager desk
+Follow clinic progress, waiting queues and appointment availability in one place.
+OPERATIONS · ASIA/COLOMBO
+Live session monitor
+Live updates connected
+Session date
+Month Session date
+/
+Day Session date
+/
+Year Session date
+￼
+Refresh
+Clinics in progress
+1
+Ready / waiting
+2
+Numbers available
+3
+Delayed clinics
+1
+DOCTOR / SESSION
+NOW SERVING
+READY / WAITING
+NUMBERS LEFT
+STATUS
+Dr. Asanka Senanayake
+Paediatrics · 10:00 AM
+ONLINE · Online
+#2
+2
+0
+IN PROGRESS
++9 min delay
+Dr. Asanka Senanayake
+Paediatrics · 12:00 PM
+ONLINE · Online
+—
+0
+2
+OPEN
+Dr. Asanka Senanayake
+Paediatrics · 2:00 PM
+ONLINE · Online
+—
+0
+1
+SCHEDULED
+Updates in this view
+Changes observed while this date is open. This is not a saved audit history.
+No new changes observed yet.
+```

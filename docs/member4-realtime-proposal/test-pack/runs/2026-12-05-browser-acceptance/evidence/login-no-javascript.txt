@@ -1,0 +1,15 @@
+ ```
+Lanka Care · MediChannel
+Doctors
+Loading…
+Log in
+One generic error is returned for a wrong password or a locked account.
+Email
+￼
+Password
+￼
+Preparing sign in…
+Enable JavaScript to sign in.
+```
+
+Focused element: 16 text field (edit) (settable, string) Address and search bar Description: Search or enter web address Value: localhost:3000/login ID: view_1017

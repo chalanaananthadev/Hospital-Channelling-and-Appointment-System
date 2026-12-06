@@ -1,0 +1,1 @@
+Edge network mode restored to No throttling. JavaScript restored and /login reloaded with enabled Email/Password/Sign in. Request blocking disabled: command menu offers Enable request blocking and throttling. No blocking pattern was successfully installed and no selective REST fault verified.

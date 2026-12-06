@@ -1,8 +1,10 @@
 # Member4 final local handoff for leader review
 
+**Latest6 December2026:** all three accepted local corrections are implemented and passed focused retests: [verified fixes](test-pack/runs/2026-12-06-acceptance-fixes/report.md) and [file/block explanation](acceptance-fixes.md). Cumulative42Pass/15Partial/0Fail/6Blocked retains disclosed earlier evidence. The prior failure narrative below records the earlier checkpoint; it is superseded for BA01/BA02/BA03 by this accepted-fix follow-up. Hosted WSS, remaining acceptance and leader sign-off remain pending. Local commits only; no push/deployment.
+
 Prepared for Chalana Anantha by Supun Jayawardana, **5 December 2026**. Supun requested finalisation and local commits after accepting and testing the patients-before-me addition. No message sent, push, PR merge or deployment performed. See the tracker for exact local commit checkpoints.
 
-**Member4 local feature implementation is complete for the accepted scope. Full CriteriaF/production acceptance remains pending**, chiefly actual hosted WSS, outstanding formal browser cases and leader/team acceptance. The whole system is not yet compliant with the complete hospital brief.
+**Member4 accepted local corrections are implemented and verified.** [Latest retest](test-pack/runs/2026-12-06-acceptance-fixes/report.md):42Pass/15Partial/0Fail/6Blocked, with retained prior evidence disclosed. Full CriteriaF/production acceptance still requires hosted WSS, remaining formal checks and leader/team sign-off.
 
 ## Current decisions and assigned work
 

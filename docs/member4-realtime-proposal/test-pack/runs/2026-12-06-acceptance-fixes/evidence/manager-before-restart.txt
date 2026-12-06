@@ -1,0 +1,63 @@
+											84 document MediChannel | Lanka Care Hospital Value: http://localhost:3000/manager ID: RootWebArea
+												106 group
+													85 group (header)
+														86 hyperlink (link) Lanka Care · MediChannel Value: http://localhost:3000/
+														87 group (navigation) Main navigation
+															88 hyperlink (link) Doctors Value: http://localhost:3000/doctors
+															128 hyperlink (link) Manager Desk Value: http://localhost:3000/manager
+															129 text Nimali Fernando
+															130 button Notifications, 0 unread
+															131 button Log out
+													98 group
+														103 group ID: devtools-indicator
+															104 button Open Next.js Dev Tools ID: next-logo
+																105 image (graphic)
+													102 text (alert)
+													107 group (main)
+														108 text LANKA CARE · OPERATIONS
+														109 text (heading) Manager desk
+														110 text Follow clinic progress, waiting queues and appointment availability in one place.
+														111 group (region) Live session monitor
+															112 text OPERATIONS · ASIA/COLOMBO
+															113 text (heading) Live session monitor
+															114 status bar (status)
+																115 text Live updates connected
+															116 text Session date
+															117 text field (date picker) (settable, string) Session date Value: 2026-12-10
+																118 spinner (spin button) (settable, float) Month Session date Description: mm Value: 12
+																119 text /
+																120 spinner (spin button) (settable, float) Day Session date Description: dd Value: 10
+																121 text /
+																122 spinner (spin button) (settable, float) Year Session date Description: yyyy Value: 2026
+																123 button Show date picker Session date Description: Show date picker Session date ID: picker
+															124 button Refresh
+															151 list Operations summary
+																152 list item (term) Clinics in progress
+																	153 text Clinics in progress
+																154 text 1
+																155 list item (term) Ready / waiting
+																	156 text Ready / waiting
+																157 text 1
+																158 list item (term) Numbers available
+																	159 text Numbers available
+																160 text 0
+																161 list item (term) Delayed clinics
+																	162 text Delayed clinics
+																163 text 0
+															164 table
+																165 data item (row)
+																	166 data item (column header) DOCTOR / SESSION
+																	167 data item (column header) NOW SERVING
+																	168 data item (column header) READY / WAITING
+																	169 data item (column header) NUMBERS LEFT
+																	170 data item (column header) STATUS
+																171 data item (row)
+																	172 data item (item) Dr. Asanka Senanayake Paediatrics · 10:00 AM ONLINE · Online
+																	173 data item (item) #3
+																	174 data item (item) 1 Description: Physical sessions count arrived patients; online sessions count booked patients
+																	175 data item (item) 0
+																	176 data item (item) IN PROGRESS
+															177 group (region) Updates observed in this view
+																178 text (heading) Updates in this view
+																179 text Changes observed while this date is open. This is not a saved audit history.
+																180 text No new changes observed yet.

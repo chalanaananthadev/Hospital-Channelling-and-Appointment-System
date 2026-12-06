@@ -1,0 +1,231 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Doctor Portal":
+      - /url: /doctor
+    - generic: Dr. Asanka Senanayake
+    - button "Notifications, 0 unread":
+    - button "Log out"
+- button "Open Next.js Dev Tools":
+- alert
+- main:
+  - status: Live updates connected
+  - generic: Lanka Care Hospital · Consultant Clinical Cockpit
+  - heading "Doctor Workspace & Live Queue" [level=1]
+  - paragraph: Manage your clinic queue and keep clinical notes alongside private consultation messages.
+  - generic: Asia/Colombo
+  - generic: ·
+  - generic: Sun, Dec 06, 10:04 AM
+  - heading "My Channelling Sessions" [level=2]
+  - paragraph: Only sessions assigned to your consultant profile are shown (server-enforced ownership).
+  - textbox [disabled]: 2026-12-06
+  - button "Today"
+  - button "Showing All Dates"
+  - button "Refresh"
+  - button "CANCELLED ONLINE 2026-12-10 · 10:00 AM – 11:00 AM Online Consultation Room · 2 retained bookings · Capacity 4 LKR 114.00":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-10 · 10:00 AM – 11:00 AM
+    - generic: Online Consultation Room · 2 retained bookings · Capacity 4
+    - generic: LKR 114.00
+  - button "CANCELLED ONLINE 2026-12-09 · 10:00 AM – 11:00 AM Online Consultation Room · 2 retained bookings · Capacity 4 LKR 111.00 · Delayed +9m":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-09 · 10:00 AM – 11:00 AM
+    - generic: Online Consultation Room · 2 retained bookings · Capacity 4
+    - generic: LKR 111.00 · Delayed +9m
+  - button "CANCELLED ONLINE 2026-12-09 · 12:00 PM – 12:45 PM Online Consultation Room · 0 retained bookings · Capacity 2 LKR 112.00":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-09 · 12:00 PM – 12:45 PM
+    - generic: Online Consultation Room · 0 retained bookings · Capacity 2
+    - generic: LKR 112.00
+  - button "CANCELLED ONLINE 2026-12-09 · 2:00 PM – 2:30 PM Online Consultation Room · 0 retained bookings · Capacity 1 LKR 113.00":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-09 · 2:00 PM – 2:30 PM
+    - generic: Online Consultation Room · 0 retained bookings · Capacity 1
+    - generic: LKR 113.00
+  - button "COMPLETED ONLINE 2026-12-08 · 10:00 AM – 11:00 AM Online Consultation Room · 3 retained bookings · Capacity 4 LKR 109.00":
+    - generic: COMPLETED
+    - generic: ONLINE
+    - generic: 2026-12-08 · 10:00 AM – 11:00 AM
+    - generic: Online Consultation Room · 3 retained bookings · Capacity 4
+    - generic: LKR 109.00
+  - button "COMPLETED ONLINE 2026-12-07 · 10:00 AM – 11:00 AM Online Consultation Room · 3 retained bookings · Capacity 4 LKR 104.00":
+    - generic: COMPLETED
+    - generic: ONLINE
+    - generic: 2026-12-07 · 10:00 AM – 11:00 AM
+    - generic: Online Consultation Room · 3 retained bookings · Capacity 4
+    - generic: LKR 104.00
+  - button "CANCELLED ONLINE 2026-12-07 · 12:00 PM – 12:30 PM Online Consultation Room · 0 retained bookings · Capacity 1 LKR 105.00":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-07 · 12:00 PM – 12:30 PM
+    - generic: Online Consultation Room · 0 retained bookings · Capacity 1
+    - generic: LKR 105.00
+  - button "CANCELLED ONLINE 2026-12-07 · 2:00 PM – 2:30 PM Online Consultation Room · 0 retained bookings · Capacity 2 LKR 107.00 · Delayed +7m":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-07 · 2:00 PM – 2:30 PM
+    - generic: Online Consultation Room · 0 retained bookings · Capacity 2
+    - generic: LKR 107.00 · Delayed +7m
+  - button "COMPLETED ONLINE 2026-12-07 · 4:00 PM – 4:30 PM Online Consultation Room · 1 retained bookings · Capacity 1 LKR 108.00":
+    - generic: COMPLETED
+    - generic: ONLINE
+    - generic: 2026-12-07 · 4:00 PM – 4:30 PM
+    - generic: Online Consultation Room · 1 retained bookings · Capacity 1
+    - generic: LKR 108.00
+  - button "OPEN ONLINE 2026-12-05 · 9:00 AM – 12:00 PM Online Consultation Room · 2 retained bookings · Capacity 10 LKR 3,200.00":
+    - generic: OPEN
+    - generic: ONLINE
+    - generic: 2026-12-05 · 9:00 AM – 12:00 PM
+    - generic: Online Consultation Room · 2 retained bookings · Capacity 10
+    - generic: LKR 3,200.00
+  - button "CANCELLED ONLINE 2026-12-05 · 8:00 PM – 9:00 PM Online Consultation Room · 2 retained bookings · Capacity 4 LKR 100.00 · Delayed +12m":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-05 · 8:00 PM – 9:00 PM
+    - generic: Online Consultation Room · 2 retained bookings · Capacity 4
+    - generic: LKR 100.00 · Delayed +12m
+  - button "CANCELLED ONLINE 2026-12-05 · 10:00 PM – 10:30 PM Online Consultation Room · 0 retained bookings · Capacity 2 LKR 101.00":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-05 · 10:00 PM – 10:30 PM
+    - generic: Online Consultation Room · 0 retained bookings · Capacity 2
+    - generic: LKR 101.00
+  - button "CANCELLED ONLINE 2026-12-05 · 10:40 PM – 11:00 PM Online Consultation Room · 2 retained bookings · Capacity 3 LKR 103.00 · Delayed +15m":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-05 · 10:40 PM – 11:00 PM
+    - generic: Online Consultation Room · 2 retained bookings · Capacity 3
+    - generic: LKR 103.00 · Delayed +15m
+  - button "CANCELLED ONLINE 2026-12-05 · 11:00 PM – 11:30 PM Online Consultation Room · 1 retained bookings · Capacity 2 LKR 102.00":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-05 · 11:00 PM – 11:30 PM
+    - generic: Online Consultation Room · 1 retained bookings · Capacity 2
+    - generic: LKR 102.00
+  - button "IN PROGRESS ONLINE 2026-12-04 · 9:00 AM – 12:00 PM Online Consultation Room · 1 retained bookings · Capacity 10 LKR 3,200.00":
+    - generic: IN PROGRESS
+    - generic: ONLINE
+    - generic: 2026-12-04 · 9:00 AM – 12:00 PM
+    - generic: Online Consultation Room · 1 retained bookings · Capacity 10
+    - generic: LKR 3,200.00
+  - button "COMPLETED ONLINE 2026-12-04 · 10:00 PM – 10:30 PM Online Consultation Room · 1 retained bookings · Capacity 3 LKR 100.00":
+    - generic: COMPLETED
+    - generic: ONLINE
+    - generic: 2026-12-04 · 10:00 PM – 10:30 PM
+    - generic: Online Consultation Room · 1 retained bookings · Capacity 3
+    - generic: LKR 100.00
+  - button "CANCELLED ONLINE 2026-12-04 · 10:30 PM – 11:30 PM Online Consultation Room · 0 retained bookings · Capacity 6 LKR 100.00 · Delayed +15m":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-04 · 10:30 PM – 11:30 PM
+    - generic: Online Consultation Room · 0 retained bookings · Capacity 6
+    - generic: LKR 100.00 · Delayed +15m
+  - button "CANCELLED ONLINE 2026-12-04 · 11:30 PM – 11:59 PM Online Consultation Room · 2 retained bookings · Capacity 3 LKR 100.00":
+    - generic: CANCELLED
+    - generic: ONLINE
+    - generic: 2026-12-04 · 11:30 PM – 11:59 PM
+    - generic: Online Consultation Room · 2 retained bookings · Capacity 3
+    - generic: LKR 100.00
+  - region "Session queue statistics":
+    - generic: Active Bookings
+    - generic: "0"
+    - generic: "Max capacity: 4"
+    - generic: Booked & Ready
+    - generic: "0"
+    - generic: Ready for online call
+    - generic: Completed
+    - generic: "1"
+    - generic: Consultations finished
+    - generic: No-Show
+    - generic: "1"
+    - generic: Missed appointments
+  - generic: Now Serving
+  - generic: —
+  - generic: "Session status: CANCELLED"
+  - heading "Patient Queue Call List" [level=2]
+  - paragraph: "BR-08: Online patients move directly from BOOKED to IN CONSULTATION."
+  - button "Reload Queue"
+  - table:
+    - rowgroup:
+      - row "# Patient & Payment Est. Time Status Actions":
+        - columnheader "#"
+        - columnheader "Patient & Payment"
+        - columnheader "Est. Time"
+        - columnheader "Status"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "#1 Amaya Silva MC-954CB1E5C6A04476A · PENDING 10:00 AM COMPLETED View Notes":
+        - cell "#1":
+          - generic: "#1"
+        - cell "Amaya Silva MC-954CB1E5C6A04476A · PENDING":
+          - generic: Amaya Silva
+          - generic: MC-954CB1E5C6A04476A · PENDING
+        - cell "10:00 AM":
+          - generic: 10:00 AM
+        - cell "COMPLETED":
+          - generic: COMPLETED
+        - cell "View Notes":
+          - button "View Notes" [active]
+      - row "#2 Kamal Gunaratne MC-71736CB0339D40DEA · PENDING 10:10 AM NO SHOW View Notes":
+        - cell "#2":
+          - generic: "#2"
+        - cell "Kamal Gunaratne MC-71736CB0339D40DEA · PENDING":
+          - generic: Kamal Gunaratne
+          - generic: MC-71736CB0339D40DEA · PENDING
+        - cell "10:10 AM":
+          - generic: 10:10 AM
+        - cell "NO SHOW":
+          - generic: NO SHOW
+        - cell "View Notes":
+          - button "View Notes"
+      - row "#3 Dilani Jayawardena MC-03CF0AC1E1854CE6B · PENDING 10:20 AM CANCELLED View Notes":
+        - cell "#3":
+          - generic: "#3"
+        - cell "Dilani Jayawardena MC-03CF0AC1E1854CE6B · PENDING":
+          - generic: Dilani Jayawardena
+          - generic: MC-03CF0AC1E1854CE6B · PENDING
+        - cell "10:20 AM":
+          - generic: 10:20 AM
+        - cell "CANCELLED":
+          - generic: CANCELLED
+        - cell "View Notes":
+          - button "View Notes"
+      - row "#4 Saman Kumara MC-1CD8EA1AF53E42D3B · PENDING 10:30 AM CANCELLED":
+        - cell "#4":
+          - generic: "#4"
+        - cell "Saman Kumara MC-1CD8EA1AF53E42D3B · PENDING":
+          - generic: Saman Kumara
+          - generic: MC-1CD8EA1AF53E42D3B · PENDING
+        - cell "10:30 AM":
+          - generic: 10:30 AM
+        - cell "CANCELLED":
+          - generic: CANCELLED
+        - cell
+  - generic "Consultation workspace views":
+    - button "Clinical Notes" [pressed]
+    - button "Chat":
+      - text: Chat
+  - 'heading "Clinical Consultation · #1" [level=2]'
+  - paragraph: Amaya Silva · Ref MC-954CB1E5C6A04476A
+  - generic: AES-256 Encrypted · Doctor & Patient Only
+  - generic: Locked Read-Only (BR-09)
+  - generic: Dr. Asanka Senanayake (SLMC-52104)
+  - generic: Paediatrics · MBBS (Ruhuna), DCH, MD (Paediatrics)
+  - generic: 2026-12-10 · 10:00 AM
+  - generic: Online Consultation
+  - strong: "Patient Reason for Visit:"
+  - text: Synthetic accepted-fixes verification
+  - generic: Diagnosis Summary
+  - generic: —
+  - generic: Medical Advice
+  - generic: No additional advice recorded
+  - generic: Prescription (Rx)
+  - generic: No medication prescribed
+  - button "Print Summary / Prescription"

@@ -1,0 +1,61 @@
+[
+  {
+    "page": "dashboard",
+    "scrollWidth": 375,
+    "width": 390
+  },
+  {
+    "page": "search",
+    "scrollWidth": 375,
+    "width": 390
+  },
+  {
+    "page": "search",
+    "scrollWidth": 1100,
+    "width": 1100
+  },
+  {
+    "page": "dashboard",
+    "scrollWidth": 1085,
+    "width": 1100
+  },
+  {
+    "page": "appointments",
+    "scrollWidth": 1085,
+    "width": 1100
+  },
+  {
+    "page": "doctor",
+    "scrollWidth": 1085,
+    "width": 1100
+  },
+  {
+    "page": "doctor",
+    "scrollWidth": 375,
+    "tables": [
+      {
+        "parentOverflow": "auto",
+        "parentWidth": 316,
+        "width": 560
+      }
+    ],
+    "width": 390
+  },
+  {
+    "page": "manager",
+    "scrollWidth": 375,
+    "tables": [
+      {
+        "parentOverflow": "auto",
+        "parentWidth": 302,
+        "width": 620
+      }
+    ],
+    "width": 390
+  },
+  {
+    "page": "manager",
+    "scrollWidth": 1100,
+    "width": 1100
+  }
+]

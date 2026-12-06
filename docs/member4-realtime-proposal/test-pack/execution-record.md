@@ -1,5 +1,9 @@
 # Member 4 execution record
 
+Latest actual [6 December accepted-fix retest](runs/2026-12-06-acceptance-fixes/report.md) resolves the three recorded failures; [cumulative results](runs/2026-12-06-acceptance-fixes/case-results.md) disclose retained/partial/blocked evidence.
+
+Latest actual [5–6 December browser follow-up](runs/2026-12-05-browser-acceptance/report.md) and [cumulative63-case results](runs/2026-12-05-browser-acceptance/case-results.md) disclose new failures and retained prior evidence. This blank template is not an executed pass record.
+
 Tester: ___ · Date/time (Asia/Colombo): ___ · Branch/commit/dirty state: ___
 Frontend/backend URLs/versions: ___ · Browser profiles: ___ · Fixture IDs: ___
 
