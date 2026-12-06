@@ -47,8 +47,7 @@ public class AuthService {
             JwtService jwtService,
             AuditService auditService,
             @Value("${medichannel.lockout.max-attempts}") int maxAttempts,
-            @Value("${medichannel.lockout.duration-minutes}") long lockMinutes
-    ) {
+            @Value("${medichannel.lockout.duration-minutes}") long lockMinutes) {
         this.userAccountRepository = userAccountRepository;
         this.patientRepository = patientRepository;
         this.passwordEncoder = passwordEncoder;
@@ -138,8 +137,7 @@ public class AuthService {
                 user.getRole(),
                 user.getFullName(),
                 user.getEmail(),
-                user.isMustChangePassword()
-        );
+                user.isMustChangePassword());
     }
 
     @Transactional
@@ -169,8 +167,7 @@ public class AuthService {
                 user.getId(),
                 user.getRole(),
                 user.getFullName(),
-                user.isMustChangePassword()
-        );
+                user.isMustChangePassword());
     }
 
     private ApiException invalidLogin() {

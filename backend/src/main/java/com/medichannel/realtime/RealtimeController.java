@@ -45,7 +45,7 @@ public class RealtimeController {
     public ResponseEntity<?> snapshot(@PathVariable UUID sessionId) { return noStore(realtime.snapshot(sessionId)); }
 
     @GetMapping("/api/manager/realtime/sessions")
-    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> monitor(@RequestParam(required = false) LocalDate date) {
         return noStore(realtime.monitor(date == null ? LocalDate.now(ZoneId.of("Asia/Colombo")) : date));
     }

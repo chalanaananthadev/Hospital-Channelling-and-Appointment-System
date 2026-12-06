@@ -1,0 +1,95 @@
+commit a29cc74a83c97b7b8e03ea730cdec0ceb3d13488
+Author: asthraksha <146541057+asthraksha@users.noreply.github.com>
+Date:   Sat Dec 5 17:32:55 2026 +0530
+
+    feat(portals): align doctor workspace and manager overview
+    
+    - Apply scoped doctor workspace styling.
+    - Connect the local Chat new-message badge.
+    - Preserve the mounted clinical editor and unsaved notes.
+    - Update the manager overview without moving reception actions.
+    
+    Validation: doctor badge, draft preservation and completion checks passed;
+    manager summary and observed-change view checked in the browser.
+
+diff --git a/frontend/src/app/manager/page.tsx b/frontend/src/app/manager/page.tsx
+index 8f0cbb8..b0bd750 100644
+--- a/frontend/src/app/manager/page.tsx
++++ b/frontend/src/app/manager/page.tsx
+@@ -1,11 +1,13 @@
+ import { OperationalQueueMonitor } from "@/components/realtime";
++import styles from "@/components/realtime/proposal-ui.module.css";
+ 
+ export default function ManagerHome() {
+   return (
+-    <main>
+-      <section className="card">
++    <main className={styles.page}>
++      <section className={styles.hero}>
++        <span className={styles.eyebrow}>LANKA CARE · OPERATIONS</span>
+         <h1>Manager desk</h1>
+-        <p className="muted">Member 5 will add reception, notices and reports. Clinical notes stay blocked.</p>
++        <p>Follow clinic progress, waiting queues and appointment availability in one place.</p>
+       </section>
+       {/* Member 4 integration: reusable panel; Member 5 can embed it in a reception layout. */}
+       <OperationalQueueMonitor />
+
+commit 0f96dea0b39cd9f867f753c80435c84936276a50
+Author: asthraksha <146541057+asthraksha@users.noreply.github.com>
+Date:   Fri Dec 4 18:26:08 2026 +0530
+
+    feat(ui): connect patient doctor and manager screens to live updates
+    
+    - Connect appointment cards and dashboard summaries to live session data.
+    - Refresh doctor-search availability using submitted filters.
+    - Update doctor queues in the background without switching the editor.
+    - Preserve booking input and unsaved clinical notes during refresh.
+    - Embed the reusable monitor beside the Member 5 manager placeholder.
+    - Show connection, synchronization and stale-data states.
+    
+    Validation: scoped frontend TypeScript checks passed. The complete Block 6
+    implementation also passed live patient/manager updates, unsaved-input
+    preservation checks and the user-run production build.
+
+diff --git a/frontend/src/app/manager/page.tsx b/frontend/src/app/manager/page.tsx
+index 6814ed2..8f0cbb8 100644
+--- a/frontend/src/app/manager/page.tsx
++++ b/frontend/src/app/manager/page.tsx
+@@ -1,3 +1,5 @@
++import { OperationalQueueMonitor } from "@/components/realtime";
++
+ export default function ManagerHome() {
+   return (
+     <main>
+@@ -5,6 +7,8 @@ export default function ManagerHome() {
+         <h1>Manager desk</h1>
+         <p className="muted">Member 5 will add reception, notices and reports. Clinical notes stay blocked.</p>
+       </section>
++      {/* Member 4 integration: reusable panel; Member 5 can embed it in a reception layout. */}
++      <OperationalQueueMonitor />
+     </main>
+   );
+ }
+
+commit 662176a3910442e3c023e538e6b00e98b62828dd
+Author: Chalana Anantha <chalanaanantha.dev@gmail.com>
+Date:   Thu Nov 12 00:47:56 2026 +0530
+
+    chore: initial monorepo architecture, security baseline, and db schema
+
+diff --git a/frontend/src/app/manager/page.tsx b/frontend/src/app/manager/page.tsx
+new file mode 100644
+index 0000000..6814ed2
+--- /dev/null
++++ b/frontend/src/app/manager/page.tsx
+@@ -0,0 +1,10 @@
++export default function ManagerHome() {
++  return (
++    <main>
++      <section className="card">
++        <h1>Manager desk</h1>
++        <p className="muted">Member 5 will add reception, notices and reports. Clinical notes stay blocked.</p>
++      </section>
++    </main>
++  );
++}

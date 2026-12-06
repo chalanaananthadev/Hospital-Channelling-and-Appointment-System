@@ -46,6 +46,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -149,15 +150,11 @@ public class DataSeeder implements ApplicationRunner {
     }
 
     private void seedRichDemoDataset(UserAccount admin) {
-        // Idempotency: skip if already seeded
-        if (appointmentRepository.count() > 0) {
-            return;
-        }
-
-        // 1. Manager (mustChangePassword = true for testing change-password flow)
+        // 1. Managers (manager@lankacare.lk requires password change; manager.kasun is ready immediately)
         ensureUser("manager@lankacare.lk", "Nimali Fernando", seedPassword, Role.MANAGER, true);
+        ensureUser("manager.kasun@lankacare.lk", "Kasun Wijesinghe", seedPassword, Role.MANAGER, false);
 
-        // 2. Three Doctors in distinct specialisations
+        // 2. Four Doctors in distinct specialisations
         UserAccount doc1User = ensureUser("doctor.kavindu@lankacare.lk", "Dr. Kavindu Perera", seedPassword, Role.DOCTOR, false);
         Doctor doctor1 = ensureDoctor(
                 doc1User,
@@ -188,6 +185,16 @@ public class DataSeeder implements ApplicationRunner {
                 "Consultant paediatrician with 12+ years experience in child healthcare."
         );
 
+        UserAccount doc4User = ensureUser("doctor.nuwan@lankacare.lk", "Dr. Nuwan Fernando", seedPassword, Role.DOCTOR, false);
+        Doctor doctor4 = ensureDoctor(
+                doc4User,
+                "Neurology",
+                "SLMC-61205",
+                "MBBS (Colombo), MD (Neurology)",
+                new BigDecimal("4000.00"),
+                "Consultant neurologist specialising in headache, stroke, and nerve disorders."
+        );
+
         // 3. Four Patients (diverse NIC formats: new 12-digit and old 9-digit + V/X)
         UserAccount p1User = ensureUser("patient.amaya@lankacare.lk", "Amaya Silva", seedPassword, Role.CUSTOMER, false);
         Patient patient1 = ensurePatient(p1User, "199512345678", "1995-12-03", Gender.FEMALE, "0771234567", "12 Flower Road, Colombo 07");
@@ -204,9 +211,23 @@ public class DataSeeder implements ApplicationRunner {
         // 4. Rooms
         Room room101 = roomRepository.findByName("Room 101").orElse(null);
         Room room102 = roomRepository.findByName("Room 102").orElse(null);
+        Room room201 = roomRepository.findByName("Room 201").orElse(null);
 
-        // 5. Sessions: Today Morning, Today Evening, Tomorrow Morning, Next Week Cancelled
         LocalDate today = LocalDate.now();
+
+        // Ensure open demo sessions & notices exist idempotently
+        ensureOpenDemoSession(doctor3, null, today, LocalTime.of(18, 30), LocalTime.of(20, 30),
+                SessionType.ONLINE, 10, 12);
+        ensureOpenDemoSession(doctor4, room201, today.plusDays(1), LocalTime.of(9, 0), LocalTime.of(12, 0),
+                SessionType.PHYSICAL, 12, 15);
+        seedNotice(admin);
+
+        // Idempotency for sample appointment/clinical history
+        if (appointmentRepository.count() > 0) {
+            return;
+        }
+
+        // 5. Core Sessions: Today Morning, Today Evening, Tomorrow Morning, Next Week Cancelled
 
         ChannelSession session1 = new ChannelSession();
         session1.setDoctor(doctor1);
@@ -478,21 +499,22 @@ public class DataSeeder implements ApplicationRunner {
     }
 
     private void seedRooms() {
-        if (roomRepository.count() > 0) {
-            return;
-        }
         Map<String, String> rooms = Map.of(
                 "Room 101", "Block A, Ground Floor",
                 "Room 102", "Block A, Ground Floor",
                 "Room 201", "Block B, First Floor",
                 "Room 202", "Block B, First Floor",
-                "Paediatric Clinic", "Block C, Ground Floor"
+                "Room 203", "Block B, First Floor",
+                "Paediatric Clinic", "Block C, Ground Floor",
+                "Neurology Suite", "Block A, Second Floor"
         );
         rooms.forEach((name, location) -> {
-            Room room = new Room();
-            room.setName(name);
-            room.setLocation(location);
-            roomRepository.save(room);
+            if (roomRepository.findByName(name).isEmpty()) {
+                Room room = new Room();
+                room.setName(name);
+                room.setLocation(location);
+                roomRepository.save(room);
+            }
         });
     }
 
@@ -553,13 +575,59 @@ public class DataSeeder implements ApplicationRunner {
                 });
     }
 
-    private void seedNotice(UserAccount admin) {
-        if (!noticeRepository.findByPublishedTrueOrderByPublishedAtDesc().isEmpty()) {
+    private void ensureOpenDemoSession(
+            Doctor doctor,
+            Room room,
+            LocalDate date,
+            LocalTime startTime,
+            LocalTime endTime,
+            SessionType type,
+            int maxPatients,
+            int minutesPerPatient
+    ) {
+        if (channelSessionRepository.countDoctorOverlaps(doctor.getId(), date, startTime, endTime, null) > 0) {
             return;
         }
+        if (room != null && channelSessionRepository.countRoomOverlaps(room.getId(), date, startTime, endTime, null) > 0) {
+            return;
+        }
+        ChannelSession session = new ChannelSession();
+        session.setDoctor(doctor);
+        session.setRoom(room);
+        session.setSessionDate(date);
+        session.setStartTime(startTime);
+        session.setEndTime(endTime);
+        session.setSessionType(type);
+        session.setMaxPatients(maxPatients);
+        session.setMinutesPerPatient(minutesPerPatient);
+        session.setFee(doctor.getConsultationFee());
+        session.setStatus(SessionStatus.OPEN);
+        channelSessionRepository.save(session);
+    }
+
+    private void seedNotice(UserAccount admin) {
+        List<String> existingTitles = noticeRepository.findByPublishedTrueOrderByPublishedAtDesc()
+                .stream()
+                .map(Notice::getTitle)
+                .toList();
+        if (!existingTitles.contains("Channelling desk hours")) {
+            createPublishedNotice(admin, "Channelling desk hours",
+                    "The channelling centre is open 7:00-20:00 daily. Please arrive 15 minutes before your number.");
+        }
+        if (!existingTitles.contains("Online telehealth consultations")) {
+            createPublishedNotice(admin, "Online telehealth consultations",
+                    "Patients with PAID online appointments can join live doctor chat directly from My Appointments once the session starts.");
+        }
+        if (!existingTitles.contains("Neurology & Cardiology clinics open")) {
+            createPublishedNotice(admin, "Neurology & Cardiology clinics open",
+                    "Dr. Nuwan Fernando (Neurology) and Dr. Kavindu Perera (Cardiology) sessions are open for advance online booking.");
+        }
+    }
+
+    private void createPublishedNotice(UserAccount admin, String title, String body) {
         Notice notice = new Notice();
-        notice.setTitle("Channelling desk hours");
-        notice.setBody("The channelling centre is open 7:00–20:00 daily. Please arrive 15 minutes before your number.");
+        notice.setTitle(title);
+        notice.setBody(body);
         notice.setPublished(true);
         notice.setPublishedAt(Instant.now());
         notice.setCreatedBy(admin);
