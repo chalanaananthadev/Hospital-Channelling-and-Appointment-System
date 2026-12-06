@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "owned completed",
+    "openChats": 0
+  },
+  {
+    "kind": "foreign",
+    "openChats": 0
+  },
+  {
+    "kind": "malformed",
+    "openChats": 0
+  }
+]

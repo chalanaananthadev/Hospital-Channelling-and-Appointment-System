@@ -67,7 +67,8 @@ class DoctorWorkspaceServiceTest {
                 sessionRepository,
                 appointmentRepository,
                 consultationRepository,
-                eventPublisher
+                eventPublisher,
+                org.mockito.Mockito.mock(com.medichannel.realtime.ConsultationChatLock.class)
         );
     }
 

@@ -1,0 +1,31 @@
+.connection { display:inline-flex; align-items:center; gap:7px; font:500 .76rem/1.5 system-ui,sans-serif; }
+.healthy { color:#086956; } .stale { color:#805719; }
+.dot { width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.queue { margin:18px 0 12px; padding:18px; border:1px solid #d3e6e1; border-radius:16px; background:linear-gradient(125deg,#f0faf7,#f8fbff); font-family:system-ui,sans-serif; }
+.queueHeading,.queueNumbers,.monitorHeader,.controls { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.eyebrow { display:block; color:#55746f; font:700 .68rem/1.5 system-ui,sans-serif; letter-spacing:.1em; }
+.queueNumbers { margin-top:14px; align-items:baseline; }
+.queueNumbers strong { font-size:1.45rem; color:#135d53; letter-spacing:-.035em; }
+.queueNumbers span { color:#586d78; font-size:.86rem; } .queueNumbers b { color:#1c4554; font-size:1.1rem; }
+.queue p { margin:8px 0 0; font-size:.82rem; line-height:1.6; color:#5a6e75; }
+.queuePosition { margin-top:12px; padding-top:10px; border-top:1px solid #d3e6e1; color:#234f48; }
+.queuePosition b { font-size:.95rem; overflow-wrap:anywhere; }
+.queuePosition p { margin-top:4px; }
+.queue .delay,.delay { display:block; color:#8a5a15; font-size:.78rem; margin-top:5px; }
+.refresh { border:0; padding:5px 0; background:transparent; color:#086956; font:600 .8rem system-ui,sans-serif; text-decoration:underline; cursor:pointer; }
+.monitor { margin-top:24px; padding:24px; background:#fff; border:1px solid #dce7ed; border-radius:20px; box-shadow:0 12px 36px #193d5010; font-family:system-ui,sans-serif; }
+.monitor h2 { margin:5px 0 8px; font-size:1.5rem; color:#163d4a; letter-spacing:-.04em; }
+.monitor p { line-height:1.6; color:#5a6e75; } .monitor .error { color:#b42318; }
+.controls { justify-content:flex-end; } .controls label { font-size:.75rem; color:#5a6e75; margin:0; }
+.controls input { margin-top:4px; padding:8px 10px; border-radius:8px; border:1px solid #dce7ed; }
+.controls button { padding:10px 15px; border:1px solid #bfd9d4; border-radius:9px; background:#edf7f4; color:#135d53; cursor:pointer; }
+.controls button:disabled { opacity:.6; cursor:wait; }
+.tableWrap { margin-top:22px; overflow-x:auto; } .table { width:100%; border-collapse:collapse; text-align:left; font-size:.87rem; }
+.table th { background:#f4f8fa; padding:12px; color:#5a6e75; font-size:.71rem; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
+.table td { padding:16px 12px; border-bottom:1px solid #edf1f4; vertical-align:middle; }
+.table td:first-child span { display:block; color:#6b7e85; font-size:.75rem; margin-top:4px; }
+.serving { color:#086956; font-size:1.6rem; } .sessionStatus { font-size:.7rem; font-weight:600; color:#435d66; }
+@media(max-width:600px) { .monitor { padding:16px; } .queueNumbers strong { font-size:1.25rem; } }
+.queue[data-state=COMPLETED]{background:#eff9f2;border-color:#cce5d4}.queue[data-state=CANCELLED],.queue[data-state=NO_SHOW]{background:#f5f6f7;border-color:#dce3e6}.queue[data-state=CANCELLED] strong,.queue[data-state=NO_SHOW] strong{color:#5f707b}
+.monitorStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.monitorStats>div{border:1px solid #d9e8e0;border-radius:14px;background:#f5faf7;padding:18px;position:relative;min-width:0}.monitorStats svg{color:#629482;margin-bottom:10px}.monitorStats dt{font-size:.72rem;color:#647e7e;line-height:1.5}.monitorStats dd{font-size:1.8rem;font-weight:750;color:#176b57;margin:8px 0 0}.activity{margin-top:25px;padding-top:22px;border-top:1px solid #e2ece7}.activity h3{font-size:1rem;margin:0}.activity p{font-size:.75rem;color:#6a8085}.activity ul{list-style:none;padding:0;margin:0}.activity li{display:flex;justify-content:space-between;align-items:start;gap:15px;padding:13px 0;border-bottom:1px solid #edf2ef;font-size:.78rem;color:#375e65}.activity time{white-space:nowrap;font-size:.68rem;color:#6d858a}.monitor{min-width:0}.tableWrap{max-width:100%}.table{min-width:620px}
+@media(max-width:700px){.monitorStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.monitorStats>div{padding:14px}.activity li{flex-wrap:wrap}}

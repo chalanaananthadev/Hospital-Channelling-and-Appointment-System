@@ -1,0 +1,194 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Patient Dashboard":
+      - /url: /patient
+    - generic: Amaya Silva
+    - button "Notifications, 2 unread" [expanded]:
+      - generic: "2"
+    - button "Log out"
+- button "Open Next.js Dev Tools":
+- alert
+- main:
+  - generic: LANKA CARE · PATIENT DASHBOARD
+  - heading "Welcome to MediChannel" [level=1]
+  - status: Live updates connected
+  - paragraph: Manage your appointments and healthcare records from one place.
+  - region "Appointment statistics":
+    - article:
+      - heading "Total Appointments" [level=3]:
+        - text: Total Appointments
+      - strong: "11"
+      - paragraph: All your appointments
+    - article:
+      - heading "My Appointments" [level=3]:
+        - text: My Appointments
+      - strong: "2"
+      - paragraph: Your active appointments
+    - article:
+      - heading "Completed Visits" [level=3]:
+        - text: Completed Visits
+      - strong: "7"
+      - paragraph: Your completed consultations
+    - article:
+      - heading "Cancelled Appointments" [level=3]:
+        - text: Cancelled Appointments
+      - strong: "2"
+      - paragraph: Your cancelled appointments
+  - region "Active consultations":
+    - generic: YOUR CONSULTATION
+    - heading "Active consultations" [level=2]
+    - generic: "0"
+    - paragraph: No active online consultation. Your shortcut appears when the doctor calls you.
+    - paragraph: Private text chat · access is confirmed when you open the appointment.
+  - region "Recent alerts":
+    - generic: APPOINTMENT UPDATES
+    - heading "Recent alerts" [level=2]
+    - button "View all notifications"
+    - list:
+      - strong: Your session time has changed
+      - generic: Read
+      - paragraph: The session delay is now 15 minutes. Check your updated appointment time.
+      - time: Dec 05, 04:51 PM · Asia/Colombo
+      - link "View appointment →":
+        - /url: /patient/appointments#appointment-c2a79efd-10ba-4607-949f-2b544a975d8f
+      - strong: Your online consultation has started
+      - generic: Read
+      - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+      - time: Dec 05, 11:44 AM · Asia/Colombo
+      - link "View appointment →":
+        - /url: /patient/appointments#appointment-c2a79efd-10ba-4607-949f-2b544a975d8f
+      - strong: Your number has been called
+      - generic: Read
+      - paragraph: Please attend your consultation now. Check your appointment for details.
+      - time: Dec 05, 11:44 AM · Asia/Colombo
+      - link "View appointment →":
+        - /url: /patient/appointments#appointment-c2a79efd-10ba-4607-949f-2b544a975d8f
+  - heading "Quick Actions" [level=2]
+  - article:
+    - heading "Find a Doctor" [level=3]
+    - paragraph: Search doctors and view available sessions.
+    - link "Find Doctors →":
+      - /url: /doctors
+  - article:
+    - heading "My Appointments" [level=3]
+    - paragraph: View your appointments and booking details.
+    - link "View Appointments →":
+      - /url: /patient/appointments
+  - article:
+    - heading "Post-Visit Records" [level=3]
+    - paragraph: View consultation summaries and prescriptions.
+    - button "Coming Soon" [disabled]
+  - article:
+    - heading "Patient Portal" [level=2]
+    - paragraph: Welcome to your personal healthcare portal. You can search doctors, book appointments, and manage your healthcare appointments from one place.
+- dialog "Notifications":
+  - generic: YOUR UPDATES
+  - heading "Notifications" [level=2]
+  - paragraph: 2 unread
+  - button "Close notifications" [active]: ×
+  - list:
+    - strong:
+      - text: Your session time has changed
+    - paragraph: The session delay is now 15 minutes. Check your updated appointment time.
+    - time: 12/5/2026, 4:51:02 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-c2a79efd-10ba-4607-949f-2b544a975d8f
+    - strong:
+      - text: Your online consultation has started
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/5/2026, 11:44:10 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-c2a79efd-10ba-4607-949f-2b544a975d8f
+    - strong:
+      - text: Your number has been called
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/5/2026, 11:44:10 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-c2a79efd-10ba-4607-949f-2b544a975d8f
+    - strong:
+      - text: Your online consultation has started
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/5/2026, 11:09:11 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-7f6c3634-5fca-4c3a-9356-1db03c9a3146
+    - strong:
+      - text: Your number has been called
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/5/2026, 11:09:11 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-7f6c3634-5fca-4c3a-9356-1db03c9a3146
+    - strong:
+      - text: Your session time has changed
+    - paragraph: The session delay is now 12 minutes. Check your updated appointment time.
+    - time: 12/5/2026, 9:13:39 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-1859d4de-1eab-4c13-b5f4-9226334a17da
+    - strong:
+      - text: Your online consultation has started
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/5/2026, 9:10:27 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-1859d4de-1eab-4c13-b5f4-9226334a17da
+    - strong:
+      - text: Your number has been called
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/5/2026, 9:10:27 AM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-1859d4de-1eab-4c13-b5f4-9226334a17da
+    - strong:
+      - text: Your online consultation has started
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/4/2026, 9:01:58 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-9a183f44-871a-4b99-804d-9b896afac033
+    - strong:
+      - text: Your number has been called
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/4/2026, 9:01:58 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-9a183f44-871a-4b99-804d-9b896afac033
+    - strong:
+      - text: Your session was cancelled
+    - paragraph: Please check your appointments or contact the channelling desk.
+    - time: 12/4/2026, 8:09:56 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-d2f27c64-dcaf-48f7-9eb6-e5e60df78cef
+    - strong:
+      - text: Your session time has changed
+    - paragraph: The session delay is now 15 minutes. Check your updated appointment time.
+    - time: 12/4/2026, 8:09:44 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-d2f27c64-dcaf-48f7-9eb6-e5e60df78cef
+    - strong:
+      - text: Your online consultation has started
+    - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+    - time: 12/4/2026, 8:09:23 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-d2f27c64-dcaf-48f7-9eb6-e5e60df78cef
+    - strong:
+      - text: Your number has been called
+    - paragraph: Please attend your consultation now. Check your appointment for details.
+    - time: 12/4/2026, 8:09:23 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-d2f27c64-dcaf-48f7-9eb6-e5e60df78cef
+    - strong:
+      - text: Online Consultation Ready
+    - generic "Unread"
+    - paragraph: Your doctor has started the consultation session. Tap to join chat.
+    - time: 12/4/2026, 1:21:48 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-4565e618-5110-47af-92ab-db9e2e6868b3
+    - button "Mark as read"
+    - strong:
+      - text: Doctor Delay Notice
+    - generic "Unread"
+    - paragraph: Dr. Rohini Wickramasinghe's clinic is running approximately 10 minutes delayed.
+    - time: 12/4/2026, 1:21:48 PM
+    - link "View appointment":
+      - /url: /patient/appointments#appointment-7a1a49bb-303c-4360-9d67-754e7ee1daae
+    - button "Mark as read"
+  - paragraph: Showing your latest 50 notifications. Times shown in Asia/Colombo.

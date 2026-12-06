@@ -1,0 +1,128 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Patient Dashboard":
+      - /url: /patient
+    - generic: Saman Kumara
+    - button "Notifications, 5 unread":
+      - generic: "5"
+    - button "Log out"
+- button "Open Next.js Dev Tools":
+- alert
+- main:
+  - text: LANKA CARE · FIND YOUR DOCTOR
+  - heading "Find Your Doctor" [level=1]
+  - paragraph: Search for qualified doctors and find the right appointment for your healthcare needs.
+  - status: Live updates connected
+  - text: Doctor name
+  - textbox "Doctor name":
+    - /placeholder: Enter doctor name
+    - text: Dr. Asanka Senanayake
+  - text: Medical specialisation
+  - combobox "Medical specialisation":
+    - option "All specialisations" [selected]
+    - option "Cardiology"
+    - option "Dermatology"
+    - option "Endocrinology"
+    - option "ENT"
+    - option "General Medicine"
+    - option "Gynaecology"
+    - option "Neurology"
+    - option "Ophthalmology"
+    - option "Orthopaedics"
+    - option "Paediatrics"
+    - option "Psychiatry"
+    - option "Pulmonology"
+    - option "Radiology"
+    - option "Surgery"
+    - option "Urology"
+  - text: Appointment date
+  - textbox "Appointment date"
+  - text: Session type
+  - combobox "Session type":
+    - option "All session types"
+    - option "Physical"
+    - option "Online" [selected]
+  - button "Search Doctors"
+  - button "Clear Filters"
+  - heading "Available Doctors" [level=2]
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=3]
+    - paragraph: Paediatrics
+    - paragraph: MBBS (Ruhuna), DCH, MD (Paediatrics)
+    - paragraph: Consultant paediatrician with 12+ years experience in child healthcare.
+    - paragraph: LKR 3,200 / consultation
+    - button "Select Doctor"
+  - heading "Available Sessions" [level=2]
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=3]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: OPEN
+    - generic: ●
+    - text: ONLINE
+    - term: Date
+    - definition: 2026-12-05
+    - term: Time
+    - definition: 09:00:00 - 12:00:00
+    - term: Room
+    - definition: Online
+    - term: Fee
+    - definition: LKR 3,200
+    - generic: Remaining slots
+    - strong: "8"
+    - text: Reason for visit
+    - textbox "Reason for visit":
+      - /placeholder: Enter reason for your appointment
+    - button "Book Appointment"
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=3]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: OPEN
+    - generic: ●
+    - text: ONLINE
+    - term: Date
+    - definition: 2026-12-09
+    - term: Time
+    - definition: 12:00:00 - 12:45:00
+    - term: Room
+    - definition: Online
+    - term: Fee
+    - definition: LKR 112
+    - generic: Remaining slots
+    - strong: "1"
+    - status:
+      - heading "Appointment Booked Successfully!" [level=3]
+      - paragraph:
+        - text: "Booking Reference:"
+        - strong: MC-B4CBFB9188774D9C8
+      - paragraph: "Appointment Number: 1"
+      - paragraph: "Doctor: Dr. Asanka Senanayake"
+      - paragraph: "Date: 2026-12-09"
+      - paragraph: "Status: BOOKED"
+      - paragraph: "Payment: PENDING"
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=3]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: SCHEDULED
+    - generic: ●
+    - text: ONLINE
+    - term: Date
+    - definition: 2026-12-09
+    - term: Time
+    - definition: 14:00:00 - 14:30:00
+    - term: Room
+    - definition: Online
+    - term: Fee
+    - definition: LKR 113
+    - generic: Remaining slots
+    - strong: "1"
+    - text: Reason for visit
+    - textbox "Reason for visit":
+      - /placeholder: Enter reason for your appointment
+    - button "Book Appointment" [disabled]

@@ -2,11 +2,13 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { useRealtime } from "@/components/realtime/RealtimeProvider";
 
 export default function ChangePasswordPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [pending, setPending] = useState(false);
+  const { refreshSession } = useRealtime();
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,6 +43,8 @@ export default function ChangePasswordPage() {
       if (response.status === 204) {
         setSuccess(true);
         (event.target as HTMLFormElement).reset();
+        // Member 4 integration: a successful password change may unlock connection eligibility.
+        await refreshSession();
         return;
       }
 

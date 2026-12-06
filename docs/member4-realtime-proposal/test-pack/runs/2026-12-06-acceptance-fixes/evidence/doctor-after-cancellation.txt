@@ -1,0 +1,127 @@
+											396 document MediChannel | Lanka Care Hospital Value: http://localhost:3000/doctor ID: RootWebArea
+												420 group
+													397 group (header)
+														398 hyperlink (link) Lanka Care · MediChannel Value: http://localhost:3000/
+														399 group (navigation) Main navigation
+															400 hyperlink (link) Doctors Value: http://localhost:3000/doctors
+															421 hyperlink (link) Doctor Portal Value: http://localhost:3000/doctor
+															422 text Dr. Asanka Senanayake
+															423 button Notifications, 0 unread
+															424 button Log out
+													412 group
+														416 group ID: devtools-indicator
+															417 button Open Next.js Dev Tools ID: next-logo
+																418 image (graphic)
+													415 text (alert)
+													425 group (main)
+														426 status bar (status)
+															427 text Live updates connected
+														428 group (section header)
+															429 text LANKA CARE HOSPITAL · CONSULTANT CLINICAL COCKPIT
+															430 text (heading) Doctor Workspace & Live Queue
+															431 text Manage your clinic queue and keep clinical notes alongside private consultation messages.
+															432 text Asia/Colombo
+															433 text ·
+															434 text Sun, Dec 06, 09:57 AM
+														435 text (heading) My Channelling Sessions
+														436 text Only sessions assigned to your consultant profile are shown (server-enforced ownership).
+														437 text field (date picker) (settable, string) Value: 2026-12-10
+															438 spinner (spin button) (settable, float) Month Description: mm Value: 12
+															439 text /
+															440 spinner (spin button) (settable, float) Day Description: dd Value: 10
+															441 text /
+															442 spinner (spin button) (settable, float) Year Description: yyyy Value: 2026
+															443 button Show date picker Description: Show date picker ID: picker
+														444 button Today
+														445 button View All Dates
+														446 button Refresh
+														490 button CANCELLED ONLINE 2026-12-10 · 10:00 AM – 11:00 AM Online Consultation Room · 2 retained bookings · Capacity 4 LKR 114.00
+														491 group (region) Session queue statistics
+															492 text ACTIVE BOOKINGS
+															493 text 0
+															494 text Max capacity:
+															495 text 4
+															496 text BOOKED & READY
+															497 text 0
+															498 text Ready for online call
+															499 text COMPLETED
+															500 text 1
+															501 text Consultations finished
+															502 text NO-SHOW
+															503 text 1
+															504 text Missed appointments
+														505 text NOW SERVING
+														506 text —
+														507 text Session status: CANCELLED
+														510 text (heading) Patient Queue Call List
+														511 text BR-08: Online patients move directly from BOOKED to IN CONSULTATION.
+														512 button Reload Queue
+														513 table
+															514 data item (row)
+																515 data item (column header) #
+																516 data item (column header) PATIENT & PAYMENT
+																517 data item (column header) EST. TIME
+																518 data item (column header) STATUS
+																519 data item (column header) ACTIONS
+															520 data item (row)
+																521 data item (item) #1
+																522 data item (item) Amaya Silva MC-954CB1E5C6A04476A · PENDING
+																523 data item (item) 10:00 AM
+																524 data item (item) COMPLETED
+																525 data item (item) View Notes
+																	526 button View Notes
+															527 data item (row)
+																528 data item (item) #2
+																529 data item (item) Kamal Gunaratne MC-71736CB0339D40DEA · PENDING
+																530 data item (item) 10:10 AM
+																531 data item (item) NO SHOW
+																532 data item (item) View Notes
+																	533 button View Notes
+															534 data item (row)
+																535 data item (item) #3
+																536 data item (item) Dilani Jayawardena MC-03CF0AC1E1854CE6B · PENDING
+																537 data item (item) 10:20 AM
+																538 data item (item) CANCELLED
+																539 data item (item) View Notes
+																	589 button View Notes
+															543 data item (row)
+																544 data item (item) #4
+																545 data item (item) Saman Kumara MC-1CD8EA1AF53E42D3B · PENDING
+																546 data item (item) 10:30 AM
+																547 data item (item) CANCELLED
+																548 data item (item)
+														550 group Consultation workspace views
+															551 button (toggle button) Clinical Notes
+															552 button (toggle button) Chat
+														553 text (heading) Clinical Consultation · #3
+														554 text Dilani Jayawardena
+														555 text · Ref
+														556 text MC-03CF0AC1E1854CE6B
+														557 text AES-256 Encrypted · Doctor & Patient Only
+														561 text Dr. Asanka Senanayake
+														562 text (
+														563 text SLMC-52104
+														564 text )
+														565 text Paediatrics
+														566 text ·
+														567 text MBBS (Ruhuna), DCH, MD (Paediatrics)
+														568 text 2026-12-10
+														569 text ·
+														570 text 10:00 AM
+														571 text Online Consultation
+														572 text Patient Reason for Visit:
+														573 text
+														574 text Synthetic accepted-fixes verification
+														590 status bar (status)
+															591 text This appointment has closed. Unsaved text remains in this view and has not been saved; further changes are locked.
+														575 text Diagnosis Summary
+														576 text *
+														577 text field (edit) Diagnosis Summary * Description: Enter clinical findings and primary diagnosis... ID: clin-diagnosis
+														578 text Medical Advice & Follow-up
+														579 text field (edit) Medical Advice & Follow-up Description: Lifestyle guidance, lab tests recommended, warning signs, or review date... ID: clin-advice
+														580 text Prescription (Rx)
+														581 text field (edit) Prescription (Rx) Description: e.g., Amoxicillin 500mg — 1 capsule TDS after meals for 5 days ID: clin-rx
+														582 text Encrypted at rest with AES-256-GCM. Admin and Manager accounts can never view this record.
+														583 button (disabled) Save Draft Notes
+														584 button (disabled) End & Lock Consultation
+												410 group

@@ -1,5 +1,7 @@
 # MediChannel — WebSocket Security Contract (Member 4 Integration)
 
+> Implementation update, Blocks 1–8: the maintained [team integration guide](member4-realtime-proposal/integration-guide.md) documents the accepted short-lived WebSocket ticket handoff and appointment-scoped chat contracts. Historical examples below using a normal login JWT/passcode or session-scoped chat destinations are superseded by that guide. Use `/user/queue/chat.{appointmentId}`; patients sharing a doctor session must never share a conversation. The login JWT remains in an HttpOnly cookie.
+
 This document specifies the security requirements, protocols, and architectural contract for WebSocket and STOMP messaging in MediChannel, owned by **Member 4 (Real-time Queue & Chat)**.
 
 ---

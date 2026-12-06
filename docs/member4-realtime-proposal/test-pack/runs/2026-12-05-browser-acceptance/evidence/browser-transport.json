@@ -1,0 +1,9 @@
+{
+  "browser": "Edge",
+  "actor": "assigned doctor",
+  "applicationWebSocketRows": 1,
+  "status": 101,
+  "transport": "websocket",
+  "hmrExcluded": true,
+  "authenticationFramesOpened": false
+}

@@ -1,0 +1,87 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Patient Dashboard":
+      - /url: /patient
+    - generic: Amaya Silva
+    - button "Notifications, 2 unread":
+      - generic: "2"
+    - button "Log out"
+- main:
+  - generic: LANKA CARE · PATIENT DASHBOARD
+  - heading "Welcome to MediChannel" [level=1]
+  - status: Live updates connected
+  - paragraph: Manage your appointments and healthcare records from one place.
+  - region "Appointment statistics":
+    - article:
+      - heading "Total Appointments" [level=3]:
+        - text: Total Appointments
+      - strong: "15"
+      - paragraph: All your appointments
+    - article:
+      - heading "My Appointments" [level=3]:
+        - text: My Appointments
+      - strong: "3"
+      - paragraph: Your active appointments
+    - article:
+      - heading "Completed Visits" [level=3]:
+        - text: Completed Visits
+      - strong: "8"
+      - paragraph: Your completed consultations
+    - article:
+      - heading "Cancelled Appointments" [level=3]:
+        - text: Cancelled Appointments
+      - strong: "4"
+      - paragraph: Your cancelled appointments
+  - region "Active consultations":
+    - generic: YOUR CONSULTATION
+    - heading "Active consultations" [level=2]
+    - generic: "0"
+    - paragraph: No active online consultation. Your shortcut appears when the doctor calls you.
+    - paragraph: Private text chat · access is confirmed when you open the appointment.
+  - region "Recent alerts":
+    - generic: APPOINTMENT UPDATES
+    - heading "Recent alerts" [level=2]
+    - button "View all notifications"
+    - list:
+      - strong: Your session time has changed
+      - generic: Read
+      - paragraph: The session delay is now 7 minutes. Check your updated appointment time.
+      - time: Dec 05, 06:04 PM · Asia/Colombo
+      - link "View appointment →":
+        - /url: /patient/appointments#appointment-6489757d-9397-4bd4-85fe-db0e03e61be5
+      - strong: Your session was cancelled
+      - generic: Read
+      - paragraph: Please check your appointments or contact the channelling desk.
+      - time: Dec 05, 05:54 PM · Asia/Colombo
+      - link "View appointment →":
+        - /url: /patient/appointments#appointment-0184debc-6bd6-4bc1-a81c-ae0b1113e1f4
+      - strong: Your session time has changed
+      - generic: Read
+      - paragraph: The session delay is now 0 minutes. Check your updated appointment time.
+      - time: Dec 05, 05:48 PM · Asia/Colombo
+      - link "View appointment →":
+        - /url: /patient/appointments#appointment-59c2ccec-cb6f-4d03-a465-2d9e06ad98ea
+  - heading "Quick Actions" [level=2]
+  - article:
+    - heading "Find a Doctor" [level=3]
+    - paragraph: Search doctors and view available sessions.
+    - link "Find Doctors →":
+      - /url: /doctors
+  - article:
+    - heading "My Appointments" [level=3]
+    - paragraph: View your appointments and booking details.
+    - link "View Appointments →":
+      - /url: /patient/appointments
+  - article:
+    - heading "Post-Visit Records" [level=3]
+    - paragraph: View consultation summaries and prescriptions.
+    - button "Coming Soon" [disabled]
+  - article:
+    - heading "Patient Portal" [level=2]
+    - paragraph: Welcome to your personal healthcare portal. You can search doctors, book appointments, and manage your healthcare appointments from one place.
+- button "Open Next.js Dev Tools":
+- alert

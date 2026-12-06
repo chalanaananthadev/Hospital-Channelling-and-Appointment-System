@@ -1,0 +1,91 @@
+ ```
+Lanka Care · MediChannel
+Doctors
+Manager Desk
+Nimali Fernando
+Notifications, 0 unread
+Log out
+LANKA CARE · OPERATIONS
+Manager desk
+Follow clinic progress, waiting queues and appointment availability in one place.
+OPERATIONS · ASIA/COLOMBO
+Live session monitor
+Live updates connected
+Session date
+Month Session date
+/
+Day Session date
+/
+Year Session date
+￼
+Refresh
+Clinics in progress
+0
+Ready / waiting
+2
+Numbers available
+8
+Delayed clinics
+0
+DOCTOR / SESSION
+NOW SERVING
+READY / WAITING
+NUMBERS LEFT
+STATUS
+Dr. Asanka Senanayake
+Paediatrics · 9:00 AM
+ONLINE · Online
+—
+2
+8
+OPEN
+Dr. Rohini Wickramasinghe
+Dermatology · 4:00 PM
+PHYSICAL · Room 102
+—
+0
+0
+COMPLETED
+Dr. Kavindu Perera
+Cardiology · 7:24 PM
+ONLINE · Online
+—
+0
+0
+CANCELLED
+Dr. Asanka Senanayake
+Paediatrics · 8:00 PM
+ONLINE · Online
+—
+0
+0
+CANCELLED
++12 min delay
+Dr. Asanka Senanayake
+Paediatrics · 10:00 PM
+ONLINE · Online
+—
+0
+0
+CANCELLED
+Dr. Asanka Senanayake
+Paediatrics · 10:40 PM
+ONLINE · Online
+—
+0
+0
+CANCELLED
++15 min delay
+Dr. Asanka Senanayake
+Paediatrics · 11:00 PM
+ONLINE · Online
+—
+0
+0
+CANCELLED
+Updates in this view
+Changes observed while this date is open. This is not a saved audit history.
+No new changes observed yet.
+￼
+￼
+```

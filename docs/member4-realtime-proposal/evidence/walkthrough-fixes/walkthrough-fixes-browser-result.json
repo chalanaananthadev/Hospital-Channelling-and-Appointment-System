@@ -1,0 +1,7 @@
+{
+  "sessionId": "015c3f6b-e5d4-45da-8fc3-9a4fb0da34e1",
+  "runningDtoHasExplicitNull": false,
+  "appointmentId": "bd8966a5-fcf1-45d1-b968-914c8bc02186",
+  "bookingStatus": "BOOKED",
+  "cleanup": "PASS: new synthetic booking and session cancelled; audit rows retained"
+}

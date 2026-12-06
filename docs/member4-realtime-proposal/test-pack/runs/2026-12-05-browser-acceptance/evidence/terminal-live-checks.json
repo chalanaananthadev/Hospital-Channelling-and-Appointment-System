@@ -1,0 +1,61 @@
+{
+  "baseline": "2404527",
+  "checks": [
+    "amaya: COMPLETED, owned history retained/read-only, terminal write rejected; cancellation alert filtering correct",
+    "kamal: COMPLETED, owned history retained/read-only, terminal write rejected; cancellation alert filtering correct",
+    "saman: CANCELLED, owned history retained/read-only, terminal write rejected; cancellation alert filtering correct",
+    "Browser-issued numbers remain1/2 after cancellation; full session numbersLeft remains0"
+  ],
+  "observations": [
+    {
+      "name": "Previously NO_SHOW row after session cancellation",
+      "actual": "CANCELLED",
+      "cancellationAlerts": 1,
+      "expectedReview": "Preserve terminal NO_SHOW and exclude from newly affected active recipients; owner policy review required"
+    }
+  ],
+  "monitor": [
+    {
+      "sessionId": "d56ea6eb-b5ac-4f54-b5a3-72e2a1bdc093",
+      "doctorName": "Dr. Asanka Senanayake",
+      "specialisationName": "Paediatrics",
+      "sessionDate": "2026-12-09",
+      "startTime": "10:00:00",
+      "sessionType": "ONLINE",
+      "roomName": "Online",
+      "nowServing": 4,
+      "waiting": 0,
+      "numbersLeft": 0,
+      "delayMinutes": 9,
+      "status": "CANCELLED"
+    },
+    {
+      "sessionId": "26cd79d0-eeaa-451b-9279-eeab59eefead",
+      "doctorName": "Dr. Asanka Senanayake",
+      "specialisationName": "Paediatrics",
+      "sessionDate": "2026-12-09",
+      "startTime": "12:00:00",
+      "sessionType": "ONLINE",
+      "roomName": "Online",
+      "nowServing": null,
+      "waiting": 0,
+      "numbersLeft": 0,
+      "delayMinutes": 0,
+      "status": "CANCELLED"
+    },
+    {
+      "sessionId": "c334b3e5-b1eb-4537-92cf-643c73aff8bb",
+      "doctorName": "Dr. Asanka Senanayake",
+      "specialisationName": "Paediatrics",
+      "sessionDate": "2026-12-09",
+      "startTime": "14:00:00",
+      "sessionType": "ONLINE",
+      "roomName": "Online",
+      "nowServing": null,
+      "waiting": 0,
+      "numbersLeft": 0,
+      "delayMinutes": 0,
+      "status": "CANCELLED"
+    }
+  ]
+}

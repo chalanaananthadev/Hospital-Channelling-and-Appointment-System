@@ -1,0 +1,414 @@
+[
+  {
+    "suite": "com.medichannel.exception.GlobalExceptionHandlerTest",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "testValidationFailureReturns400WithFields",
+      "testInvalidEnumReturns400",
+      "testMalformedJsonReturns400",
+      "testUnsupportedMediaTypeReturns415",
+      "testDataIntegrityViolationReturns409",
+      "testMethodNotAllowedReturns405"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.ChatAccessServiceTest",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "evenMatchingPatientIdDoesNotBypassRoleCheck",
+      "chatServiceDelegatesToTheSameAccessRule",
+      "missingActorIsRejected",
+      "physicalAppointmentHasNoChat",
+      "unrelatedAccountsCannotAccessChatRegardlessOfRole(Role)[1]",
+      "unrelatedAccountsCannotAccessChatRegardlessOfRole(Role)[2]",
+      "unrelatedAccountsCannotAccessChatRegardlessOfRole(Role)[3]",
+      "unrelatedAccountsCannotAccessChatRegardlessOfRole(Role)[4]",
+      "missingAppointmentIsRejected",
+      "patientAndAssignedDoctorCanAccessOnlineAppointment"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.ChatIntegrationTest",
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "mismatchedSessionDoesNotAcquireAnotherSessionsLock",
+      "lockBridgeRequiresTransaction",
+      "lifecycleSignalIncludesExplicitNullSender",
+      "endedSessionAndReadOnlyConsultationRejectWrites",
+      "typingTargetsOnlyOtherParticipantAndChecksLifecycle",
+      "rollbackDoesNotDeliverAndTransportFailureDoesNotUndoSavedMessage",
+      "bothExistingCompletionPathsCloseSendingAndPreserveHistory",
+      "blankAndOversizedMessagesAreRejected",
+      "messageSavesThenDeliversOnlyToBothParticipants",
+      "noShowDisablesSending",
+      "acceptsMaximumLengthAndRejectsInvalidReference",
+      "clinicalEndingStillRequiresDiagnosis",
+      "doctorCanReply",
+      "beforeStartAndMissingConsultationStayLocked",
+      "historyEndpointIsOwnedNoStoreAndRequiresEligibleLogin",
+      "stableCursorDoesNotSkipMessagesSharingTimestamp",
+      "physicalAppointmentsCannotUseChat",
+      "unrelatedUsersAndStaffCannotReadOrSend",
+      "saveFailureDoesNotDeliver"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.DoctorSessionSerializationTest",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "calledServingRemainsNumeric",
+      "unstartedServingIsExplicitNullWithoutChangingOtherNullFields"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.NotificationIntegrationTest",
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "actualCancellationServiceTargetsEachAffectedAccountOnce",
+      "storeOrDeliveryFailuresDoNotUndoTheBusinessAction",
+      "rollbackAndNonTransactionalEventsDoNotCreateNotifications",
+      "guestAndPasswordChangeAccountsCannotReadNotifications",
+      "cancelledThreeAwayAndWrongRecipientsAreNotNotified",
+      "ordinarySessionUpdatesDoNotCreateNotifications",
+      "listIsLimitedToFiftyWhileUnreadCountCoversAllRows",
+      "onlineCallCreatesOnlyTheThreeExpectedPrivateAlertsAfterCommit",
+      "unchangedDelayDoesNotNotifyButResetToZeroDoes",
+      "physicalCallHasNoOnlineConsultationAlert",
+      "endpointsAreOwnedNoStoreAndRejectAnotherUsersId",
+      "disabledOrNonPatientRecipientsAreSkipped",
+      "ownReadIsIdempotentAndSignalsOtherTabsAfterCommit",
+      "actualDelayServiceTargetsUserIdsNotPatientRecordIds",
+      "missingNumberAndMissingBookingDoNotLeakAlerts"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.RealtimeAccessPolicyTest",
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "outboundRechecksChatOwnershipForMessagesAndState",
+      "anonymousCannotPublish",
+      "accountChangesBlockExistingDelivery",
+      "badBlankExpiredAndOrdinaryLoginTokensAreRejected",
+      "unrelatedUserCannotSubscribeOrSendToChat",
+      "controlFramesAreNotSuppressedEvenWithoutConnection",
+      "privateDeliveryRequiresCorrectSessionResolvedQueue",
+      "expiredLoginBlocksExistingSubscriptionsAndFurtherSends",
+      "outboundFailsClosedWithoutConnectionSubscriptionOrCorrectDestination",
+      "anonymousCanSubscribeOnlyToPublicFeeds",
+      "disconnectAndTransportDisconnectEventClearTracking",
+      "ownQueuesAndParticipantChatAreAllowedButArbitraryQueuesAreDenied",
+      "sendRateLimitResetsInTheNextSecond",
+      "onlyParticipantChatAndTypingSendPathsAreAllowed",
+      "duplicateConnectAndFramesBeforeConnectAreRejected",
+      "subscriptionLimitDuplicateIdsAndUnsubscribeAreHandled",
+      "validTicketSetsServerAuthenticatedIdentity",
+      "anonymousOutboundAllowsOnlyTheSubscribedPublicFeed",
+      "inactiveLockedPasswordChangeAndMissingAccountsCannotConnect"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.RealtimeTicketEndpointTest",
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "wrongAuthorizationSchemeIsUnauthorized",
+      "loginWithoutExpiryIsUnauthorized",
+      "missingAuthorizationIsUnauthorized",
+      "getCannotIssueATicket",
+      "emptyBearerIsUnauthorized",
+      "differentUsersLoginTokenIsUnauthorized",
+      "missingPrincipalIsForbidden",
+      "malformedBearerIsUnauthorized",
+      "requiredPasswordChangeIsForbidden",
+      "returnsVerifiableTicketForAuthenticatedUserWithoutExposingLoginToken",
+      "websocketTicketCannotBeUsedToRequestAnotherTicket",
+      "wrongSigningKeyIsUnauthorized",
+      "expiredLoginIsUnauthorized"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.SessionRealtimeIntegrationTest",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "rollbackAndEventsOutsideTransactionsDoNotBroadcast",
+      "managerMonitorRequiresStaffRoleAndContainsNoClinicalDetails",
+      "broadcastFailureDoesNotFailAnAlreadyCommittedBusinessChange",
+      "existingQueueAndSessionEventsBroadcastOnlyAfterCommit",
+      "cancellationDoesNotRecycleIssuedNumbers",
+      "completedAndCancelledSessionsHaveNoAvailableNumbers",
+      "unknownSessionReturns404",
+      "remainingNumbersCannotBecomeNegativeAndZeroServingIsNormalized",
+      "member5HelperRequiresTransactionAndBroadcastsFreshStateAfterCommit",
+      "nullServingRemainsExplicitEvenWithGlobalNonNullSerialization",
+      "snapshotMatchesIssuedNumberRuleAndContainsOnlyPublicFields",
+      "physicalWaitingCountsArrivalsAndMonitorUsesSelectedDateOnly"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.WebSocketConfigurationTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "brokerPolicyAndChatServiceInitializeWithoutCircularDependency"
+    ]
+  },
+  {
+    "suite": "com.medichannel.realtime.WebSocketTicketServiceTest",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "connectingTicketExpiresTwoMinutesAfterIssueWhenLoginLastsLonger",
+      "anotherSigningConfigurationCannotVerifyTheTicket",
+      "connectionTicketCannotBeUsedAsARestLoginToken",
+      "expiredTicketIsRejected",
+      "ticketNeverOutlivesAnEarlierLoginExpiry",
+      "validTicketPreservesIdentityPurposeAndOriginalLoginExpiry",
+      "tamperedSignatureIsRejected",
+      "ordinaryLoginTokenCannotBeUsedAsAConnectionTicket"
+    ]
+  },
+  {
+    "suite": "com.medichannel.security.AesGcmAttributeConverterTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "encryptsWithFreshIvAndDecrypts"
+    ]
+  },
+  {
+    "suite": "com.medichannel.security.EncryptionServiceTest",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "shouldFailFastWhenKeyLengthIsNot32Bytes",
+      "shouldFailFastWhenKeyIsMissingOrBlank",
+      "shouldInitializeWithValid32ByteKey"
+    ]
+  },
+  {
+    "suite": "com.medichannel.security.HmacSha256HasherTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "emailHashIsStableAndCaseInsensitive"
+    ]
+  },
+  {
+    "suite": "com.medichannel.security.JwtServiceTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "testIssueAndParseToken"
+    ]
+  },
+  {
+    "suite": "com.medichannel.security.MedicalPrivacyGuardTest",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "testStaffClinicalAccessDenied",
+      "testCanReadClinical",
+      "testIsClinicalRoleBlocked"
+    ]
+  },
+  {
+    "suite": "com.medichannel.security.SecurityIntegrationTest",
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "testUnauthenticatedClinicalReturns401",
+      "testManagerEndpointsAuthorization",
+      "testAdminEndpointsAuthorization",
+      "testExpiredJwtReceives401",
+      "testPatientEndpointsAuthorization",
+      "testDoctorCanAccessClinicalNotes",
+      "testAdminAccessingClinicalReturns403WithPrivacyMessage",
+      "testCustomerCanAccessClinicalNotes",
+      "testDoctorEndpointsAuthorization",
+      "testLockedUserReceives401",
+      "testPublicEndpointsReachableWithoutAuth",
+      "testInactiveUserReceives401",
+      "testManagerAccessingClinicalReturns403WithPrivacyMessage"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.AuthServiceTest",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "testFifthFailedLoginLocksAccount",
+      "testLockedAccountCannotLogin",
+      "testUnknownEmailRunsDummyBcrypt",
+      "testFailedPasswordIncrementsAttempts",
+      "testChangePasswordSuccess",
+      "testChangePasswordFailsWrongCurrentPassword",
+      "testSuccessfulLogin",
+      "testChangePasswordFailsSamePassword"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.ChannelSessionCacheEvictionTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "creatingSessionEvictsPublicDoctorsCache"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.ChannelSessionServiceTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "createSessionRejectsRoomOverlapWith409_BR02",
+      "createSessionRejectsDoctorOverlapWith409_BR02",
+      "createOnlineSessionRejectsRoom_BR01",
+      "createPhysicalSessionRequiresRoom_BR01",
+      "delaySessionRecalculatesActiveAppointmentTimes_BR06",
+      "cancelSessionCancelsActiveAppointmentsAndRecordsAuditLog",
+      "createOnlineSessionSucceedsWithoutRoom"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.ConsultationServiceTest",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "endConsultationRequiresDiagnosisSummary",
+      "blocksAdminManagerOtherDoctorAndOtherPatientFromClinicalData",
+      "cannotOpenConsultationBeforeDoctorStartsAppointment_BR09",
+      "owningPatientCanReadSummaryAndRecordsAuditLog",
+      "patientCannotWriteConsultationNotes",
+      "treatingDoctorCanSaveAndEndConsultationWhichLocksReadOnly_BR09"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.DoctorWorkspaceServiceTest",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "onlineSessionCallNextTransitionsDirectlyFromBookedToInConsultation_BR08",
+      "physicalSessionCallNextOnlyCallsArrivedPatientAndNotifiesThreeAway_BR08",
+      "endSessionRejectsWhenPatientStillInConsultation",
+      "blocksAnotherDoctorFromAccessingSessionWith403",
+      "markCompletedLocksOpenConsultationReadOnly_BR09",
+      "markNoShowUpdatesStatusFromBooked"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.ManagerCatalogCacheEvictionTest",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "updatingDoctorStatusEvictsPublicDoctorsCache",
+      "creatingSpecialisationEvictsPublicSpecialisationsCache"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.ManagerCatalogServiceTest",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "createDoctorRejectsNonDoctorUserAccountWith400",
+      "createSpecialisationRejectsDuplicateNameWith409",
+      "createRoomRejectsDuplicateNameWith409",
+      "createDoctorNormalizesSlmcAndSavesProfile",
+      "updateDoctorStatusDeactivatesWithoutDeletingRecord"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.PatientQueuePositionTest",
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "readsConsistentRepeatableReadSnapshot",
+      "ownEntryAndOtherSessionsCannotInflateCount",
+      "unstartedAndClosedSessionsHaveNoPosition",
+      "privateResponseKeepsExplicitNullAndZeroEvenWithGlobalNonNull",
+      "countsActualOnlineEntriesNotNumberGaps",
+      "emptyOwnedListDoesNotReadAnyoneElsesQueue",
+      "physicalCountsArrivedButNotUncheckedBooked",
+      "uncheckedPhysicalPatientHasNoPositionAndDoesNotReadQueue",
+      "terminalAppointmentsHaveNoPosition",
+      "countsCurrentlyConsultingHigherNumberAfterOutOfOrderCall",
+      "ownConsultationIsZeroWithoutAnotherQueueRead",
+      "emptyQueueReturnsTrueZero",
+      "multipleOwnedCardsUseSingleBatchAndKeepIndependentCounts"
+    ]
+  },
+  {
+    "suite": "com.medichannel.service.PublicCatalogServiceCacheTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "testSearchDoctorsCachingAndEviction"
+    ]
+  },
+  {
+    "suite": "com.medichannel.validation.SlmcNumberValidatorTest",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "acceptsValidSriLankanSlmcFormats",
+      "rejectsInvalidSlmcFormats"
+    ]
+  }
+]

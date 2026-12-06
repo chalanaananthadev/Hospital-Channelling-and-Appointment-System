@@ -1,7 +1,14 @@
 "use client";
 
 import "@/styles/portal.css";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
+import { ConsultationChat } from "@/components/realtime";
+import chatStyles from "@/components/realtime/consultation-chat.module.css";
+import proposalStyles from "@/components/realtime/proposal-ui.module.css";
+import { UiIcon } from "@/components/realtime/UiIcon";
+import { useChatUnread } from "@/components/realtime/useChatUnread";
+import { activeAppointmentCount, doctorServingNumber } from "@/lib/uiPresentation";
 import { ConsultationPad } from "@/components/doctor/ConsultationPad";
 import {
   AlertBanner,
@@ -24,6 +31,7 @@ import type {
 } from "@/types/portal";
 
 export function DoctorCockpit() {
+  const [workspaceTab, setWorkspaceTab] = useState<"notes" | "chat">("notes");
   const [selectedDate, setSelectedDate] = useState(todayColomboIso());
   const [showAllSessions, setShowAllSessions] = useState(false);
   const [colomboTime, setColomboTime] = useState("");
@@ -44,6 +52,9 @@ export function DoctorCockpit() {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [actionBusy, setActionBusy] = useState(false);
   const [endModalOpen, setEndModalOpen] = useState(false);
+  const { userId, identityVersion } = useRealtime();
+  const selectedSession = useRef(selectedSessionId);
+  selectedSession.current = selectedSessionId;
 
   useEffect(() => {
     const updateClock = () => {
@@ -62,44 +73,51 @@ export function DoctorCockpit() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const loadSessions = useCallback(async () => {
-    setSessionsLoading(true);
-    setError(null);
+  const loadSessions = useCallback(async (background = false, signal?: AbortSignal) => {
+    if (!background) setSessionsLoading(true);
+    if (!background) setError(null);
     try {
       const qs = buildQuery({
         date: showAllSessions ? undefined : selectedDate,
         all: showAllSessions
       });
       const list = await portalRequest<DoctorSessionSummary[]>(
-        `/doctor/sessions${qs}`
+        `/doctor/sessions${qs}`, { signal }
       );
+      if (signal?.aborted) return;
       setSessions(list);
       setSelectedSessionId((prev) => {
+        if (background && prev) return prev;
         if (prev && list.some((s) => s.id === prev)) {
           return prev;
         }
         return list[0]?.id ?? null;
       });
     } catch (err) {
+      if (signal?.aborted) return;
+      if (background) throw err;
       setError(
         err instanceof Error ? err.message : "Failed to load your sessions"
       );
       setSessions([]);
       setSelectedSessionId(null);
     } finally {
-      setSessionsLoading(false);
+      if (!signal?.aborted) setSessionsLoading(false);
     }
   }, [selectedDate, showAllSessions]);
 
-  const loadQueue = useCallback(async (sessionId: string) => {
-    setQueueLoading(true);
-    setError(null);
+  const loadQueue = useCallback(async (sessionId: string, background = false, signal?: AbortSignal) => {
+    if (!background) setQueueLoading(true);
+    if (!background) setError(null);
     try {
       const data = await portalRequest<DoctorSessionQueue>(
-        `/doctor/sessions/${sessionId}/queue`
+        `/doctor/sessions/${sessionId}/queue`, { signal }
       );
+      if (signal?.aborted || selectedSession.current !== sessionId) return;
       setQueueData(data);
       setSelectedAppointmentId((prev) => {
+        // Member 4: background updates must not switch the doctor's clinical editor.
+        if (background && prev && data.queue.some(a => a.appointmentId === prev)) return prev;
         if (data.session.currentAppointmentId) {
           return data.session.currentAppointmentId;
         }
@@ -109,14 +127,31 @@ export function DoctorCockpit() {
         return null;
       });
     } catch (err) {
+      if (signal?.aborted) return;
+      if (background) throw err;
       setError(
         err instanceof Error ? err.message : "Failed to load patient queue"
       );
       setQueueData(null);
     } finally {
-      setQueueLoading(false);
+      if (!signal?.aborted) setQueueLoading(false);
     }
   }, []);
+
+  // Member 4 integration: background reads preserve selection and do not remount ConsultationPad.
+  const live = useSessionRefresh({ allSessions: true, enabled: Boolean(userId), initial: false,
+    resourceKey: `${selectedDate}:${showAllSessions}:${selectedSessionId ?? ""}`,
+    refresh: async signal => {
+      await loadSessions(true, signal);
+      if (selectedSessionId && !signal.aborted) await loadQueue(selectedSessionId, true, signal);
+    }
+  });
+  useEffect(() => {
+    if (!userId && identityVersion > 0) {
+      setSessions([]); setQueueData(null); setSelectedAppointmentId(null); setSelectedSessionId(null);
+      setError("Please sign in to view the doctor workspace.");
+    }
+  }, [userId, identityVersion]);
 
   useEffect(() => {
     void loadSessions();
@@ -168,15 +203,18 @@ export function DoctorCockpit() {
   const selectedAppointment: QueueAppointment | null =
     queue.find((a) => a.appointmentId === selectedAppointmentId) ??
     inConsultationAppt;
+  const unreadChat = useChatUnread(selectedAppointment?.appointmentType === "ONLINE" ? selectedAppointment.appointmentId : null, workspaceTab === "chat");
 
   const readyStatus =
     activeSession?.sessionType === "PHYSICAL" ? "ARRIVED" : "BOOKED";
   const waitingReadyCount = queue.filter(
     (a) => a.status === readyStatus
   ).length;
+  const servingNumber = doctorServingNumber(activeSession?.status ?? "SCHEDULED", inConsultationAppt);
 
   return (
-    <main className="mc-shell">
+    <main className={`mc-shell ${proposalStyles.doctor}`}>
+      <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
       <header className="mc-hero mc-no-print">
         <div>
           <span className="mc-hero-kicker">
@@ -184,7 +222,7 @@ export function DoctorCockpit() {
           </span>
           <h1>Doctor Workspace &amp; Live Queue</h1>
           <p>
-            Run your daily channelling sessions, call waiting patients in order (BR-08), and author AES-256-GCM encrypted clinical notes and prescriptions (BR-09).
+            Manage your clinic queue and keep clinical notes alongside private consultation messages.
           </p>
         </div>
         <div className="mc-hero-meta">
@@ -312,11 +350,11 @@ export function DoctorCockpit() {
                       ? "linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%)"
                       : "#fafdff",
                     border: isSelected
-                      ? "2px solid #0284c7"
+                      ? "2px solid #087d76"
                       : "1px solid #dbeafe",
                     color: "#0f2942",
                     boxShadow: isSelected
-                      ? "0 8px 20px rgba(2, 132, 199, 0.14)"
+                      ? "0 8px 20px rgba(8, 125, 118, 0.14)"
                       : "none"
                   }}
                 >
@@ -340,7 +378,7 @@ export function DoctorCockpit() {
                     {s.sessionType === "PHYSICAL"
                       ? s.roomName ?? "Assigned Room"
                       : "Online Consultation Room"}{" "}
-                    · {s.totalActiveBookings}/{s.maxPatients} booked
+                    · {s.totalActiveBookings} retained bookings · Capacity {s.maxPatients}
                   </div>
                   <div className="mc-cell-sub">
                     {formatLkr(s.fee)}
@@ -363,7 +401,7 @@ export function DoctorCockpit() {
             <div className="mc-stat-card">
               <div className="mc-stat-label">Active Bookings</div>
               <div className="mc-stat-value">
-                {activeSession.totalActiveBookings}
+                {activeAppointmentCount(activeSession.status, queue)}
               </div>
               <div className="mc-stat-sub">
                 Max capacity: {activeSession.maxPatients}
@@ -421,12 +459,12 @@ export function DoctorCockpit() {
                       Now Serving
                     </div>
                     <div className="mc-serving-number">
-                      {activeSession.nowServing !== null
-                        ? `#${activeSession.nowServing}`
+                      {servingNumber !== null
+                        ? `#${servingNumber}`
                         : "—"}
                     </div>
                     <div style={{ fontSize: "0.9rem", marginTop: 6, opacity: 0.95 }}>
-                      {inConsultationAppt
+                      {servingNumber !== null && inConsultationAppt
                         ? `${inConsultationAppt.patientName} (${inConsultationAppt.bookingReference})`
                         : activeSession.status === "IN_PROGRESS"
                           ? "Ready to call the next patient in queue"
@@ -664,7 +702,13 @@ export function DoctorCockpit() {
               </section>
             </div>
 
-            {/* RIGHT COLUMN: Encrypted Clinical Consultation Pad */}
+            {/* Member 4 integration: hide panels without unmounting the existing clinical editor. */}
+            <div>
+              <div className={chatStyles.tabs} aria-label="Consultation workspace views">
+                <button type="button" aria-pressed={workspaceTab === "notes"} onClick={() => setWorkspaceTab("notes")}>Clinical Notes</button>
+                {selectedAppointment?.appointmentType === "ONLINE" && <button type="button" aria-pressed={workspaceTab === "chat"} onClick={() => setWorkspaceTab("chat")}><UiIcon name="message" /> Chat {unreadChat > 0 && <span className={proposalStyles.tabCount} aria-label={`${unreadChat} new messages in this view`}>{unreadChat}</span>}</button>}
+              </div>
+              <div className={workspaceTab === "chat" && selectedAppointment?.appointmentType === "ONLINE" ? chatStyles.hidden : undefined}>
             <ConsultationPad
               appointment={selectedAppointment}
               onConsultationEnded={async () => {
@@ -674,6 +718,11 @@ export function DoctorCockpit() {
                 }
               }}
             />
+              </div>
+              {selectedAppointment?.appointmentType === "ONLINE" && <div className={workspaceTab === "notes" ? chatStyles.hidden : undefined}>
+                <ConsultationChat key={selectedAppointment.appointmentId} appointmentId={selectedAppointment.appointmentId} />
+              </div>}
+            </div>
           </div>
         </>
       )}

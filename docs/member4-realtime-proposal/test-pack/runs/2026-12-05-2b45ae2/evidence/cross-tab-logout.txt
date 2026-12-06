@@ -1,0 +1,57 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Log in":
+      - /url: /login
+    - link "Register":
+      - /url: /register
+- main:
+  - generic: LANKA CARE · PATIENT DASHBOARD
+  - heading "Welcome to MediChannel" [level=1]
+  - status: Live updates unavailable · showing last known data
+  - paragraph: Manage your appointments and healthcare records from one place.
+  - region "Appointment statistics":
+    - article:
+      - heading "Total Appointments" [level=3]:
+        - text: Total Appointments
+      - strong: "0"
+      - paragraph: All your appointments
+    - article:
+      - heading "My Appointments" [level=3]:
+        - text: My Appointments
+      - strong: "0"
+      - paragraph: Your active appointments
+    - article:
+      - heading "Completed Visits" [level=3]:
+        - text: Completed Visits
+      - strong: "0"
+      - paragraph: Your completed consultations
+    - article:
+      - heading "Cancelled Appointments" [level=3]:
+        - text: Cancelled Appointments
+      - strong: "0"
+      - paragraph: Your cancelled appointments
+  - alert: Please sign in to view appointments.
+  - heading "Quick Actions" [level=2]
+  - article:
+    - heading "Find a Doctor" [level=3]
+    - paragraph: Search doctors and view available sessions.
+    - link "Find Doctors →":
+      - /url: /doctors
+  - article:
+    - heading "My Appointments" [level=3]
+    - paragraph: View your appointments and booking details.
+    - link "View Appointments →":
+      - /url: /patient/appointments
+  - article:
+    - heading "Post-Visit Records" [level=3]
+    - paragraph: View consultation summaries and prescriptions.
+    - button "Coming Soon" [disabled]
+  - article:
+    - heading "Patient Portal" [level=2]
+    - paragraph: Welcome to your personal healthcare portal. You can search doctors, book appointments, and manage your healthcare appointments from one place.
+- button "Open Next.js Dev Tools":
+- alert

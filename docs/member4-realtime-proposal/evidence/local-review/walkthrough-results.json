@@ -1,0 +1,30 @@
+{
+  "purpose": "Final local Member 4 acceptance walkthrough",
+  "day": "2026-12-05",
+  "source": "77a6a86",
+  "appointments": {
+    "amaya": "1859d4de-1eab-4c13-b5f4-9226334a17da",
+    "kamal": "5e94353c-b527-47db-b4d4-e46732fd9ee4",
+    "dilani": "41c7ab06-e65d-4964-9af3-9877a4bb4917",
+    "saman": "2ef6a723-73c7-4304-9c0d-a5a75081352d"
+  },
+  "sessionId": "9d0b0989-7578-4c18-bcf6-bcb569a33629",
+  "baselines": {
+    "amaya": 2,
+    "kamal": 0,
+    "dilani": 1,
+    "saman": 1
+  },
+  "prepare": "PASS: isolated tomorrow session created, four numbers available, patient denied operational monitor",
+  "booking": "PASS: browser booking plus three synthetic bookings fill capacity; pre-start chat read-only",
+  "start": "PASS: Now Serving 1, called/consultation-started to Amaya and three-away to Saman; chat active",
+  "delay": "PASS: delay updates all affected accounts; same delay does not repeat alert",
+  "reconnect": "PASS: production RealtimeConnection/ChatStore against live backend reconnected with a fresh ticket, recovered a missed message and retained draft without publishing",
+  "reconnectBoundary": "Native Node WebSocket transport using shared production state/lifecycle; not a forced browser-network outage",
+  "queueComplete": "PASS: queue Complete makes chat read-only and retains history",
+  "clinicalComplete": "PASS: clinical End & Lock independently closes chat and retains history",
+  "cancelBooking": "PASS: cancellation refreshes availability, issued numbers are not recycled (numbersLeft remains 0 by owner rule)",
+  "cancelSession": "PASS: session cancellation closes remaining booking and updates monitor/availability",
+  "cleanup": "PASS: test session cancelled; first two bookings completed and others cancelled; test alerts read; original seed rows unchanged",
+  "finalValidation": "PASS: all four final appointment states, matching session IDs, cancelled snapshot and read test notifications independently checked"
+}

@@ -5,6 +5,16 @@ import { cookieOptions, ACCESS_COOKIE } from "@/lib/cookies";
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
+  // Member 4 walkthrough fix: reject native form bodies before backend login.
+  const contentType = request.headers.get("content-type")
+    ?.split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return NextResponse.json(
+      { message: "Enable JavaScript and sign in from the login page." },
+      { status: 415, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   try {
     const payload = await request.json();
     const clientIp = extractClientIp(request);

@@ -1,3 +1,4 @@
+
 package com.medichannel.service;
 
 import com.medichannel.entity.AuditLog;
@@ -19,17 +20,27 @@ public class AuditService {
         this.auditLogRepository = auditLogRepository;
     }
 
-    @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void record(UserAccount user, AuditAction action, String entityType, UUID entityId, String ipAddress) {
+    @Transactional(propagation = Propagation.REQUIRED)
+    public void record(
+            UserAccount user,
+            AuditAction action,
+            String entityType,
+            UUID entityId,
+            String ipAddress
+    ) {
         AuditLog log = new AuditLog();
+
         log.setUser(user);
         log.setAction(action);
         log.setEntityType(entityType);
         log.setEntityId(entityId);
+
         if (ipAddress != null && ipAddress.length() > 45) {
             ipAddress = ipAddress.substring(0, 45);
         }
+
         log.setIpAddress(ipAddress);
+
         auditLogRepository.save(log);
     }
 }

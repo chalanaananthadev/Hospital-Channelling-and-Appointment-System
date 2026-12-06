@@ -189,3 +189,25 @@ export interface ConsultationRecord {
   endedAt: string | null;
   updatedAt: string;
 }
+
+export interface PatientAppointment {
+  // Member 4 integration: private queue state from the same owned response.
+  sessionStatus: SessionStatus;
+  delayMinutes: number;
+  patientsBeforeMe: number | null;
+  sessionId: string; // Member 4 integration: session topic correlation; see the integration guide.
+  appointmentId: string;
+  bookingReference: string;
+  appointmentNumber: number;
+  doctorName: string;
+  specialisationName: string;
+  sessionDate: string;
+  startTime: string;
+  estimatedTime: string;
+  sessionType: SessionType;
+  fee: number;
+  roomName: string;
+  nowServing: number | null;
+  status: AppointmentStatus;
+  paymentStatus: PaymentStatus;
+}

@@ -1,0 +1,1 @@
+6 December2026: temporary InPrivate window closed after JavaScript/network/request-blocking restored. Only our MediChannel tab closed in Edge normal profile; user GitHub/Claude/pinned tabs preserved. IAB signed out, login fields cleared, viewport override reset.

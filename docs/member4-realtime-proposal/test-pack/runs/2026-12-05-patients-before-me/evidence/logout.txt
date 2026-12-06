@@ -1,0 +1,21 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Log in":
+      - /url: /login
+    - link "Register":
+      - /url: /register
+- button "Open Next.js Dev Tools":
+- alert
+- main:
+  - text: YOUR CARE · APPOINTMENTS
+  - heading "My Appointments" [level=1]
+  - status: Live updates unavailable · showing last known data
+  - paragraph: View and manage your bookings.
+  - link "← Back to Dashboard":
+    - /url: /patient
+  - article:
+    - paragraph: Please sign in to view appointments.

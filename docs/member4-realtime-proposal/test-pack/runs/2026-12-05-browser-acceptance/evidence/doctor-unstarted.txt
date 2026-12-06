@@ -1,0 +1,98 @@
+ ```
+Lanka Care · MediChannel
+Doctors
+Doctor Portal
+Dr. Asanka Senanayake
+Notifications, 0 unread
+Log out
+￼
+￼
+Live updates connected
+LANKA CARE HOSPITAL · CONSULTANT CLINICAL COCKPIT
+Doctor Workspace & Live Queue
+Manage your clinic queue and keep clinical notes alongside private consultation messages.
+Asia/Colombo
+·
+Sat, Dec 05, 08:10 PM
+My Channelling Sessions
+Only sessions assigned to your consultant profile are shown (server-enforced ownership).
+Month
+/
+Day
+/
+Year
+￼
+Today
+View All Dates
+Refresh
+OPEN
+ONLINE
+2026-12-09 · 10:00 AM – 11:00 AM
+Online Consultation Room · 4/4 booked
+LKR 111.00
+OPEN
+ONLINE
+2026-12-09 · 12:00 PM – 12:45 PM
+Online Consultation Room · 0/2 booked
+LKR 112.00
+SCHEDULED
+ONLINE
+2026-12-09 · 2:00 PM – 2:30 PM
+Online Consultation Room · 0/1 booked
+LKR 113.00
+ACTIVE BOOKINGS
+4
+Max capacity: 4
+BOOKED & READY
+4
+Ready for online call
+COMPLETED
+0
+Consultations finished
+NO-SHOW
+0
+Missed appointments
+NOW SERVING
+—
+Session status: OPEN
+Start Session
+Patient Queue Call List
+BR-08: Online patients move directly from BOOKED to IN CONSULTATION.
+Reload Queue
+#
+PATIENT & PAYMENT
+EST. TIME
+STATUS
+ACTIONS
+#1
+Amaya Silva
+MC-E123A427969D4D08A · PENDING
+10:00 AM
+BOOKED
+￼
+#2
+Kamal Gunaratne
+MC-BE2159463731460FB · PENDING
+10:10 AM
+BOOKED
+￼
+#3
+Dilani Jayawardena
+MC-AB5E5A17A84442F59 · PENDING
+10:20 AM
+BOOKED
+￼
+#4
+Saman Kumara
+MC-8A0C75F9648C4BC98 · PENDING
+10:30 AM
+BOOKED
+￼
+Clinical Notes
+Clinical Consultation Pad
+Encrypted diagnosis, medical advice, and prescription authoring.
+AES-256-GCM Encrypted
+No patient selected
+Call the next patient from the queue or click 'Open Notes' on an active/completed appointment to author or print clinical records.
+￼
+```

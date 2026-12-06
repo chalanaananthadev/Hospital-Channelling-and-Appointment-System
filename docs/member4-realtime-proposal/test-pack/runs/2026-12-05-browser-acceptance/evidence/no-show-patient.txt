@@ -1,0 +1,264 @@
+- banner:
+  - link "Lanka Care · MediChannel":
+    - /url: /
+  - navigation "Main navigation":
+    - link "Doctors":
+      - /url: /doctors
+    - link "Patient Dashboard":
+      - /url: /patient
+    - generic: Dilani Jayawardena
+    - button "Notifications, 4 unread":
+      - generic: "4"
+    - button "Log out"
+- button "Open Next.js Dev Tools":
+- alert
+- main:
+  - text: YOUR CARE · APPOINTMENTS
+  - heading "My Appointments" [level=1]
+  - status: Live updates connected
+  - paragraph: View and manage your bookings.
+  - link "← Back to Dashboard":
+    - /url: /patient
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: NO SHOW
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#3"
+    - term: Appointment date
+    - definition: Dec 09, 2026
+    - term: Start / estimated
+    - definition: 10:00 AM / 10:29 AM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 111.00
+    - paragraph: "Booking reference: MC-AB5E5A17A84442F59"
+    - complementary "Appointment alert":
+      - generic: EARLIER UPDATE · APPOINTMENT CLOSED
+      - strong: Your online consultation has started
+      - paragraph: Your doctor has started your appointment. Open your appointment to view its current state.
+      - time: Dec 05, 09:49 PM · Asia/Colombo
+      - button "Mark as read"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Marked as no-show
+      - paragraph: Contact the channelling desk if you need help.
+    - button "Close chat" [expanded]:
+      - text: Close chat
+    - region "Consultation chat":
+      - text: PRIVATE CONSULTATION
+      - heading "Consultation chat" [level=3]
+      - paragraph: Dr. Asanka Senanayake · Dilani Jayawardena
+      - paragraph: "Appointment #3 · Private text messages"
+      - generic: Read-only · this consultation is closed
+      - log "Chat messages":
+        - article:
+          - generic: D
+          - strong: You
+          - paragraph: Synthetic saved history before no-show
+          - time: Dec 05, 09:53 PM
+      - status
+      - text: Message
+      - textbox "Chat message" [disabled]:
+        - /placeholder: Messages are locked for this appointment
+      - generic: 0/1000 · Times in Asia/Colombo
+      - button "Send message" [disabled]
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: COMPLETED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#3"
+    - term: Appointment date
+    - definition: Dec 08, 2026
+    - term: Start / estimated
+    - definition: 10:00 AM / 10:20 AM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 109.00
+    - paragraph: "Booking reference: MC-B0F4AF835BF44E798"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Visit completed
+      - paragraph: This visit is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: NO SHOW
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#3"
+    - term: Appointment date
+    - definition: Dec 07, 2026
+    - term: Start / estimated
+    - definition: 10:00 AM / 10:20 AM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 104.00
+    - paragraph: "Booking reference: MC-A4ACEF41533C4B028"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Marked as no-show
+      - paragraph: Contact the channelling desk if you need help.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: CANCELLED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#3"
+    - term: Appointment date
+    - definition: Dec 05, 2026
+    - term: Start / estimated
+    - definition: 08:00 PM / 08:32 PM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 100.00
+    - paragraph: "Booking reference: MC-FDFFD64252F4430FA"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Appointment cancelled
+      - paragraph: This booking is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: BOOKED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#1"
+    - term: Appointment date
+    - definition: Dec 05, 2026
+    - term: Start / estimated
+    - definition: 09:00 AM / 09:00 AM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 3,200.00
+    - paragraph: "Booking reference: LC-20261204-009"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - status: Live updates connected
+      - strong: Queue has not started
+      - text: Your number
+      - generic: "#1"
+      - paragraph: The serving number appears when the session starts.
+    - button "Consultation chat · waiting":
+      - text: Consultation chat · waiting
+    - button "Cancel Appointment"
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: CANCELLED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#3"
+    - term: Appointment date
+    - definition: Dec 04, 2026
+    - term: Start / estimated
+    - definition: 11:30 PM / 11:46 PM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 100.00
+    - paragraph: "Booking reference: MC-B1FF3E68F4624CB89"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Appointment cancelled
+      - paragraph: This booking is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Asanka Senanayake" [level=2]
+    - paragraph: Paediatrics
+    - generic: ●
+    - text: CANCELLED
+    - generic: ●
+    - text: ONLINE
+    - generic: ●
+    - text: PENDING
+    - term: Your number
+    - definition: "#3"
+    - term: Appointment date
+    - definition: Dec 04, 2026
+    - term: Start / estimated
+    - definition: 10:30 PM / 11:05 PM
+    - term: Location
+    - definition: Online
+    - term: Consultation fee
+    - definition: LKR 100.00
+    - paragraph: "Booking reference: MC-AEFFF84920C940FF8"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - strong: Appointment cancelled
+      - paragraph: This booking is no longer in the active queue.
+    - button "View consultation chat":
+      - text: View consultation chat
+  - article:
+    - heading "Dr. Kavindu Perera" [level=2]
+    - paragraph: Cardiology
+    - generic: ●
+    - text: IN CONSULTATION
+    - generic: ●
+    - text: PHYSICAL
+    - generic: ●
+    - text: PAID
+    - term: Your number
+    - definition: "#3"
+    - term: Appointment date
+    - definition: Dec 04, 2026
+    - term: Start / estimated
+    - definition: 08:30 AM / 08:54 AM
+    - term: Location
+    - definition: Room 101
+    - term: Consultation fee
+    - definition: LKR 3,500.00
+    - paragraph: "Booking reference: LC-20261204-003"
+    - complementary "Appointment alert":
+      - strong: "Now Calling Appointment #3"
+      - paragraph: Your number has been called for Room 101. Please enter the consultation room.
+      - time: Dec 04, 01:21 PM · Asia/Colombo
+      - button "Mark as read"
+    - region "Appointment live queue":
+      - generic: SESSION QUEUE
+      - status: Live updates connected
+      - strong: "Now Serving #3"
+      - text: Your number
+      - generic: "#3"
+      - paragraph: Updates automatically for this session.
+      - generic: Your consultation is in progress.

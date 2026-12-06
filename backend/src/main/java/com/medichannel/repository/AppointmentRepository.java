@@ -5,37 +5,83 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
 import java.util.List;
+import java.util.Collection;
+import com.medichannel.enums.AppointmentStatus;
 import java.util.Optional;
 import java.util.UUID;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID> {
+        // Member 4 integration: internal scalar projection, never a public patient list.
+        interface QueuePositionRow {
+                UUID getSessionId();
+                UUID getAppointmentId();
+                int getAppointmentNumber();
+                AppointmentStatus getStatus();
+        }
 
-    @Query("select coalesce(max(a.appointmentNumber), 0) from Appointment a where a.session.id = :sessionId")
-    int findMaxNumberBySessionId(@Param("sessionId") UUID sessionId);
+        @Query("""
+                        select a.session.id as sessionId, a.id as appointmentId,
+                               a.appointmentNumber as appointmentNumber, a.status as status
+                        from Appointment a where a.session.id in :sessionIds
+                        """)
+        List<QueuePositionRow> findQueuePositions(@Param("sessionIds") Collection<UUID> sessionIds);
 
-    @Query("""
-            select count(a) from Appointment a
-            where a.session.id = :sessionId
-              and a.status <> com.medichannel.enums.AppointmentStatus.CANCELLED
-            """)
-    long countActiveBySessionId(@Param("sessionId") UUID sessionId);
+        // Member 4 integration: scalar lookup avoids loading stale lifecycle entities before locking.
+        @Query("select a.session.id from Appointment a where a.id = :id")
+        Optional<UUID> findSessionIdById(@Param("id") UUID id);
 
-    List<Appointment> findBySessionIdOrderByAppointmentNumberAsc(UUID sessionId);
 
-    @EntityGraph(attributePaths = {"patient", "patient.user"})
-    @Query("SELECT a FROM Appointment a WHERE a.session.id = :sessionId ORDER BY a.appointmentNumber ASC")
-    List<Appointment> findQueueBySessionId(@Param("sessionId") UUID sessionId);
+        @Query("select coalesce(max(a.appointmentNumber), 0) from Appointment a where a.session.id = :sessionId")
+        int findMaxNumberBySessionId(@Param("sessionId") UUID sessionId);
 
-    @EntityGraph(attributePaths = {
-            "patient",
-            "patient.user",
-            "session",
-            "session.doctor",
-            "session.doctor.user",
-            "session.doctor.specialisation",
-            "session.room"
-    })
-    Optional<Appointment> findWithDetailsById(UUID id);
+        @Query("""
+                        select count(a) from Appointment a
+                        where a.session.id = :sessionId
+                          and a.status <> com.medichannel.enums.AppointmentStatus.CANCELLED
+                        """)
+        long countActiveBySessionId(@Param("sessionId") UUID sessionId);
+
+        List<Appointment> findBySessionIdOrderByAppointmentNumberAsc(UUID sessionId);
+
+        @EntityGraph(attributePaths = { "patient", "patient.user" })
+        @Query("SELECT a FROM Appointment a WHERE a.session.id = :sessionId ORDER BY a.appointmentNumber ASC")
+        List<Appointment> findQueueBySessionId(@Param("sessionId") UUID sessionId);
+
+        @EntityGraph(attributePaths = {
+                        "patient",
+                        "patient.user",
+                        "session",
+                        "session.doctor",
+                        "session.doctor.user",
+                        "session.doctor.specialisation",
+                        "session.room"
+        })
+        Optional<Appointment> findWithDetailsById(UUID id);
+
+        @EntityGraph(attributePaths = {
+                        "patient",
+                        "patient.user",
+                        "session",
+                        "session.doctor",
+                        "session.doctor.user",
+                        "session.doctor.specialisation",
+                        "session.room"
+        })
+        @Query("""
+                        SELECT a FROM Appointment a
+                        WHERE a.patient.user.id = :userId
+                        ORDER BY a.session.sessionDate DESC,
+                                 a.session.startTime DESC
+                        """)
+        List<Appointment> findMyAppointments(
+                        @Param("userId") UUID userId);
+
+        @Lock(LockModeType.PESSIMISTIC_WRITE)
+        @Query("SELECT a FROM Appointment a WHERE a.id = :id")
+        Optional<Appointment> findByIdForUpdate(
+                        @Param("id") UUID id);
+
 }

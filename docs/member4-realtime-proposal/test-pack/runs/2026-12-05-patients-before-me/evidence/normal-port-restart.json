@@ -1,0 +1,12 @@
+{
+  "backend": 8080,
+  "status": 200,
+  "noStore": true,
+  "newFieldsPresent": true,
+  "physicalExample": {
+    "appointmentId": "00f4c8cf-6d3d-4a55-86d8-84877d9c5cc7",
+    "appointmentNumber": 4,
+    "nowServing": 3,
+    "patientsBeforeMe": 1
+  }
+}

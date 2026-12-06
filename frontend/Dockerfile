@@ -15,7 +15,12 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
-RUN npm run build
+# Member 4 integration: the browser endpoint is embedded by Next.js at build time.
+# Compose supplies the local default; hosted builds supply their public HTTPS /ws endpoint.
+ARG NEXT_PUBLIC_WS_URL
+ENV NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL
+
+RUN test -n "$NEXT_PUBLIC_WS_URL" && npm run build
 
 # Runner stage
 FROM node:22-alpine AS runner
