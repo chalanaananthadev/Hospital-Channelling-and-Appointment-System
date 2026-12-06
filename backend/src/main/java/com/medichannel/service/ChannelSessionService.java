@@ -350,8 +350,13 @@ public class ChannelSessionService {
         List<UUID> affectedIds = new ArrayList<>();
 
         for (Appointment appointment : appointments) {
-            if (appointment.getStatus() != AppointmentStatus.CANCELLED
-                    && appointment.getStatus() != AppointmentStatus.COMPLETED) {
+            // Member 4 integration: only unresolved visits are affected recipients.
+            // Preserve completed, no-show and previously cancelled history.
+            AppointmentStatus status = appointment.getStatus();
+            boolean cancellable = status == AppointmentStatus.BOOKED
+                    || status == AppointmentStatus.ARRIVED
+                    || status == AppointmentStatus.IN_CONSULTATION;
+            if (cancellable) {
                 appointment.setStatus(AppointmentStatus.CANCELLED);
                 appointment.setCancelledAt(now);
                 updatedAppointments.add(appointment);

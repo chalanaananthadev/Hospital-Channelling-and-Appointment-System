@@ -125,6 +125,17 @@ class NotificationIntegrationTest {
                 SessionChangedEvent.ChangeType.UPDATED, SessionStatus.OPEN, 0, 5, List.of(data.a.getId()))));
         assertTrue(data.rows.isEmpty());
     }
+    @Test void cancellationDoesNotRewriteOrNotifyNoShowAndCompletedPatients() {
+        data.bookings.get(0).setStatus(AppointmentStatus.NO_SHOW);
+        data.bookings.get(1).setStatus(AppointmentStatus.COMPLETED);
+        sessions().cancelSession(data.session.getId(), data.a, "127.0.0.1");
+        assertEquals(AppointmentStatus.NO_SHOW, data.bookings.get(0).getStatus());
+        assertEquals(AppointmentStatus.COMPLETED, data.bookings.get(1).getStatus());
+        assertEquals(1, data.rows.size());
+        AppNotification notification = data.rows.values().iterator().next();
+        assertEquals(data.bookings.get(2).getPatient().getUser().getId(), notification.getUser().getId());
+        assertEquals(NotificationType.SESSION_CANCELLED, notification.getNotificationType());
+    }
     @Test void storeOrDeliveryFailuresDoNotUndoTheBusinessAction() {
         data.failSave = true; assertDoesNotThrow(this::call); assertTrue(data.rows.isEmpty());
         data.failSave = false; data.failDelivery = true; assertDoesNotThrow(this::call);

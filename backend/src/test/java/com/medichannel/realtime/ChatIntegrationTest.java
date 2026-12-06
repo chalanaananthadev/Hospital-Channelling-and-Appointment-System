@@ -94,6 +94,16 @@ class ChatIntegrationTest {
         assertFalse(d.consultation.isReadOnly());
     }
     @Test void noShowDisablesSending(){context.getBean(DoctorWorkspaceService.class).markNoShow(d.doctorUser.getId(),d.session.getId(),d.a.getId());assertThrows(ApiException.class,this::send);}
+    @Test void sessionCancellationPreservesNoShowHistoryAndRejectsFurtherSendingAndTyping(){
+        send();
+        context.getBean(DoctorWorkspaceService.class).markNoShow(d.doctorUser.getId(),d.session.getId(),d.a.getId());
+        context.getBean(ChannelSessionService.class).cancelSession(d.session.getId(),d.doctorUser,"127.0.0.1");
+        assertEquals(AppointmentStatus.NO_SHOW,d.a.getStatus());
+        assertEquals(1,chat.history(d.a.getId(),d.patient,null).messages().size());
+        assertTrue(chat.history(d.a.getId(),d.patient,null).readOnly());
+        assertThrows(ApiException.class,this::send);
+        assertThrows(ApiException.class,()->chat.typing(d.a.getId(),d.patient,true));
+    }
     @Test void endedSessionAndReadOnlyConsultationRejectWrites(){
         d.session.setStatus(SessionStatus.COMPLETED); assertThrows(ApiException.class,this::send);
         d.session.setStatus(SessionStatus.IN_PROGRESS);d.consultation.setReadOnly(true);assertThrows(ApiException.class,this::send);
@@ -156,6 +166,7 @@ class ChatIntegrationTest {
         @Bean AuditService audit(){return new AuditService(SessionRealtimeIntegrationTest.Data.proxy(AuditLogRepository.class,(n,a)->a[0]));}
         @Bean ConsultationService clinical(Data d,AuditService a,ApplicationEventPublisher e,ConsultationChatLock l){return new ConsultationService(d.consultations(),d.appointments(),new MedicalPrivacyGuard(),a,e,l);}
         @Bean DoctorWorkspaceService workspace(Data d,ApplicationEventPublisher e,ConsultationChatLock l){return new DoctorWorkspaceService(null,d.sessions(),d.appointments(),d.consultations(),e,l);}
+        @Bean ChannelSessionService sessions(Data d,AuditService a,ApplicationEventPublisher e,ConsultationChatLock l){return new ChannelSessionService(d.sessions(),null,null,d.appointments(),a,e,l);}
         @Bean SecurityFilterChain security(HttpSecurity http)throws Exception{return http.csrf(c->c.disable()).authorizeHttpRequests(a->a.anyRequest().authenticated()).build();}
     }
     static class Data {
@@ -180,6 +191,7 @@ class ChatIntegrationTest {
             case "findByIdForUpdate"->{locks.add("appointment");yield Optional.of(a);}
             case "findWithDetailsById"->Optional.of(a);
             case "findQueueBySessionId","findBySessionIdOrderByAppointmentNumberAsc"->List.of(a);
+            case "countActiveBySessionId"->a.getStatus()==AppointmentStatus.CANCELLED?0L:1L;
             case "save"->args[0];default->throw new UnsupportedOperationException(n);
         });}
         ChannelSessionRepository sessions(){return SessionRealtimeIntegrationTest.Data.proxy(ChannelSessionRepository.class,(n,args)->switch(n){
