@@ -25,7 +25,7 @@ spring:
       mode: never
 
 server:
-  port: ${PORT:8080}
+  port: ${BACKEND_PORT:${PORT:8080}}
   # Render/reverse proxy is the trusted upstream
   forward-headers-strategy: native
   compression:

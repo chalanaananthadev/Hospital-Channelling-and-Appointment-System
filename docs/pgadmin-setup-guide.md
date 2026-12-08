@@ -86,7 +86,7 @@ Under **`medichannel` -> Schemas -> public -> Tables**, you will see all **13 re
 1. In the same Query Tool (or open a new Query Tool on `medichannel`), clear the editor.
 2. Open or copy the contents of **`database/seed-data.sql`**:
    - Seeds 15 hospital specialisations (Cardiology, Dermatology, ENT, etc.)
-   - Seeds 5 hospital consultation rooms (Room 101, Room 102, etc.)
+   - Seeds 7 hospital consultation rooms (Room 101–203, Paediatric Clinic, Neurology Suite)
 3. Click **Execute (F5)** ▶.
 4. Output will confirm the rows are inserted.
 
@@ -94,22 +94,15 @@ Under **`medichannel` -> Schemas -> public -> Tables**, you will see all **13 re
 
 ## 6. Configure Spring Boot Backend Connection
 
-In `backend/src/main/resources/application.yml` (or via `.env` file):
+Run `.\scripts\setup-env.ps1` (Windows) or `./scripts/setup-env.sh` (macOS/Linux) from the repository root, or configure `.env` manually in the repository root (or `backend/.env` — Spring Boot loads both automatically):
 
-```yaml
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/medichannel?sslmode=disable
-    username: postgres
-    password: YOUR_POSTGRES_PASSWORD_HERE
-```
-
-If you set an environment variable or create a `backend/.env` file:
 ```env
 DATABASE_URL=jdbc:postgresql://localhost:5432/medichannel?sslmode=disable
 DATABASE_USERNAME=postgres
 DATABASE_PASSWORD=YOUR_POSTGRES_PASSWORD_HERE
 ```
+
+*(Ensure `AES_256_KEY`, `HMAC_SHA256_KEY`, `JWT_SECRET`, and `ADMIN_PASSWORD` are also set in `.env` — the setup script generates the cryptographic keys automatically.)*
 
 ---
 

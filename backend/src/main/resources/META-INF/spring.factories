@@ -1,0 +1,4 @@
+org.springframework.boot.env.EnvironmentPostProcessor=\
+com.medichannel.config.DotenvEnvironmentPostProcessor
+org.springframework.boot.diagnostics.FailureAnalyzer=\
+com.medichannel.config.EnvironmentConfigurationFailureAnalyzer

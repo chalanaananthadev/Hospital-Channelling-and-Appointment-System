@@ -19,7 +19,18 @@ public class HmacSha256Hasher {
     private final byte[] hmacKey;
 
     public HmacSha256Hasher(@Value("${medichannel.crypto.hmac-key}") String hmacKeyBase64) {
-        byte[] decoded = Base64.getDecoder().decode(hmacKeyBase64);
+        if (hmacKeyBase64 == null || hmacKeyBase64.isBlank()) {
+            throw new IllegalStateException("HMAC_SHA256_KEY must be provided via medichannel.crypto.hmac-key");
+        }
+        if (hmacKeyBase64.startsWith("CHANGE_ME_")) {
+            throw new IllegalStateException("HMAC_SHA256_KEY must be replaced with a Base64-encoded 32-byte key (run scripts/setup-env)");
+        }
+        byte[] decoded;
+        try {
+            decoded = Base64.getDecoder().decode(hmacKeyBase64);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalStateException("HMAC_SHA256_KEY must be a valid Base64 string", e);
+        }
         if (decoded.length < 32) {
             throw new IllegalStateException("HMAC_SHA256_KEY must be a Base64-encoded key of at least 32 bytes");
         }
