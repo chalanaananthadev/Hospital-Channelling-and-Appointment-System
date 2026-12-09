@@ -61,14 +61,14 @@ Hospital Channelling and Appointment System/
 
 ---
 
-## 3. Quick Start: Local PostgreSQL & pgAdmin 4
+## 3. Quick Start (Local Development)
 
 ### Step 1: Ensure PostgreSQL Service Is Running
 Open Windows PowerShell as Administrator:
 ```powershell
 net start postgresql-x64-18
 ```
-*(Or open `services.msc` and ensure `postgresql-x64-18` is Started)*.
+*(Or open `services.msc` and ensure `postgresql-x64-18` is Started, or double-click `start-postgres-service.bat` as Administrator).*
 
 ### Step 2: Initialize Database via pgAdmin 4
 1. Open **pgAdmin 4**.
@@ -76,25 +76,43 @@ net start postgresql-x64-18
 3. Right-click **Databases** -> **Create** -> **Database...** -> name it **`medichannel`**.
 4. Open the **Query Tool** on `medichannel`:
    - Open and execute `database/schema.sql` (Creates all 13 tables).
-   - Open and execute `database/seed-data.sql` (Seeds specialisations and rooms).
-5. For full details with screenshots/tips, see [docs/pgadmin-setup-guide.md](file:///d:/sem 4/Full stack development/assigment2/Hospital Channelling and Appointment System/docs/pgadmin-setup-guide.md).
+   - Open and execute `database/seed-data.sql` (Seeds 15 specialisations and 7 rooms).
+5. For full details with screenshots/tips, see [docs/pgadmin-setup-guide.md](docs/pgadmin-setup-guide.md).
 
-### Step 3: Configure Environment Variables
-Copy `.env.example` to `.env` (or configure in your shell / IDE):
-```env
-DATABASE_URL=jdbc:postgresql://localhost:5432/medichannel?sslmode=disable
-DATABASE_USERNAME=postgres
-DATABASE_PASSWORD=CHANGE_ME_DATABASE_PASSWORD
-AES_256_KEY=CHANGE_ME_base64_32_bytes
-HMAC_SHA256_KEY=CHANGE_ME_base64_32_bytes
-JWT_SECRET=CHANGE_ME_base64_48_bytes
+### Step 3: Generate `.env` and `frontend/.env.local` (One Command)
+Run the setup script from the repository root to generate fresh cryptographic keys (`AES_256_KEY`, `HMAC_SHA256_KEY`, `JWT_SECRET`) and create `.env` + `frontend/.env.local`:
+```powershell
+# Windows PowerShell
+.\scripts\setup-env.ps1
 ```
+```bash
+# macOS / Linux / Git Bash
+./scripts/setup-env.sh
+```
+*(Or manually copy `.env.example` to `.env` and `frontend/.env.example` to `frontend/.env.local`, replacing all `CHANGE_ME_*` placeholders. Spring Boot automatically loads `.env` from the repository root or `backend/.env` when running via Maven, `java -jar`, IntelliJ, VS Code, or NetBeans — no manual shell export needed. Real OS environment variables always take precedence.)*
+
+### Step 4: Start the Backend & Frontend
+Requires **Java 21+** (JDK 21 LTS recommended) and **Node.js 22+**:
+```powershell
+# Terminal 1 — Backend API & WebSockets (http://localhost:8080)
+cd backend
+mvn spring-boot:run
+```
+```powershell
+# Terminal 2 — Frontend Web App (http://localhost:3000)
+cd frontend
+npm install
+npm run dev
+```
+- Backend health check: `http://localhost:8080/api/health` (`{"status":"UP","service":"medichannel-api"}`)
+- Web application: `http://localhost:3000`
+- Demo accounts (when `SEED_DEMO=true`): [docs/instructions/demo-accounts-and-dummy-data.txt](docs/instructions/demo-accounts-and-dummy-data.txt)
 
 ---
 
 ## 4. Environment Variables
 
-All secrets must be provided via environment variables or a local `.env` file (which is git-ignored). **Never commit real secret values to GitHub.**
+All secrets must be provided via OS environment variables or a local `.env` file (git-ignored and auto-loaded by Spring Boot). **Never commit real secret values to GitHub.**
 
 | Variable Name | Required | Default / Fallback | How to Generate / Description |
 | :--- | :---: | :--- | :--- |
@@ -111,16 +129,17 @@ All secrets must be provided via environment variables or a local `.env` file (w
 | `SEED_DEMO` | No | `false` | Set to `true` to seed fictional doctor, manager, and patient accounts |
 | `SEED_PASSWORD` | Optional | *None* | Required if `SEED_DEMO=true` (initial password for demo accounts) |
 | `FRONTEND_URL` | No | `http://localhost:3000` | Allowed CORS origin for Spring Boot |
-| `API_URL` | No | `http://localhost:8080` | Backend API URL used by Next.js Route Handlers |
-| `PORT` | No | `8080` | Backend HTTP listening port |
+| `API_URL` | No | `http://localhost:8080` | Backend API URL used by Next.js Route Handlers (in `frontend/.env.local`) |
+| `NEXT_PUBLIC_WS_URL` | No | `http://localhost:8080/ws` | WebSocket SockJS endpoint used by the browser (in `frontend/.env.local`) |
+| `BACKEND_PORT` | No | `8080` | Backend HTTP listening port (falls back to `PORT` on cloud hosts like Render) |
 | `COOKIE_SECURE` | No | `false` | Set `true` in production (HTTPS) for `Secure` cookie flag |
 | `PUBLIC_CACHE_TTL_SECONDS` | No | `120` | Caffeine cache TTL for public doctor and specialisation catalog |
 
 ---
 
-## 4. Running with Docker Compose (Alternative)
+## 5. Running with Docker Compose (Alternative)
 
-If you have Docker Desktop installed, run the entire stack (PostgreSQL + Backend + Frontend):
+If you have Docker Desktop installed, ensure `.env` exists in the repository root (`.\scripts\setup-env.ps1` / `./scripts/setup-env.sh`), then run:
 ```bash
 docker compose up -d --build
 ```
@@ -130,7 +149,7 @@ docker compose up -d --build
 
 ---
 
-## 5. Security Architecture Highlights (Leader Implementation)
+## 6. Security Architecture Highlights (Leader Implementation)
 
 1. **AES-256-GCM JPA AttributeConverter**:
    - Random 12-byte IV generated per field write (`SecureRandom`).
@@ -160,7 +179,7 @@ docker compose up -d --build
 
 ---
 
-## 6. Live Deployment Links
+## 7. Live Deployment Links
 
 | Component | Platform | URL |
 | :--- | :--- | :--- |

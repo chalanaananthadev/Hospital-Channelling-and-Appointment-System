@@ -41,7 +41,7 @@ export function OperationalQueueMonitor({ date, title = "Live session monitor", 
       <div className={styles.controls}>{!date && <label>Session date<input type="date" value={day} onChange={event => setSelectedDate(event.target.value)} /></label>}
         <button type="button" onClick={live.refresh} disabled={live.syncing || !userId}>Refresh</button></div>
     </div>
-    {!userId && <p>Sign in with a manager or administrator account to view operations.</p>}
+    {!userId && <p>Sign in with a manager account to view operations.</p>}
     {live.error && <p className={styles.error} role="alert">{live.error}. {rows ? "Last known values remain visible." : "No current session data is available."}</p>}
     {userId && !rows && !live.error && <p>Loading session activity…</p>}
     {summary && <dl className={styles.monitorStats} aria-label="Operations summary">

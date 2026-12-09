@@ -23,7 +23,10 @@ public class JwtService {
             @Value("${medichannel.jwt.secret}") String secret,
             @Value("${medichannel.jwt.expiration-ms}") long expirationMs
     ) {
-        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+        if (secret == null || secret.isBlank() || secret.startsWith("CHANGE_ME_")) {
+            throw new IllegalStateException("JWT_SECRET must be configured with a real secret (run scripts/setup-env or replace CHANGE_ME_ placeholder)");
+        }
+        if (secret.getBytes(StandardCharsets.UTF_8).length < 32) {
             throw new IllegalStateException("JWT_SECRET must be at least 32 characters");
         }
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));

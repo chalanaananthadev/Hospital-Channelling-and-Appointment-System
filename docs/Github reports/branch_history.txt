@@ -1,0 +1,133 @@
+* 79752bb (HEAD -> chalana, origin/main, origin/chalana, origin/HEAD, main) docs(chalana): update all_code archives with latest merged codebase
+*   54b43e6 Merge pull request #10 from chalanaananthadev/main
+|\  
+| *   61bf608 Merge pull request #9 from chalanaananthadev/chalana
+| |\  
+| |/  
+|/|   
+* | af65969 Merge pull request #8 from chalanaananthadev/main
+|\| 
+| *   1701673 chore(merge): resolve AppointmentService conflict with main
+| |\  
+| | *   47cc6ce Merge pull request #6 from chalanaananthadev/MohamedSareek
+| | |\  
+| | | * 72d2def (origin/MohamedSareek) feat: update button to link to Post-Visit Records for viewing consultation summaries
+| | | * f11c3f0 feat: create PostVisitPage for displaying consultation summary and prescription details
+| | | * 354a39b feat: add rating functionality for completed appointments with link to feedback page
+| | | * 8e03fe3 feat: implement FeedbackService for submitting and managing feedback on appointments
+| | | * 8bec58c feat: add methods to find and check existence of feedback by appointment ID in FeedbackRepository
+| | | * 0ce68b2 feat: add FeedbackResponse DTO for handling feedback responses
+| | | * 309ff69 feat: add FeedbackRequest DTO for feedback submission
+| | | * 5ddbeab feat: add FeedbackController for submitting feedback on appointments
+| * | | c796ded (origin/Supun-Jayawardana, Supun-Jayawardana) docs(member4): record accepted fixes and verified recovery
+| * | | 4de901b fix(sessions): preserve terminal visits during cancellation
+| * | | c52a7a7 fix(doctor-ui): correct tab contrast and terminal queue indicators
+| * | | 99cefbb fix(realtime): recover broker failures without clearing login
+| * | | 2404527 docs(member4): finalise team ownership and acceptance handoff
+| * | | 59adc1e docs(verification): record criteria audit and executed test evidence
+| * | | cea145e feat(realtime-ui): display private queue position and stale states
+| * | | 4e804d1 feat(queue): calculate owned patients-before-me counts
+| * | | 2b45ae2 docs(member4): record UI alignment and demo-account test plan
+| * | | 33ad440 fix(ui): prevent shared navigation overflow on mobile
+| * | | a29cc74 feat(portals): align doctor workspace and manager overview
+| * | | 629090c feat(patient): align dashboard search and appointment cards
+| * | | 499736a feat(realtime-ui): add shared presentation and state components
+| * | | fed43fb docs(member4): record UI Block 1 delivery and verification
+| * | | c0c4dab feat(patient): connect dashboard shortcuts to owned consultation chat
+| * | | c855720 feat(ui): add reusable patient dashboard consultation and alert panels
+| * | | 2dae5f0 docs(member4): record walkthrough findings and verified fixes
+| * | | 6e209ef fix(booking): align confirmation with appointment response
+| * | | db08ad3 fix(doctor): handle empty serving numbers consistently
+| * | | 88cc1eb fix(auth): prevent native GET login submissions
+| * | | 77a6a86 docs(realtime): document Block 9 configuration and verification preparation
+| * | | 62426e6 ci: validate realtime features and verification tooling
+| * | | 0a6ebf7 feat(tooling): add local and hosted realtime connectivity checks
+| * | | 466d954 build(frontend): configure realtime endpoints for local and hosted builds
+| * | | 1e00947 docs(realtime): document Block 8 chat delivery and lifecycle contracts
+| * | | 84791d6 feat(ui): connect consultation chat and preserve clinical drafts
+| * | | f03a5ed feat(chat): add reusable frontend chat state and components
+| * | | 3aeeb6f feat(chat): add private consultation messaging and lifecycle locking
+| * | | 9d390d1 docs(realtime): record Block 7 delivery and notification integration
+| * | | 385f149 feat(ui): connect appointment alerts and refresh account navigation
+| * | | 8557a9c feat(notifications): add shared frontend notification state and components
+| * | | 2f1e74d feat(notifications): add private appointment alerts and owned history
+| * | | 81a1105 docs(realtime): document team integration and Block 6 delivery
+| * | | 0f96dea feat(ui): connect patient doctor and manager screens to live updates
+| * | | cf44327 feat(realtime): add reusable live data hooks and components
+| * | | 7a1eec1 feat(realtime): add committed session updates and monitoring APIs
+| * | | 572295d feat(realtime): add shared frontend connection provider
+| * | | b4ded88 feat(realtime): add Member 4 connection security foundation
+| * | | f706057 Suggestions from member 4 after reviewing existing UI for web socket and assigned tasks - approval for leader
+| * | |   2082969 (origin/test) Merge pull request #3 from chalanaananthadev/MohamedSareek
+| |\ \ \  
+| | | |/  
+| | |/|   
+| * | |   1ff1a81 (test) Merge pull request #2 from chalanaananthadev/MohamedSareek
+| |\ \ \  
+* | | | | ac1f86e docs(chalana): update all_code archives with merged main branch features
+* | | | |   8d398b0 chore(merge): merge origin/main into chalana preserving hardened security configs
+|\ \ \ \ \  
+| | |_|_|/  
+| |/| | |   
+| * | | |   5fe38bc Merge pull request #5 from chalanaananthadev/MohamedSareek
+| |\ \ \ \  
+| | |/ / /  
+| |/| | /   
+| | | |/    
+| | |/|     
+| | * | 0d1c3d6 feat: add total appointment count display in PatientHome component
+| | * | dc25308 feat: implement appointment cancellation functionality in MyAppointmentsPage
+| | * | d5b9ae4 feat: implement cancel appointment functionality in AppointmentService
+| | * | e2a9d91 feat: reorganize AppointmentRepository methods and add pessimistic locking for appointment retrieval
+| | * | cf4d4d3 feat: add cancel appointment functionality to AppointmentController
+| | * | c776c3d feat: add PatientAppointment interface to define appointment details
+| | * | 08c3038 feat: add appointment booking functionality in PublicDoctorSearch component
+| | * | 0e40147 feat: implement PatientHome component to display and manage patient appointments
+| | * | 8d57883 feat: create MyAppointmentsPage component for displaying patient appointments
+| | * | 35c28e5 refactor: improve comments and formatting in AppointmentService
+| | * | c315024 feat: rename method to findMyAppointments and change order to descending by session date and time
+| | * | 9a469e9 refactor: reorganize imports and improve code formatting in AppointmentController
+| | |/  
+| | * eba5b1d feat: implement AppointmentService for managing appointment bookings and retrieval
+| | * c501893 feat: add method to retrieve all appointments for a patient ordered by session date and time
+| | * bc84320 feat: add BookingRequest, BookingResponse, and PatientAppointmentResponse records for appointment management
+| | * 62fc928 feat: add AppointmentController for managing patient appointments
+| | * 90cec20 fix: update DATABASE_URL in .env.example for correct PostgreSQL port
+| | * 8a1abd0 feat: enhance PatientHome component with dashboard statistics and quick actions
+| | * 2428f1b feat: enhance RegisterPage with improved validation and user experience
+| | * 2d7d546 feat: add NoticeBanner and PublicDoctorSearch components for displaying hospital notices and searching doctors
+| | * 174efcf fix: update database connection details and improve audit logging in AuthService
+| | * 21d863b (origin/Lakshan-hub) fix: update environment configuration with actual values for database and JWT secrets
+| | * daca3ff feat: add ConsultationPad and DoctorCockpit components for clinical consultation management
+| | * 410b3a6 Refactor code structure for improved readability and maintainability
+| | * 0077a43 feat: Implement consultation management with ConsultationController, service, and DTOs
+| | * 39b70e7 feat: Enhance doctor workspace functionality with session management and queue handling
+| | * c3cc59b feat: Implement session management features including creation, update, delay, and cancellation
+| | * 76609af feat: implement ManagerCatalogController and ManagerCatalogService with CRUD operations for doctors, rooms, and specialisations
+| | * 40c4e76 feat: add Doctor, Room, and Specialisation management DTOs and validation logic
+| |/  
+| *   cc9fef6 (origin/Dilshan-Madusanka) Merge pull request #1 from chalanaananthadev/chalana
+| |\  
+* | | 8ed94a5 docs(chalana): clean and synchronize complete project code archive for AI analysis
+| |/  
+|/|   
+* | adc705a docs(chalana): synchronize all_code archives with latest room repository and seeder changes
+* | c3c75ce fix(seed): ensure room repository lookup and match notification types
+* | cf159ad (feature/coresec-hardening) docs(chalana): update complete project code archives in markdown and text formats
+* | e284a43 feat(seed): expand comprehensive demo clinical dataset for evaluation
+* | ecf9f86 docs(architecture): align environment specifications, security contracts, and checklists
+* | cc9e914 feat(core): add repository locking helpers and comprehensive security access tests
+* | a2a8ca5 feat(auth): implement change-password endpoint with audit logging and frontend form
+* | 212d66a fix(audit): forward client ip from nextjs handlers and use native remote address
+* | 6bb00ea feat(auth): implement frontend middleware route protection, logout button, and header
+* | 927a53f feat(audit): enforce audit log immutability via database triggers and entity constraints
+* | 446384f fix(api): map client exceptions to accurate HTTP status codes in GlobalExceptionHandler
+* | b4b10ff fix(cache): resolve Spring proxy self-invocation bug with dedicated PublicDoctorCatalogCache
+* | 3a76140 fix(security): remove hard-coded secret defaults and enforce runtime configuration
+* | abf7d5c docs(archive): add consolidated all_code archive for AI review
+* | 66678ca feat(ui): display minimal Hello World status message on home screen
+|/  
+* 4585911 feat(core): enhance entities, verify account lockout and UI test banner
+* 011d238 docs: add architecture documentation and GitHub Actions CI workflow
+* 42363ca feat(database): initialize medichannel database with 13 tables and configure connection
+* 662176a chore: initial monorepo architecture, security baseline, and db schema

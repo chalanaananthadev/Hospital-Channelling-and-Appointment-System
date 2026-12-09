@@ -1,7 +1,7 @@
 # MEDICHANNEL - COMPLETE MONOREPO SOURCE CODE & ARCHITECTURE ARCHIVE
 # Lanka Care Hospital, Colombo | IT404050 Full Stack Development Assignment 2
 # Author / Group Leader: Chalana Ananthadev (Member 1: Architecture, Security, Caching, Infra)
-# Date: 2026-12-06T07:05:40.336Z
+# Date: 2026-12-06T19:36:29.583Z
 # Total Files Included: 323
 
 ================================================================================
@@ -761,6 +761,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -864,15 +865,11 @@ public class DataSeeder implements ApplicationRunner {
     }
 
     private void seedRichDemoDataset(UserAccount admin) {
-        // Idempotency: skip if already seeded
-        if (appointmentRepository.count() > 0) {
-            return;
-        }
-
-        // 1. Manager (mustChangePassword = true for testing change-password flow)
+        // 1. Managers (manager@lankacare.lk requires password change; manager.kasun is ready immediately)
         ensureUser("manager@lankacare.lk", "Nimali Fernando", seedPassword, Role.MANAGER, true);
+        ensureUser("manager.kasun@lankacare.lk", "Kasun Wijesinghe", seedPassword, Role.MANAGER, false);
 
-        // 2. Three Doctors in distinct specialisations
+        // 2. Four Doctors in distinct specialisations
         UserAccount doc1User = ensureUser("doctor.kavindu@lankacare.lk", "Dr. Kavindu Perera", seedPassword, Role.DOCTOR, false);
         Doctor doctor1 = ensureDoctor(
                 doc1User,
@@ -903,6 +900,16 @@ public class DataSeeder implements ApplicationRunner {
                 "Consultant paediatrician with 12+ years experience in child healthcare."
         );
 
+        UserAccount doc4User = ensureUser("doctor.nuwan@lankacare.lk", "Dr. Nuwan Fernando", seedPassword, Role.DOCTOR, false);
+        Doctor doctor4 = ensureDoctor(
+                doc4User,
+                "Neurology",
+                "SLMC-61205",
+                "MBBS (Colombo), MD (Neurology)",
+                new BigDecimal("4000.00"),
+                "Consultant neurologist specialising in headache, stroke, and nerve disorders."
+        );
+
         // 3. Four Patients (diverse NIC formats: new 12-digit and old 9-digit + V/X)
         UserAccount p1User = ensureUser("patient.amaya@lankacare.lk", "Amaya Silva", seedPassword, Role.CUSTOMER, false);
         Patient patient1 = ensurePatient(p1User, "199512345678", "1995-12-03", Gender.FEMALE, "0771234567", "12 Flower Road, Colombo 07");
@@ -919,9 +926,23 @@ public class DataSeeder implements ApplicationRunner {
         // 4. Rooms
         Room room101 = roomRepository.findByName("Room 101").orElse(null);
         Room room102 = roomRepository.findByName("Room 102").orElse(null);
+        Room room201 = roomRepository.findByName("Room 201").orElse(null);
 
-        // 5. Sessions: Today Morning, Today Evening, Tomorrow Morning, Next Week Cancelled
         LocalDate today = LocalDate.now();
+
+        // Ensure open demo sessions & notices exist idempotently
+        ensureOpenDemoSession(doctor3, null, today, LocalTime.of(18, 30), LocalTime.of(20, 30),
+                SessionType.ONLINE, 10, 12);
+        ensureOpenDemoSession(doctor4, room201, today.plusDays(1), LocalTime.of(9, 0), LocalTime.of(12, 0),
+                SessionType.PHYSICAL, 12, 15);
+        seedNotice(admin);
+
+        // Idempotency for sample appointment/clinical history
+        if (appointmentRepository.count() > 0) {
+            return;
+        }
+
+        // 5. Core Sessions: Today Morning, Today Evening, Tomorrow Morning, Next Week Cancelled
 
         ChannelSession session1 = new ChannelSession();
         session1.setDoctor(doctor1);
@@ -1193,21 +1214,22 @@ public class DataSeeder implements ApplicationRunner {
     }
 
     private void seedRooms() {
-        if (roomRepository.count() > 0) {
-            return;
-        }
         Map<String, String> rooms = Map.of(
                 "Room 101", "Block A, Ground Floor",
                 "Room 102", "Block A, Ground Floor",
                 "Room 201", "Block B, First Floor",
                 "Room 202", "Block B, First Floor",
-                "Paediatric Clinic", "Block C, Ground Floor"
+                "Room 203", "Block B, First Floor",
+                "Paediatric Clinic", "Block C, Ground Floor",
+                "Neurology Suite", "Block A, Second Floor"
         );
         rooms.forEach((name, location) -> {
-            Room room = new Room();
-            room.setName(name);
-            room.setLocation(location);
-            roomRepository.save(room);
+            if (roomRepository.findByName(name).isEmpty()) {
+                Room room = new Room();
+                room.setName(name);
+                room.setLocation(location);
+                roomRepository.save(room);
+            }
         });
     }
 
@@ -1268,13 +1290,59 @@ public class DataSeeder implements ApplicationRunner {
                 });
     }
 
-    private void seedNotice(UserAccount admin) {
-        if (!noticeRepository.findByPublishedTrueOrderByPublishedAtDesc().isEmpty()) {
+    private void ensureOpenDemoSession(
+            Doctor doctor,
+            Room room,
+            LocalDate date,
+            LocalTime startTime,
+            LocalTime endTime,
+            SessionType type,
+            int maxPatients,
+            int minutesPerPatient
+    ) {
+        if (channelSessionRepository.countDoctorOverlaps(doctor.getId(), date, startTime, endTime, null) > 0) {
             return;
         }
+        if (room != null && channelSessionRepository.countRoomOverlaps(room.getId(), date, startTime, endTime, null) > 0) {
+            return;
+        }
+        ChannelSession session = new ChannelSession();
+        session.setDoctor(doctor);
+        session.setRoom(room);
+        session.setSessionDate(date);
+        session.setStartTime(startTime);
+        session.setEndTime(endTime);
+        session.setSessionType(type);
+        session.setMaxPatients(maxPatients);
+        session.setMinutesPerPatient(minutesPerPatient);
+        session.setFee(doctor.getConsultationFee());
+        session.setStatus(SessionStatus.OPEN);
+        channelSessionRepository.save(session);
+    }
+
+    private void seedNotice(UserAccount admin) {
+        List<String> existingTitles = noticeRepository.findByPublishedTrueOrderByPublishedAtDesc()
+                .stream()
+                .map(Notice::getTitle)
+                .toList();
+        if (!existingTitles.contains("Channelling desk hours")) {
+            createPublishedNotice(admin, "Channelling desk hours",
+                    "The channelling centre is open 7:00-20:00 daily. Please arrive 15 minutes before your number.");
+        }
+        if (!existingTitles.contains("Online telehealth consultations")) {
+            createPublishedNotice(admin, "Online telehealth consultations",
+                    "Patients with PAID online appointments can join live doctor chat directly from My Appointments once the session starts.");
+        }
+        if (!existingTitles.contains("Neurology & Cardiology clinics open")) {
+            createPublishedNotice(admin, "Neurology & Cardiology clinics open",
+                    "Dr. Nuwan Fernando (Neurology) and Dr. Kavindu Perera (Cardiology) sessions are open for advance online booking.");
+        }
+    }
+
+    private void createPublishedNotice(UserAccount admin, String title, String body) {
         Notice notice = new Notice();
-        notice.setTitle("Channelling desk hours");
-        notice.setBody("The channelling centre is open 7:00–20:00 daily. Please arrive 15 minutes before your number.");
+        notice.setTitle(title);
+        notice.setBody(body);
         notice.setPublished(true);
         notice.setPublishedAt(Instant.now());
         notice.setCreatedBy(admin);
@@ -1386,7 +1454,7 @@ public class SecurityConfig {
                                 "/ws/**"
                         ).permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/manager/**").hasAnyRole("MANAGER", "ADMIN")
+                        .requestMatchers("/api/manager/**").hasRole("MANAGER")
                         .requestMatchers("/api/doctor/**").hasRole("DOCTOR")
                         .requestMatchers("/api/patient/**").hasRole("CUSTOMER")
                         .requestMatchers("/api/consultations/**", "/api/chat/**", "/api/clinical/**")
@@ -2049,7 +2117,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/manager")
-@PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
+@PreAuthorize("hasRole('MANAGER')")
 public class ManagerCatalogController {
 
     private final ManagerCatalogService managerCatalogService;
@@ -2218,7 +2286,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/manager/sessions")
-@PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
+@PreAuthorize("hasRole('MANAGER')")
 public class ManagerSessionController {
 
     private final ChannelSessionService sessionService;
@@ -5771,7 +5839,7 @@ public class RealtimeController {
     public ResponseEntity<?> snapshot(@PathVariable UUID sessionId) { return noStore(realtime.snapshot(sessionId)); }
 
     @GetMapping("/api/manager/realtime/sessions")
-    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> monitor(@RequestParam(required = false) LocalDate date) {
         return noStore(realtime.monitor(date == null ? LocalDate.now(ZoneId.of("Asia/Colombo")) : date));
     }
@@ -10232,8 +10300,12 @@ CREATE TRIGGER trg_audit_logs_no_truncate
 
 CREATE INDEX idx_sessions_doctor_date ON sessions (doctor_id, session_date);
 CREATE INDEX idx_sessions_room_date ON sessions (room_id, session_date);
+CREATE INDEX idx_doctors_specialisation ON doctors (specialisation_id, is_active);
 CREATE INDEX idx_appointments_session_status ON appointments (session_id, status);
+CREATE INDEX idx_appointments_patient ON appointments (patient_id, created_at DESC);
 CREATE INDEX idx_notifications_user_created ON notifications (user_id, created_at DESC);
+CREATE INDEX idx_feedback_doctor_status ON feedback (doctor_id, status);
+CREATE INDEX idx_notices_published ON notices (is_published, published_at DESC);
 CREATE INDEX idx_audit_logs_created ON audit_logs (created_at DESC);
 CREATE INDEX idx_chat_messages_consultation ON chat_messages (consultation_id, created_at);
 
@@ -10270,7 +10342,9 @@ INSERT INTO rooms (id, name, location) VALUES
     ('22222222-2222-4222-8222-222222222002', 'Room 102', 'Block A, Ground Floor'),
     ('22222222-2222-4222-8222-222222222003', 'Room 201', 'Block B, First Floor'),
     ('22222222-2222-4222-8222-222222222004', 'Room 202', 'Block B, First Floor'),
-    ('22222222-2222-4222-8222-222222222005', 'Paediatric Clinic', 'Block C, Ground Floor')
+    ('22222222-2222-4222-8222-222222222005', 'Paediatric Clinic', 'Block C, Ground Floor'),
+    ('22222222-2222-4222-8222-222222222006', 'Room 203', 'Block B, First Floor'),
+    ('22222222-2222-4222-8222-222222222007', 'Neurology Suite', 'Block A, Second Floor')
 ON CONFLICT (name) DO NOTHING;
 
 
@@ -11493,18 +11567,18 @@ class SessionRealtimeIntegrationTest {
     @Test void unknownSessionReturns404() throws Exception {
         mvc.perform(get("/api/public/realtime/sessions/" + UUID.randomUUID())).andExpect(status().isNotFound());
     }
-    @Test void managerMonitorRequiresStaffRoleAndContainsNoClinicalDetails() throws Exception {
-        mvc.perform(get("/api/manager/realtime/sessions").param("date", data.day.toString())
-                .with(user("patient").roles("CUSTOMER"))).andExpect(status().isForbidden());
-        for (String role : List.of("MANAGER", "ADMIN")) {
+    @Test void managerMonitorRequiresManagerRoleAndContainsNoClinicalDetails() throws Exception {
+        for (String forbiddenRole : List.of("CUSTOMER", "DOCTOR", "ADMIN")) {
             mvc.perform(get("/api/manager/realtime/sessions").param("date", data.day.toString())
-                    .with(user("staff").roles(role)))
-                    .andExpect(status().isOk()).andExpect(header().string("Cache-Control", "no-store"))
-                    .andExpect(jsonPath("$[0].doctorName").value("Demo doctor"))
-                    .andExpect(jsonPath("$[0].waiting").value(2))
-                    .andExpect(jsonPath("$[0].patientName").doesNotExist())
-                    .andExpect(jsonPath("$[0].diagnosis").doesNotExist());
+                    .with(user("user").roles(forbiddenRole))).andExpect(status().isForbidden());
         }
+        mvc.perform(get("/api/manager/realtime/sessions").param("date", data.day.toString())
+                .with(user("staff").roles("MANAGER")))
+                .andExpect(status().isOk()).andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$[0].doctorName").value("Demo doctor"))
+                .andExpect(jsonPath("$[0].waiting").value(2))
+                .andExpect(jsonPath("$[0].patientName").doesNotExist())
+                .andExpect(jsonPath("$[0].diagnosis").doesNotExist());
     }
     @Test void physicalWaitingCountsArrivalsAndMonitorUsesSelectedDateOnly() {
         data.session.setSessionType(SessionType.PHYSICAL);
@@ -12327,7 +12401,7 @@ class SecurityIntegrationTest {
     }
 
     @Test
-    @DisplayName("/api/manager/** returns 403 for CUSTOMER, DOCTOR and not-403 for MANAGER, ADMIN")
+    @DisplayName("/api/manager/** returns 403 for CUSTOMER, DOCTOR, ADMIN and not-403 for MANAGER")
     void testManagerEndpointsAuthorization() throws Exception {
         mockMvc.perform(get("/api/manager/ping")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer token-customer"))
@@ -12338,11 +12412,11 @@ class SecurityIntegrationTest {
                 .andExpect(status().isForbidden());
 
         mockMvc.perform(get("/api/manager/ping")
-                        .header(HttpHeaders.AUTHORIZATION, "Bearer token-manager"))
-                .andExpect(status().isNotFound());
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer token-admin"))
+                .andExpect(status().isForbidden());
 
         mockMvc.perform(get("/api/manager/ping")
-                        .header(HttpHeaders.AUTHORIZATION, "Bearer token-admin"))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer token-manager"))
                 .andExpect(status().isNotFound());
     }
 
@@ -14720,8 +14794,12 @@ CREATE TRIGGER trg_audit_logs_no_truncate
 
 CREATE INDEX idx_sessions_doctor_date ON sessions (doctor_id, session_date);
 CREATE INDEX idx_sessions_room_date ON sessions (room_id, session_date);
+CREATE INDEX idx_doctors_specialisation ON doctors (specialisation_id, is_active);
 CREATE INDEX idx_appointments_session_status ON appointments (session_id, status);
+CREATE INDEX idx_appointments_patient ON appointments (patient_id, created_at DESC);
 CREATE INDEX idx_notifications_user_created ON notifications (user_id, created_at DESC);
+CREATE INDEX idx_feedback_doctor_status ON feedback (doctor_id, status);
+CREATE INDEX idx_notices_published ON notices (is_published, published_at DESC);
 CREATE INDEX idx_audit_logs_created ON audit_logs (created_at DESC);
 CREATE INDEX idx_chat_messages_consultation ON chat_messages (consultation_id, created_at);
 
@@ -14758,7 +14836,9 @@ INSERT INTO rooms (id, name, location) VALUES
     ('22222222-2222-4222-8222-222222222002', 'Room 102', 'Block A, Ground Floor'),
     ('22222222-2222-4222-8222-222222222003', 'Room 201', 'Block B, First Floor'),
     ('22222222-2222-4222-8222-222222222004', 'Room 202', 'Block B, First Floor'),
-    ('22222222-2222-4222-8222-222222222005', 'Paediatric Clinic', 'Block C, Ground Floor')
+    ('22222222-2222-4222-8222-222222222005', 'Paediatric Clinic', 'Block C, Ground Floor'),
+    ('22222222-2222-4222-8222-222222222006', 'Room 203', 'Block B, First Floor'),
+    ('22222222-2222-4222-8222-222222222007', 'Neurology Suite', 'Block A, Second Floor')
 ON CONFLICT (name) DO NOTHING;
 
 
@@ -25012,10 +25092,65 @@ const styles: Record<string, React.CSSProperties> = {
 FILE: frontend/src/app/admin/page.tsx
 ================================================================================
 
-import { ManagerPortal } from "@/components/manager/ManagerPortal";
+import "@/styles/portal.css";
 
-export default function ManagerHomePage() {
-  return <ManagerPortal />;
+export default function AdminHomePage() {
+  return (
+    <main className="mc-shell">
+      <header className="mc-hero">
+        <div>
+          <span className="mc-hero-kicker">
+            Lanka Care Hospital · System Administration
+          </span>
+          <h1>Admin Console</h1>
+          <p>
+            Staff account governance and immutable security audit review. Clinic schedules, doctor profiles, rooms, and clinical notes are intentionally separated and blocked from this console.
+          </p>
+        </div>
+      </header>
+
+      <section className="mc-stats-grid" aria-label="Admin scope overview">
+        <div className="mc-stat-card">
+          <div className="mc-stat-label">Staff Provisioning</div>
+          <div className="mc-stat-sub">
+            Doctor &amp; Manager account creation and status control (pending Member 5 endpoints).
+          </div>
+        </div>
+        <div className="mc-stat-card">
+          <div className="mc-stat-label">Password Governance</div>
+          <div className="mc-stat-sub">
+            Staff password resets with forced change on next login (pending Member 5 endpoints).
+          </div>
+        </div>
+        <div className="mc-stat-card">
+          <div className="mc-stat-label">Immutable Audit Logs</div>
+          <div className="mc-stat-sub">
+            Database append-only triggers active; Admin audit log viewer UI pending Member 5.
+          </div>
+        </div>
+        <div className="mc-stat-card">
+          <div className="mc-stat-label">Privacy Guard</div>
+          <div className="mc-stat-sub">
+            Medical notes, prescriptions, reasons for visit, and patient chat remain strictly blocked.
+          </div>
+        </div>
+      </section>
+
+      <section className="mc-panel" aria-label="Admin implementation status">
+        <div className="mc-panel-header">
+          <div>
+            <h2 className="mc-panel-title">Member 5 Admin Modules Pending</h2>
+            <p className="mc-panel-subtitle">
+              Role-based access boundaries are active on both frontend routing and backend Spring Security (`/api/admin/**`). Manager operations have been restored to `/manager`.
+            </p>
+          </div>
+        </div>
+        <p className="muted">
+          Staff management (`/api/admin/**`) and immutable audit log viewer screens will appear here once implemented by Member 5.
+        </p>
+      </section>
+    </main>
+  );
 }
 
 
@@ -25446,21 +25581,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 FILE: frontend/src/app/manager/page.tsx
 ================================================================================
 
-import { OperationalQueueMonitor } from "@/components/realtime";
-import styles from "@/components/realtime/proposal-ui.module.css";
+import { ManagerPortal } from "@/components/manager/ManagerPortal";
 
-export default function ManagerHome() {
-  return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <span className={styles.eyebrow}>LANKA CARE · OPERATIONS</span>
-        <h1>Manager desk</h1>
-        <p>Follow clinic progress, waiting queues and appointment availability in one place.</p>
-      </section>
-      {/* Member 4 integration: reusable panel; Member 5 can embed it in a reception layout. */}
-      <OperationalQueueMonitor />
-    </main>
-  );
+export default function ManagerHomePage() {
+  return <ManagerPortal />;
 }
 
 
@@ -28356,6 +28480,7 @@ import { DoctorsTab } from "@/components/manager/DoctorsTab";
 import { RoomsTab } from "@/components/manager/RoomsTab";
 import { SessionsTab } from "@/components/manager/SessionsTab";
 import { SpecialisationsTab } from "@/components/manager/SpecialisationsTab";
+import { OperationalQueueMonitor } from "@/components/realtime";
 import { portalRequest } from "@/lib/portalClient";
 import type {
   ChannelSession,
@@ -28365,7 +28490,12 @@ import type {
   Specialisation
 } from "@/types/portal";
 
-type ManagerTabKey = "sessions" | "doctors" | "rooms" | "specialisations";
+type ManagerTabKey =
+  | "monitor"
+  | "sessions"
+  | "doctors"
+  | "rooms"
+  | "specialisations";
 
 interface PortalSummary {
   sessions: number;
@@ -28375,7 +28505,7 @@ interface PortalSummary {
 }
 
 export function ManagerPortal() {
-  const [activeTab, setActiveTab] = useState<ManagerTabKey>("sessions");
+  const [activeTab, setActiveTab] = useState<ManagerTabKey>("monitor");
   const [colomboTime, setColomboTime] = useState("");
   const [summary, setSummary] = useState<PortalSummary>({
     sessions: 0,
@@ -28439,7 +28569,7 @@ export function ManagerPortal() {
           </span>
           <h1>Manager Operations Portal</h1>
           <p>
-            Configure clinical departments, physical rooms, consultant profiles with SLMC validation, and clash-free channelling sessions. Clinical consultation notes remain strictly restricted to doctors and patients.
+            Monitor live session progress and configure clinical departments, physical rooms, consultant profiles with SLMC validation, and clash-free channelling sessions. Clinical consultation notes remain strictly restricted to doctors and patients.
           </p>
         </div>
         <div className="mc-hero-meta">
@@ -28477,6 +28607,13 @@ export function ManagerPortal() {
       <nav className="mc-tabs" aria-label="Manager sections">
         <button
           type="button"
+          className={`mc-tab${activeTab === "monitor" ? " mc-tab-active" : ""}`}
+          onClick={() => setActiveTab("monitor")}
+        >
+          Live Session Monitor
+        </button>
+        <button
+          type="button"
           className={`mc-tab${activeTab === "sessions" ? " mc-tab-active" : ""}`}
           onClick={() => setActiveTab("sessions")}
         >
@@ -28507,6 +28644,9 @@ export function ManagerPortal() {
         </button>
       </nav>
 
+      {activeTab === "monitor" && (
+        <OperationalQueueMonitor title="Live Session Monitor" />
+      )}
       {activeTab === "sessions" && <SessionsTab onChanged={refreshSummary} />}
       {activeTab === "doctors" && <DoctorsTab onChanged={refreshSummary} />}
       {activeTab === "rooms" && <RoomsTab onChanged={refreshSummary} />}
@@ -31681,7 +31821,7 @@ export function OperationalQueueMonitor({ date, title = "Live session monitor", 
       <div className={styles.controls}>{!date && <label>Session date<input type="date" value={day} onChange={event => setSelectedDate(event.target.value)} /></label>}
         <button type="button" onClick={live.refresh} disabled={live.syncing || !userId}>Refresh</button></div>
     </div>
-    {!userId && <p>Sign in with a manager or administrator account to view operations.</p>}
+    {!userId && <p>Sign in with a manager account to view operations.</p>}
     {live.error && <p className={styles.error} role="alert">{live.error}. {rows ? "Last known values remain visible." : "No current session data is available."}</p>}
     {userId && !rows && !live.error && <p>Loading session activity…</p>}
     {summary && <dl className={styles.monitorStats} aria-label="Operations summary">

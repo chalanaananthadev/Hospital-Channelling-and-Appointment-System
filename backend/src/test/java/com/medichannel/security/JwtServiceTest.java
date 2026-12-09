@@ -11,6 +11,8 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class JwtServiceTest {
 
@@ -38,6 +40,19 @@ class JwtServiceTest {
         assertEquals(userId.toString(), claims.getSubject());
         assertEquals("DOCTOR", claims.get("role"));
         assertEquals(userId, jwtService.extractUserId(token));
+    }
+
+    @Test
+    @DisplayName("Startup fails fast if JWT_SECRET is blank, too short, or left as CHANGE_ME_ placeholder")
+    void rejectsMissingPlaceholderOrShortSecret() {
+        assertThrows(IllegalStateException.class, () -> new JwtService(null, EXPIRATION_MS));
+        assertThrows(IllegalStateException.class, () -> new JwtService("   ", EXPIRATION_MS));
+        IllegalStateException placeholderEx = assertThrows(
+                IllegalStateException.class,
+                () -> new JwtService("CHANGE_ME_base64_48_bytes_placeholder_example", EXPIRATION_MS)
+        );
+        assertTrue(placeholderEx.getMessage().contains("JWT_SECRET"));
+        assertThrows(IllegalStateException.class, () -> new JwtService("too-short-secret", EXPIRATION_MS));
     }
 }
 

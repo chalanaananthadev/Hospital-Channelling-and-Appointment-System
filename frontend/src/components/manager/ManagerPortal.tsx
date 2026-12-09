@@ -6,6 +6,7 @@ import { DoctorsTab } from "@/components/manager/DoctorsTab";
 import { RoomsTab } from "@/components/manager/RoomsTab";
 import { SessionsTab } from "@/components/manager/SessionsTab";
 import { SpecialisationsTab } from "@/components/manager/SpecialisationsTab";
+import { OperationalQueueMonitor } from "@/components/realtime";
 import { portalRequest } from "@/lib/portalClient";
 import type {
   ChannelSession,
@@ -15,7 +16,12 @@ import type {
   Specialisation
 } from "@/types/portal";
 
-type ManagerTabKey = "sessions" | "doctors" | "rooms" | "specialisations";
+type ManagerTabKey =
+  | "monitor"
+  | "sessions"
+  | "doctors"
+  | "rooms"
+  | "specialisations";
 
 interface PortalSummary {
   sessions: number;
@@ -25,7 +31,7 @@ interface PortalSummary {
 }
 
 export function ManagerPortal() {
-  const [activeTab, setActiveTab] = useState<ManagerTabKey>("sessions");
+  const [activeTab, setActiveTab] = useState<ManagerTabKey>("monitor");
   const [colomboTime, setColomboTime] = useState("");
   const [summary, setSummary] = useState<PortalSummary>({
     sessions: 0,
@@ -89,7 +95,7 @@ export function ManagerPortal() {
           </span>
           <h1>Manager Operations Portal</h1>
           <p>
-            Configure clinical departments, physical rooms, consultant profiles with SLMC validation, and clash-free channelling sessions. Clinical consultation notes remain strictly restricted to doctors and patients.
+            Monitor live session progress and configure clinical departments, physical rooms, consultant profiles with SLMC validation, and clash-free channelling sessions. Clinical consultation notes remain strictly restricted to doctors and patients.
           </p>
         </div>
         <div className="mc-hero-meta">
@@ -127,6 +133,13 @@ export function ManagerPortal() {
       <nav className="mc-tabs" aria-label="Manager sections">
         <button
           type="button"
+          className={`mc-tab${activeTab === "monitor" ? " mc-tab-active" : ""}`}
+          onClick={() => setActiveTab("monitor")}
+        >
+          Live Session Monitor
+        </button>
+        <button
+          type="button"
           className={`mc-tab${activeTab === "sessions" ? " mc-tab-active" : ""}`}
           onClick={() => setActiveTab("sessions")}
         >
@@ -157,6 +170,9 @@ export function ManagerPortal() {
         </button>
       </nav>
 
+      {activeTab === "monitor" && (
+        <OperationalQueueMonitor title="Live Session Monitor" />
+      )}
       {activeTab === "sessions" && <SessionsTab onChanged={refreshSummary} />}
       {activeTab === "doctors" && <DoctorsTab onChanged={refreshSummary} />}
       {activeTab === "rooms" && <RoomsTab onChanged={refreshSummary} />}

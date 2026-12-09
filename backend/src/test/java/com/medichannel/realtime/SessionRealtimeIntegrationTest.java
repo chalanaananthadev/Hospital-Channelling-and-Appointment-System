@@ -88,18 +88,18 @@ class SessionRealtimeIntegrationTest {
     @Test void unknownSessionReturns404() throws Exception {
         mvc.perform(get("/api/public/realtime/sessions/" + UUID.randomUUID())).andExpect(status().isNotFound());
     }
-    @Test void managerMonitorRequiresStaffRoleAndContainsNoClinicalDetails() throws Exception {
-        mvc.perform(get("/api/manager/realtime/sessions").param("date", data.day.toString())
-                .with(user("patient").roles("CUSTOMER"))).andExpect(status().isForbidden());
-        for (String role : List.of("MANAGER", "ADMIN")) {
+    @Test void managerMonitorRequiresManagerRoleAndContainsNoClinicalDetails() throws Exception {
+        for (String forbiddenRole : List.of("CUSTOMER", "DOCTOR", "ADMIN")) {
             mvc.perform(get("/api/manager/realtime/sessions").param("date", data.day.toString())
-                    .with(user("staff").roles(role)))
-                    .andExpect(status().isOk()).andExpect(header().string("Cache-Control", "no-store"))
-                    .andExpect(jsonPath("$[0].doctorName").value("Demo doctor"))
-                    .andExpect(jsonPath("$[0].waiting").value(2))
-                    .andExpect(jsonPath("$[0].patientName").doesNotExist())
-                    .andExpect(jsonPath("$[0].diagnosis").doesNotExist());
+                    .with(user("user").roles(forbiddenRole))).andExpect(status().isForbidden());
         }
+        mvc.perform(get("/api/manager/realtime/sessions").param("date", data.day.toString())
+                .with(user("staff").roles("MANAGER")))
+                .andExpect(status().isOk()).andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$[0].doctorName").value("Demo doctor"))
+                .andExpect(jsonPath("$[0].waiting").value(2))
+                .andExpect(jsonPath("$[0].patientName").doesNotExist())
+                .andExpect(jsonPath("$[0].diagnosis").doesNotExist());
     }
     @Test void physicalWaitingCountsArrivalsAndMonitorUsesSelectedDateOnly() {
         data.session.setSessionType(SessionType.PHYSICAL);

@@ -209,7 +209,7 @@ class SecurityIntegrationTest {
     }
 
     @Test
-    @DisplayName("/api/manager/** returns 403 for CUSTOMER, DOCTOR and not-403 for MANAGER, ADMIN")
+    @DisplayName("/api/manager/** returns 403 for CUSTOMER, DOCTOR, ADMIN and not-403 for MANAGER")
     void testManagerEndpointsAuthorization() throws Exception {
         mockMvc.perform(get("/api/manager/ping")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer token-customer"))
@@ -220,11 +220,11 @@ class SecurityIntegrationTest {
                 .andExpect(status().isForbidden());
 
         mockMvc.perform(get("/api/manager/ping")
-                        .header(HttpHeaders.AUTHORIZATION, "Bearer token-manager"))
-                .andExpect(status().isNotFound());
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer token-admin"))
+                .andExpect(status().isForbidden());
 
         mockMvc.perform(get("/api/manager/ping")
-                        .header(HttpHeaders.AUTHORIZATION, "Bearer token-admin"))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer token-manager"))
                 .andExpect(status().isNotFound());
     }
 

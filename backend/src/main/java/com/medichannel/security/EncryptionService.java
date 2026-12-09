@@ -35,6 +35,9 @@ public class EncryptionService {
         if (aesKeyBase64 == null || aesKeyBase64.isBlank()) {
             throw new IllegalStateException("AES_256_KEY must be provided via medichannel.crypto.aes-key");
         }
+        if (aesKeyBase64.startsWith("CHANGE_ME_")) {
+            throw new IllegalStateException("AES_256_KEY must be replaced with a Base64-encoded 32-byte key (run scripts/setup-env)");
+        }
         byte[] keyBytes;
         try {
             keyBytes = Base64.getDecoder().decode(aesKeyBase64);

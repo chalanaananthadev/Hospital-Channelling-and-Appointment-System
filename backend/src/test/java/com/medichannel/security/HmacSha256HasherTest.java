@@ -6,6 +6,8 @@ import java.util.Base64;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class HmacSha256HasherTest {
 
@@ -16,5 +18,13 @@ class HmacSha256HasherTest {
         assertEquals(hasher.hashEmail("Patient@LankaCare.lk"), hasher.hashEmail("patient@lankacare.lk"));
         assertEquals(64, hasher.hashEmail("patient@lankacare.lk").length());
         assertNotEquals(hasher.hashEmail("a@b.lk"), hasher.hashEmail("c@d.lk"));
+    }
+
+    @Test
+    void rejectsMissingPlaceholderOrShortHmacKey() {
+        IllegalStateException nullEx = assertThrows(IllegalStateException.class, () -> new HmacSha256Hasher(null));
+        assertTrue(nullEx.getMessage().contains("HMAC_SHA256_KEY"));
+        assertThrows(IllegalStateException.class, () -> new HmacSha256Hasher("CHANGE_ME_base64_32_bytes"));
+        assertThrows(IllegalStateException.class, () -> new HmacSha256Hasher(Base64.getEncoder().encodeToString("short".getBytes())));
     }
 }

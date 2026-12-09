@@ -1,0 +1,182 @@
+================================================================================
+MEDICHANNEL - DUMMY USER ACCOUNTS & SEED DATA REFERENCE (FOR GROUP MEMBERS)
+Lanka Care Hospital, Colombo | IT404050 Full Stack Development Assignment 2
+================================================================================
+
+IMPORTANT NOTE FOR TEAM MEMBERS:
+All user PII (emails, full names, NICs, phones, addresses) and clinical fields
+are encrypted with AES-256-GCM and indexed with HMAC-SHA256 by Spring DataSeeder
+(`backend/src/main/java/com/medichannel/bootstrap/DataSeeder.java`) on startup.
+
+Therefore, user/patient/clinical dummy rows are NOT hardcoded as raw SQL inside
+`database/schema.sql`. Instead:
+  1. Run `database/schema.sql` (creates all 13 tables, constraints, triggers, indexes).
+  2. Run `database/seed-data.sql` (seeds 15 specialisations & 7 rooms).
+  3. Set `SEED_DEMO=true` in your local `.env` with your chosen `ADMIN_PASSWORD`
+     and `SEED_PASSWORD`, then start the Spring Boot backend.
+  4. `DataSeeder` automatically creates all dummy accounts & sample clinical data.
+
+--------------------------------------------------------------------------------
+1. DUMMY USER ACCOUNTS (ALL 4 ROLES)
+--------------------------------------------------------------------------------
+Note on local shared/test DB passwords vs fresh setups:
+- On a fresh DB seeded by you, Admin uses your `.env` `ADMIN_PASSWORD` and all
+  seeded Manager / Doctor / Patient accounts use your `.env` `SEED_PASSWORD`.
+- In our shared local dev setup, the dummy passwords used are shown below.
+
+[ADMIN ACCOUNT]
+- Role      : ADMIN
+- Email     : admin@lankacare.lk
+- Full Name : System Administrator
+- Password  : AdminPassword#2026   (configured via ADMIN_PASSWORD in .env)
+- Portal    : http://localhost:3000/admin
+
+[MANAGER ACCOUNTS]
+- Role      : MANAGER
+- Email     : manager@lankacare.lk
+- Full Name : Nimali Fernando
+- Password  : ChangeMe#1 (legacy local DB) | SEED_PASSWORD on fresh seed (e.g. DemoPassword#2026)
+- Notes     : Seeded with mustChangePassword=true on fresh DB (for testing /change-password)
+- Portal    : http://localhost:3000/manager
+
+- Role      : MANAGER
+- Email     : manager.kasun@lankacare.lk
+- Full Name : Kasun Wijesinghe
+- Password  : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- Notes     : Ready to use immediately (mustChangePassword=false)
+- Portal    : http://localhost:3000/manager
+
+[DOCTOR ACCOUNTS]
+- Role           : DOCTOR
+- Email          : doctor.kavindu@lankacare.lk  (legacy alias: doctor@lankacare.lk / ChangeMe#1)
+- Full Name      : Dr. Kavindu Perera
+- Password       : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- Specialisation : Cardiology
+- SLMC Number    : SLMC-44021
+- Qualifications : MBBS (Colombo), MD (Cardiology)
+- Fee            : LKR 3500.00
+- Portal         : http://localhost:3000/doctor
+
+- Role           : DOCTOR
+- Email          : doctor.rohini@lankacare.lk
+- Full Name      : Dr. Rohini Wickramasinghe
+- Password       : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- Specialisation : Dermatology
+- SLMC Number    : SLMC-31890
+- Qualifications : MBBS (Peradeniya), MD (Dermatology)
+- Fee            : LKR 3000.00
+- Portal         : http://localhost:3000/doctor
+
+- Role           : DOCTOR
+- Email          : doctor.asanka@lankacare.lk
+- Full Name      : Dr. Asanka Senanayake
+- Password       : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- Specialisation : Paediatrics
+- SLMC Number    : SLMC-52104
+- Qualifications : MBBS (Ruhuna), DCH, MD (Paediatrics)
+- Fee            : LKR 3200.00
+- Portal         : http://localhost:3000/doctor
+
+- Role           : DOCTOR
+- Email          : doctor.nuwan@lankacare.lk
+- Full Name      : Dr. Nuwan Fernando
+- Password       : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- Specialisation : Neurology
+- SLMC Number    : SLMC-61205
+- Qualifications : MBBS (Colombo), MD (Neurology)
+- Fee            : LKR 4000.00
+- Portal         : http://localhost:3000/doctor
+
+[PATIENT ACCOUNTS]
+- Role      : CUSTOMER (Patient)
+- Email     : patient.amaya@lankacare.lk  (legacy alias: patient@lankacare.lk / ChangeMe#1)
+- Full Name : Amaya Silva
+- Password  : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- NIC       : 199512345678
+- DOB       : 1995-12-03 | Gender: FEMALE | Phone: 0771234567
+- Address   : 12 Flower Road, Colombo 07
+- Portal    : http://localhost:3000/patient
+
+- Role      : CUSTOMER (Patient)
+- Email     : patient.kamal@lankacare.lk
+- Full Name : Kamal Gunaratne
+- Password  : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- NIC       : 851234567V
+- DOB       : 1985-05-02 | Gender: MALE | Phone: 0712345678
+- Address   : 45 Galle Road, Mount Lavinia
+- Portal    : http://localhost:3000/patient
+
+- Role      : CUSTOMER (Patient)
+- Email     : patient.dilani@lankacare.lk
+- Full Name : Dilani Jayawardena
+- Password  : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- NIC       : 200056789012
+- DOB       : 2000-08-14 | Gender: FEMALE | Phone: 0753456789
+- Address   : 78 Kandy Road, Kiribathgoda
+- Portal    : http://localhost:3000/patient
+
+- Role      : CUSTOMER (Patient)
+- Email     : patient.saman@lankacare.lk
+- Full Name : Saman Kumara
+- Password  : DemoPassword#2026   (configured via SEED_PASSWORD in .env)
+- NIC       : 782345678X
+- DOB       : 1978-08-21 | Gender: MALE | Phone: 0764567890
+- Address   : 23 Temple Road, Nugegoda
+- Portal    : http://localhost:3000/patient
+
+--------------------------------------------------------------------------------
+2. DUMMY REFERENCE & CLINICAL DATASET CREATED BY SEEDER
+--------------------------------------------------------------------------------
+A) Specialisations (15) - seeded via `database/seed-data.sql` & `DataSeeder`:
+   Cardiology, Dermatology, ENT, General Medicine, Gynaecology, Neurology,
+   Orthopaedics, Paediatrics, Psychiatry, Radiology, Surgery, Urology,
+   Ophthalmology, Pulmonology, Endocrinology.
+
+B) Consultation Rooms (7) - seeded via `database/seed-data.sql` & `DataSeeder`:
+   - Room 101 (Block A, Ground Floor)
+   - Room 102 (Block A, Ground Floor)
+   - Room 201 (Block B, First Floor)
+   - Room 202 (Block B, First Floor)
+   - Room 203 (Block B, First Floor)
+   - Paediatric Clinic (Block C, Ground Floor)
+   - Neurology Suite (Block A, Second Floor)
+
+C) Sample Channelling Sessions (6 on fresh seed):
+   1. Today 08:30-11:30 | PHYSICAL | Room 101 | Dr. Kavindu Perera | IN_PROGRESS (nowServing=3)
+   2. Today 16:00-19:00 | PHYSICAL | Room 102 | Dr. Rohini Wickramasinghe | OPEN
+   3. Today+1 09:00-12:00 | ONLINE | Online | Dr. Asanka Senanayake | SCHEDULED
+   4. Today+7 08:30-11:30 | PHYSICAL | Room 101 | Dr. Kavindu Perera | CANCELLED
+   5. Today 18:30-20:30 | ONLINE | Online | Dr. Asanka Senanayake | OPEN
+   6. Today+1 09:00-12:00 | PHYSICAL | Room 201 | Dr. Nuwan Fernando | OPEN
+
+D) Sample Appointments (8) covering all 6 AppointmentStatus values:
+   - #1 Amaya Silva       -> COMPLETED       (PAID, CASH)   - Session 1
+   - #2 Kamal Gunaratne   -> COMPLETED       (PAID, CARD)   - Session 1
+   - #3 Dilani Jayawardena-> IN_CONSULTATION (PAID, CARD)   - Session 1
+   - #4 Saman Kumara      -> ARRIVED         (PAID, CASH)   - Session 1
+   - #1 Amaya Silva       -> BOOKED          (PENDING)      - Session 2
+   - #2 Kamal Gunaratne   -> NO_SHOW         (PENDING)      - Session 2
+   - #1 Dilani Jayawardena-> BOOKED (ONLINE) (PAID, CARD)   - Session 3
+   - #1 Saman Kumara      -> CANCELLED       (PAID, CARD)   - Session 4
+
+E) Encrypted Clinical Records, Chat, Feedback, Notifications & Notices:
+   - 2 Consultations (1 completed read-only for Amaya, 1 active online for Dilani)
+   - 2 Encrypted Chat Messages between Dilani Jayawardena and Dr. Asanka Senanayake
+   - 2 Doctor Feedback records (1 APPROVED rating=5, 1 PENDING rating=4)
+   - 5 Notifications covering all 5 NotificationType values (CALLED, THREE_AWAY,
+     SESSION_DELAYED, SESSION_CANCELLED, CONSULTATION_STARTED)
+   - 3 Published Hospital Notices (visible on Home Page `/` & `/api/public/notices`)
+
+--------------------------------------------------------------------------------
+3. HOW TEAM MEMBERS CAN RE-SEED A FRESH LOCAL DATABASE
+--------------------------------------------------------------------------------
+1. Create PostgreSQL database `medichannel` and run:
+   - `database/schema.sql`
+   - `database/seed-data.sql`
+2. Copy `.env.example` to `.env`, fill in your local PostgreSQL credentials and
+   generated keys (`openssl rand -base64 32` / `48`), set `SEED_DEMO=true`, and
+   set `SEED_PASSWORD` and `ADMIN_PASSWORD` to your chosen test passwords
+   (for local shared parity, use the passwords listed in Section 1).
+3. Start the Spring Boot backend (`backend/`). `DataSeeder` will automatically
+   populate all dummy accounts and clinical test records when `appointments` is empty.
+================================================================================
