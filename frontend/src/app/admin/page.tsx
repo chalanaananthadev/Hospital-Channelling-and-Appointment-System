@@ -5,6 +5,7 @@ import "@/styles/portal.css";
 import { AuditLogsTab } from "@/components/admin/AuditLogsTab";
 import { FeedbackModerationTab } from "@/components/admin/FeedbackModerationTab";
 import { NoticesTab } from "@/components/admin/NoticesTab";
+import { AnalyticsTab } from "@/components/admin/AnalyticsTab";
 import {
 	AlertBanner,
 	EmptyState,
@@ -36,7 +37,7 @@ function formatDateTime(iso: string | null): string {
 
 export default function AdminConsolePage() {
 	const [activeTab, setActiveTab] = useState<
-		"users" | "audit" | "feedback" | "notices"
+		"users" | "audit" | "feedback" | "notices" | "analytics"
 	>("users");
 
 	const [data, setData] = useState<PageResponse<AdminUser> | null>(null);
@@ -310,6 +311,17 @@ export default function AdminConsolePage() {
 				>
 					Hospital Notices
 				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={activeTab === "analytics"}
+					className={`mc-tab${
+						activeTab === "analytics" ? " mc-tab-active" : ""
+					}`}
+					onClick={() => setActiveTab("analytics")}
+				>
+					Analytics
+				</button>
 			</div>
 
 			{/* 3. Active Tab Content */}
@@ -320,6 +332,8 @@ export default function AdminConsolePage() {
 					<FeedbackModerationTab />
 				) : activeTab === "notices" ? (
 					<NoticesTab />
+				) : activeTab === "analytics" ? (
+					<AnalyticsTab />
 				) : (
 					<section className="mc-panel">
 						<div className="mc-panel-header">

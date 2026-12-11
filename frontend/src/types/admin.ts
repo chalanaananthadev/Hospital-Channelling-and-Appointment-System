@@ -76,3 +76,39 @@ export interface AdminNotice {
 	createdAt: string;
 	updatedAt: string;
 }
+
+export interface AnalyticsTypeBreakdown {
+	type: "PHYSICAL" | "ONLINE";
+	count: number;
+	revenue: number;
+}
+
+export interface AnalyticsTopDoctor {
+	doctorId: string;
+	doctorName: string;
+	specialisationName: string;
+	totalAppointments: number;
+	completedAppointments: number;
+	revenue: number;
+}
+
+export interface AnalyticsDailyTrend {
+	date: string;
+	appointments: number;
+	revenue: number;
+}
+
+export interface AnalyticsSummary {
+	fromDate: string;
+	toDate: string;
+	totalAppointments: number;
+	completedAppointments: number;
+	noShowAppointments: number;
+	cancelledAppointments: number;
+	noShowRatePercent: number;
+	totalRevenue: number;
+	pendingRevenue: number;
+	consultationTypeBreakdown: AnalyticsTypeBreakdown[];
+	topDoctors: AnalyticsTopDoctor[];
+	dailyTrend: AnalyticsDailyTrend[];
+}
