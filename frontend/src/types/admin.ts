@@ -28,3 +28,26 @@ export interface PasswordResetResponse {
 	email: string;
 	temporaryPassword: string;
 }
+
+export type AuditAction =
+	| "LOGIN_SUCCESS"
+	| "LOGIN_FAILURE"
+	| "ACCOUNT_LOCKED"
+	| "ACCOUNT_CREATED"
+	| "ACCOUNT_UPDATED"
+	| "SESSION_CANCELLED"
+	| "CLINICAL_RECORD_OPENED"
+	| "PASSWORD_CHANGED";
+
+export interface AuditLogEntry {
+	id: string;
+	userId: string | null;
+	userFullName: string;
+	userEmail: string | null;
+	userRole: UserRole | null;
+	action: AuditAction;
+	entityType: string;
+	entityId: string | null;
+	ipAddress: string | null;
+	createdAt: string;
+}

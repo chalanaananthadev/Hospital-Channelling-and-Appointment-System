@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import "@/styles/portal.css";
+import { AuditLogsTab } from "@/components/admin/AuditLogsTab";
 import {
 	AlertBanner,
 	EmptyState,
@@ -11,13 +12,13 @@ import { Modal } from "@/components/portal/Modal";
 import { PaginationBar } from "@/components/portal/PaginationBar";
 import { StatusBadge } from "@/components/portal/StatusBadge";
 import { buildQuery, PortalApiError, portalRequest } from "@/lib/portalClient";
-import type { PageResponse } from "@/types/portal";
 import type {
 	AdminUser,
 	PasswordResetResponse,
 	StaffCreatedResponse,
 	UserRole,
 } from "@/types/admin";
+import type { PageResponse } from "@/types/portal";
 
 function formatDateTime(iso: string | null): string {
 	if (!iso) return "Never";
@@ -32,6 +33,8 @@ function formatDateTime(iso: string | null): string {
 }
 
 export default function AdminConsolePage() {
+	const [activeTab, setActiveTab] = useState<"users" | "audit">("users");
+
 	const [data, setData] = useState<PageResponse<AdminUser> | null>(null);
 	const [search, setSearch] = useState("");
 	const [querySearch, setQuerySearch] = useState("");
@@ -90,8 +93,10 @@ export default function AdminConsolePage() {
 	}, [querySearch, filterRole, filterActive, page]);
 
 	useEffect(() => {
-		void loadUsers();
-	}, [loadUsers]);
+		if (activeTab === "users") {
+			void loadUsers();
+		}
+	}, [activeTab, loadUsers]);
 
 	function openCreateModal() {
 		setFullName("");
@@ -227,8 +232,11 @@ export default function AdminConsolePage() {
 	}
 
 	return (
-		<main className="mc-shell">
-			{/* Hero Banner */}
+		<main
+			className="mc-shell"
+			style={{ display: "flex", flexDirection: "column", width: "100%" }}
+		>
+			{/* 1. Hero Banner */}
 			<header className="mc-hero">
 				<div>
 					<span className="mc-hero-kicker">
@@ -237,8 +245,8 @@ export default function AdminConsolePage() {
 					<h1>Admin Console</h1>
 					<p>
 						Provision Doctor and Manager accounts, activate or
-						deactivate user access, and issue temporary password
-						resets with full audit logging.
+						deactivate user access, issue temporary password resets,
+						and inspect the immutable audit trail.
 					</p>
 				</div>
 				<div className="mc-hero-meta">
@@ -252,253 +260,296 @@ export default function AdminConsolePage() {
 				</div>
 			</header>
 
-			{/* Main Panel */}
-			<section className="mc-panel">
-				<div className="mc-panel-header">
-					<div>
-						<h2 className="mc-panel-title">
-							User Accounts Directory
-						</h2>
-						<p className="mc-panel-subtitle">
-							All account creations, status changes, and password
-							resets are recorded in the immutable audit log.
-						</p>
-					</div>
-					<button
-						type="button"
-						className="mc-btn mc-btn-ghost mc-btn-sm"
-						onClick={() => void loadUsers()}
-					>
-						Refresh
-					</button>
-				</div>
-
-				{feedback && (
-					<AlertBanner
-						tone="success"
-						message={feedback}
-						onDismiss={() => setFeedback(null)}
-					/>
-				)}
-				{error && (
-					<AlertBanner
-						tone="error"
-						message={error}
-						onDismiss={() => setError(null)}
-					/>
-				)}
-
-				{/* Filter Toolbar */}
-				<form
-					className="mc-toolbar"
-					onSubmit={(e) => {
-						e.preventDefault();
-						setPage(0);
-						setQuerySearch(search.trim());
-					}}
+			{/* 2. Segmented Navigation Tabs */}
+			<div className="mc-tabs" role="tablist" aria-label="Admin sections">
+				<button
+					type="button"
+					role="tab"
+					aria-selected={activeTab === "users"}
+					className={`mc-tab${
+						activeTab === "users" ? " mc-tab-active" : ""
+					}`}
+					onClick={() => setActiveTab("users")}
 				>
-					<input
-						type="search"
-						className="mc-input mc-search-input"
-						placeholder="Search by full name or email..."
-						value={search}
-						onChange={(e) => setSearch(e.target.value)}
-					/>
-					<select
-						className="mc-select"
-						value={filterRole}
-						onChange={(e) => {
-							setFilterRole(e.target.value as "" | UserRole);
-							setPage(0);
-						}}
-					>
-						<option value="">All Roles</option>
-						<option value="DOCTOR">Doctor</option>
-						<option value="MANAGER">Manager</option>
-						<option value="CUSTOMER">Customer (Patient)</option>
-						<option value="ADMIN">Admin</option>
-					</select>
-					<select
-						className="mc-select"
-						value={filterActive}
-						onChange={(e) => {
-							setFilterActive(
-								e.target.value as "" | "true" | "false"
-							);
-							setPage(0);
-						}}
-					>
-						<option value="">All Statuses</option>
-						<option value="true">Active</option>
-						<option value="false">Inactive</option>
-					</select>
-					<button type="submit" className="mc-btn mc-btn-secondary">
-						Filter
-					</button>
-					{(querySearch || filterRole || filterActive) && (
-						<button
-							type="button"
-							className="mc-btn mc-btn-ghost"
-							onClick={() => {
-								setSearch("");
-								setQuerySearch("");
-								setFilterRole("");
-								setFilterActive("");
-								setPage(0);
-							}}
-						>
-							Clear
-						</button>
-					)}
-				</form>
+					User Accounts
+				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={activeTab === "audit"}
+					className={`mc-tab${
+						activeTab === "audit" ? " mc-tab-active" : ""
+					}`}
+					onClick={() => setActiveTab("audit")}
+				>
+					Immutable Audit Logs
+				</button>
+			</div>
 
-				{/* Table / States */}
-				{loading ? (
-					<TableSkeleton rows={5} />
-				) : !data || data.items.length === 0 ? (
-					<EmptyState
-						title="No user accounts found"
-						description="Adjust your filters or create a new Doctor or Manager account."
-						action={
+			{/* 3. Active Tab Content */}
+			<div role="tabpanel" style={{ width: "100%" }}>
+				{activeTab === "audit" ? (
+					<AuditLogsTab />
+				) : (
+					<section className="mc-panel">
+						<div className="mc-panel-header">
+							<div>
+								<h2 className="mc-panel-title">
+									User Accounts Directory
+								</h2>
+								<p className="mc-panel-subtitle">
+									All account creations, status changes, and
+									password resets are recorded in the
+									immutable audit log.
+								</p>
+							</div>
 							<button
 								type="button"
-								className="mc-btn mc-btn-primary"
-								onClick={openCreateModal}
+								className="mc-btn mc-btn-ghost mc-btn-sm"
+								onClick={() => void loadUsers()}
 							>
-								+ Create Staff Account
+								Refresh
 							</button>
-						}
-					/>
-				) : (
-					<>
-						<div className="mc-table-wrap">
-							<table className="mc-table">
-								<thead>
-									<tr>
-										<th>User</th>
-										<th>Role</th>
-										<th>Account Status</th>
-										<th>Last Login</th>
-										<th>Actions</th>
-									</tr>
-								</thead>
-								<tbody>
-									{data.items.map((u) => {
-										const isStaff =
-											u.role === "DOCTOR" ||
-											u.role === "MANAGER";
-
-										return (
-											<tr key={u.id}>
-												<td>
-													<div className="mc-cell-main">
-														{u.fullName}
-													</div>
-													<div className="mc-cell-sub">
-														{u.email}
-													</div>
-												</td>
-												<td>
-													<StatusBadge
-														value={u.role}
-													/>
-												</td>
-												<td>
-													<div className="mc-actions">
-														<StatusBadge
-															value={
-																u.active
-																	? "ACTIVE"
-																	: "INACTIVE"
-															}
-														/>
-														{u.locked && (
-															<StatusBadge
-																value="CANCELLED"
-																label="LOCKED"
-															/>
-														)}
-														{u.mustChangePassword && (
-															<StatusBadge
-																value="PENDING"
-																label="TEMP PASSWORD"
-															/>
-														)}
-													</div>
-												</td>
-												<td>
-													<div className="mc-cell-main">
-														{formatDateTime(
-															u.lastLoginAt
-														)}
-													</div>
-													<div className="mc-cell-sub">
-														Created{" "}
-														{formatDateTime(
-															u.createdAt
-														)}
-													</div>
-												</td>
-												<td>
-													<div className="mc-actions">
-														<button
-															type="button"
-															className={`mc-btn mc-btn-sm ${
-																u.active
-																	? "mc-btn-danger"
-																	: "mc-btn-success"
-															}`}
-															disabled={
-																busyId === u.id
-															}
-															onClick={() =>
-																void handleToggleStatus(
-																	u
-																)
-															}
-														>
-															{busyId === u.id
-																? "Updating..."
-																: u.active
-																? "Deactivate"
-																: "Activate"}
-														</button>
-														{isStaff && (
-															<button
-																type="button"
-																className="mc-btn mc-btn-warning mc-btn-sm"
-																disabled={
-																	busyId ===
-																	u.id
-																}
-																onClick={() =>
-																	setResetTarget(
-																		u
-																	)
-																}
-															>
-																Reset Password
-															</button>
-														)}
-													</div>
-												</td>
-											</tr>
-										);
-									})}
-								</tbody>
-							</table>
 						</div>
 
-						<PaginationBar
-							page={data.page}
-							size={data.size}
-							totalElements={data.totalElements}
-							totalPages={data.totalPages}
-							onPageChange={setPage}
-						/>
-					</>
+						{feedback && (
+							<AlertBanner
+								tone="success"
+								message={feedback}
+								onDismiss={() => setFeedback(null)}
+							/>
+						)}
+						{error && (
+							<AlertBanner
+								tone="error"
+								message={error}
+								onDismiss={() => setError(null)}
+							/>
+						)}
+
+						{/* Filter Toolbar */}
+						<form
+							className="mc-toolbar"
+							onSubmit={(e) => {
+								e.preventDefault();
+								setPage(0);
+								setQuerySearch(search.trim());
+							}}
+						>
+							<input
+								type="search"
+								className="mc-input mc-search-input"
+								placeholder="Search by full name or email..."
+								value={search}
+								onChange={(e) => setSearch(e.target.value)}
+							/>
+							<select
+								className="mc-select"
+								value={filterRole}
+								onChange={(e) => {
+									setFilterRole(
+										e.target.value as "" | UserRole
+									);
+									setPage(0);
+								}}
+							>
+								<option value="">All Roles</option>
+								<option value="DOCTOR">Doctor</option>
+								<option value="MANAGER">Manager</option>
+								<option value="CUSTOMER">
+									Customer (Patient)
+								</option>
+								<option value="ADMIN">Admin</option>
+							</select>
+							<select
+								className="mc-select"
+								value={filterActive}
+								onChange={(e) => {
+									setFilterActive(
+										e.target.value as "" | "true" | "false"
+									);
+									setPage(0);
+								}}
+							>
+								<option value="">All Statuses</option>
+								<option value="true">Active</option>
+								<option value="false">Inactive</option>
+							</select>
+							<button
+								type="submit"
+								className="mc-btn mc-btn-secondary"
+							>
+								Filter
+							</button>
+							{(querySearch || filterRole || filterActive) && (
+								<button
+									type="button"
+									className="mc-btn mc-btn-ghost"
+									onClick={() => {
+										setSearch("");
+										setQuerySearch("");
+										setFilterRole("");
+										setFilterActive("");
+										setPage(0);
+									}}
+								>
+									Clear
+								</button>
+							)}
+						</form>
+
+						{/* Table / States */}
+						{loading ? (
+							<TableSkeleton rows={5} />
+						) : !data || data.items.length === 0 ? (
+							<EmptyState
+								title="No user accounts found"
+								description="Adjust your filters or create a new Doctor or Manager account."
+								action={
+									<button
+										type="button"
+										className="mc-btn mc-btn-primary"
+										onClick={openCreateModal}
+									>
+										+ Create Staff Account
+									</button>
+								}
+							/>
+						) : (
+							<>
+								<div className="mc-table-wrap">
+									<table className="mc-table">
+										<thead>
+											<tr>
+												<th>User</th>
+												<th>Role</th>
+												<th>Account Status</th>
+												<th>Last Login</th>
+												<th>Actions</th>
+											</tr>
+										</thead>
+										<tbody>
+											{data.items.map((u) => {
+												const isStaff =
+													u.role === "DOCTOR" ||
+													u.role === "MANAGER";
+
+												return (
+													<tr key={u.id}>
+														<td>
+															<div className="mc-cell-main">
+																{u.fullName}
+															</div>
+															<div className="mc-cell-sub">
+																{u.email}
+															</div>
+														</td>
+														<td>
+															<StatusBadge
+																value={u.role}
+															/>
+														</td>
+														<td>
+															<div className="mc-actions">
+																<StatusBadge
+																	value={
+																		u.active
+																			? "ACTIVE"
+																			: "INACTIVE"
+																	}
+																/>
+																{u.locked && (
+																	<StatusBadge
+																		value="CANCELLED"
+																		label="LOCKED"
+																	/>
+																)}
+																{u.mustChangePassword && (
+																	<StatusBadge
+																		value="PENDING"
+																		label="TEMP PASSWORD"
+																	/>
+																)}
+															</div>
+														</td>
+														<td>
+															<div className="mc-cell-main">
+																{formatDateTime(
+																	u.lastLoginAt
+																)}
+															</div>
+															<div className="mc-cell-sub">
+																Created{" "}
+																{formatDateTime(
+																	u.createdAt
+																)}
+															</div>
+														</td>
+														<td>
+															<div className="mc-actions">
+																<button
+																	type="button"
+																	className={`mc-btn mc-btn-sm ${
+																		u.active
+																			? "mc-btn-danger"
+																			: "mc-btn-success"
+																	}`}
+																	disabled={
+																		busyId ===
+																		u.id
+																	}
+																	onClick={() =>
+																		void handleToggleStatus(
+																			u
+																		)
+																	}
+																>
+																	{busyId ===
+																	u.id
+																		? "Updating..."
+																		: u.active
+																		? "Deactivate"
+																		: "Activate"}
+																</button>
+																{isStaff && (
+																	<button
+																		type="button"
+																		className="mc-btn mc-btn-warning mc-btn-sm"
+																		disabled={
+																			busyId ===
+																			u.id
+																		}
+																		onClick={() =>
+																			setResetTarget(
+																				u
+																			)
+																		}
+																	>
+																		Reset
+																		Password
+																	</button>
+																)}
+															</div>
+														</td>
+													</tr>
+												);
+											})}
+										</tbody>
+									</table>
+								</div>
+
+								<PaginationBar
+									page={data.page}
+									size={data.size}
+									totalElements={data.totalElements}
+									totalPages={data.totalPages}
+									onPageChange={setPage}
+								/>
+							</>
+						)}
+					</section>
 				)}
-			</section>
+			</div>
 
 			{/* Create Staff Account Modal */}
 			<Modal
