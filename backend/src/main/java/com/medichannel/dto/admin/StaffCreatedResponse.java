@@ -1,4 +1,6 @@
 package com.medichannel.dto.admin;
 
-public class StaffCreatedResponse {
-}
+public record StaffCreatedResponse(
+        AdminUserResponse user,
+        String temporaryPassword
+) {}

@@ -1,4 +1,9 @@
 package com.medichannel.dto.admin;
 
-public class PasswordResetResponse {
-}
+import java.util.UUID;
+
+public record PasswordResetResponse(
+        UUID userId,
+        String email,
+        String temporaryPassword
+) {}
