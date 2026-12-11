@@ -51,3 +51,28 @@ export interface AuditLogEntry {
 	ipAddress: string | null;
 	createdAt: string;
 }
+
+export type FeedbackStatus = "PENDING" | "APPROVED" | "HIDDEN" | "DELETED";
+
+export interface AdminFeedback {
+	id: string;
+	appointmentId: string;
+	bookingReference: string;
+	patientName: string;
+	doctorName: string;
+	rating: number;
+	comment: string | null;
+	status: FeedbackStatus;
+	createdAt: string;
+}
+
+export interface AdminNotice {
+	id: string;
+	title: string;
+	body: string;
+	published: boolean;
+	publishedAt: string | null;
+	createdByName: string;
+	createdAt: string;
+	updatedAt: string;
+}

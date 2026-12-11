@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import "@/styles/portal.css";
 import { AuditLogsTab } from "@/components/admin/AuditLogsTab";
+import { FeedbackModerationTab } from "@/components/admin/FeedbackModerationTab";
+import { NoticesTab } from "@/components/admin/NoticesTab";
 import {
 	AlertBanner,
 	EmptyState,
@@ -33,7 +35,9 @@ function formatDateTime(iso: string | null): string {
 }
 
 export default function AdminConsolePage() {
-	const [activeTab, setActiveTab] = useState<"users" | "audit">("users");
+	const [activeTab, setActiveTab] = useState<
+		"users" | "audit" | "feedback" | "notices"
+	>("users");
 
 	const [data, setData] = useState<PageResponse<AdminUser> | null>(null);
 	const [search, setSearch] = useState("");
@@ -244,9 +248,9 @@ export default function AdminConsolePage() {
 					</span>
 					<h1>Admin Console</h1>
 					<p>
-						Provision Doctor and Manager accounts, activate or
-						deactivate user access, issue temporary password resets,
-						and inspect the immutable audit trail.
+						Provision Doctor and Manager accounts, manage user
+						access, moderate patient feedback, publish hospital
+						notices, and inspect the immutable audit trail.
 					</p>
 				</div>
 				<div className="mc-hero-meta">
@@ -284,12 +288,38 @@ export default function AdminConsolePage() {
 				>
 					Immutable Audit Logs
 				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={activeTab === "feedback"}
+					className={`mc-tab${
+						activeTab === "feedback" ? " mc-tab-active" : ""
+					}`}
+					onClick={() => setActiveTab("feedback")}
+				>
+					Feedback Moderation
+				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={activeTab === "notices"}
+					className={`mc-tab${
+						activeTab === "notices" ? " mc-tab-active" : ""
+					}`}
+					onClick={() => setActiveTab("notices")}
+				>
+					Hospital Notices
+				</button>
 			</div>
 
 			{/* 3. Active Tab Content */}
 			<div role="tabpanel" style={{ width: "100%" }}>
 				{activeTab === "audit" ? (
 					<AuditLogsTab />
+				) : activeTab === "feedback" ? (
+					<FeedbackModerationTab />
+				) : activeTab === "notices" ? (
+					<NoticesTab />
 				) : (
 					<section className="mc-panel">
 						<div className="mc-panel-header">
