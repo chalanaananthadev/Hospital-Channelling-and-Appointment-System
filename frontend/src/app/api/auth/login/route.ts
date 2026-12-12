@@ -17,6 +17,13 @@ export async function POST(request: NextRequest) {
 
   try {
     const payload = await request.json();
+    const portal = payload?.portal === "patient" || payload?.portal === "staff" ? payload.portal : null;
+    if (!portal) {
+      return NextResponse.json(
+        { message: "Enable JavaScript and sign in from the login page." },
+        { status: 415, headers: { "Cache-Control": "no-store" } }
+      );
+    }
     const clientIp = extractClientIp(request);
     const extraHeaders: Record<string, string> = {};
     if (clientIp) {
@@ -27,7 +34,11 @@ export async function POST(request: NextRequest) {
       "/api/auth/login",
       {
         method: "POST",
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          email: payload?.email,
+          password: payload?.password,
+          portal
+        })
       },
       null,
       extraHeaders
@@ -36,6 +47,19 @@ export async function POST(request: NextRequest) {
     const body = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
       return NextResponse.json(body, { status: upstream.status });
+    }
+
+    const staffRoles = new Set(["DOCTOR", "MANAGER", "ADMIN"]);
+    const allowed =
+      portal === "patient" ? body.role === "CUSTOMER" : staffRoles.has(body.role);
+    if (!allowed) {
+      const rejected = NextResponse.json(
+        { message: "Invalid email or password" },
+        { status: 401 }
+      );
+      rejected.cookies.set(ACCESS_COOKIE, "", { httpOnly: true, path: "/", maxAge: 0, sameSite: "strict" });
+      rejected.headers.set("Cache-Control", "no-store");
+      return rejected;
     }
 
     const response = NextResponse.json(

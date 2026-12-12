@@ -50,6 +50,7 @@ Hospital Channelling and Appointment System/
 │   ├── architecture.md         # Monorepo architecture and security reference
 │   ├── erd.md                  # Entity Relationship Diagram & data dictionary
 │   ├── pgadmin-setup-guide.md  # Step-by-step pgAdmin 4 local database setup
+│   ├── leader-integration-verification.md  # Leader UI/integration checklist vs live DB
 │   ├── websocket-security-contract.md # Member 4 STOMP WebSocket contract
 │   ├── ai-usage-declaration.md # Generative AI usage declaration template (SLIIT)
 │   ├── security-evidence-checklist.md # Viva & report screenshot checklist

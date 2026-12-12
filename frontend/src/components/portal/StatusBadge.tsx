@@ -1,5 +1,7 @@
 "use client";
 
+import { appointmentStatusLabel } from "@/lib/appointmentStatusLabels";
+
 interface StatusBadgeProps {
   value: string;
   label?: string;

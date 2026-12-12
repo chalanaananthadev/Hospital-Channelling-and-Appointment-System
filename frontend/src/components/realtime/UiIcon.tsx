@@ -9,6 +9,21 @@ const paths = {
   message: "M21 3H3v14h5l4 4 4-4h5ZM7 8h10M7 12h7",
   check: "m6 12 4 4 8-8M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"
 };
-export function UiIcon({ name }: { name: keyof typeof paths }) {
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+export function UiIcon({ name, className = "ds-icon" }: { name: keyof typeof paths; className?: string }) {
+  return (
+    <svg
+      className={className}
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={paths[name]} />
+    </svg>
+  );
 }

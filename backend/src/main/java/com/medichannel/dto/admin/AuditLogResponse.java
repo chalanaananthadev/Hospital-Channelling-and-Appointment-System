@@ -8,13 +8,13 @@ import java.util.UUID;
 
 public record AuditLogResponse(
         UUID id,
-        UUID userId,
-        String userFullName,
-        String userEmail,
-        Role userRole,
         AuditAction action,
         String entityType,
         UUID entityId,
         String ipAddress,
-        Instant createdAt
-) {}
+        Instant createdAt,
+        UUID actorId,
+        String actorName,
+        Role actorRole
+) {
+}

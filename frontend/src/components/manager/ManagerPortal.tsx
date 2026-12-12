@@ -6,7 +6,10 @@ import { DoctorsTab } from "@/components/manager/DoctorsTab";
 import { RoomsTab } from "@/components/manager/RoomsTab";
 import { SessionsTab } from "@/components/manager/SessionsTab";
 import { SpecialisationsTab } from "@/components/manager/SpecialisationsTab";
+import { ReceptionDeskTab } from "@/components/manager/ReceptionDeskTab";
+import { HospitalServicesTab } from "@/components/manager/HospitalServicesTab";
 import { OperationalQueueMonitor } from "@/components/realtime";
+import { AlertBanner } from "@/components/portal/FeedbackStates";
 import { portalRequest } from "@/lib/portalClient";
 import type {
   ChannelSession,

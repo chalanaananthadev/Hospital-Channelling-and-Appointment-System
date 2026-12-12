@@ -11,7 +11,7 @@ interface Notice {
   publishedAt: string;
 }
 
-export default function NoticeBanner() {
+export default function NoticeBanner({ compact = false }: { compact?: boolean }) {
   const [notices, setNotices] = useState<Notice[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -32,38 +32,47 @@ export default function NoticeBanner() {
     loadNotices();
   }, []);
 
+  const visibleNotices = compact ? notices.slice(0, 2) : notices;
+
   if (loading) {
     return (
-      <section style={styles.container}>
-        <p>Loading hospital announcements...</p>
+      <section className={compact ? "notices notices-compact" : "notices"} aria-live="polite">
+        <p className="muted">{compact ? "Loading announcements…" : "Loading hospital announcements…"}</p>
       </section>
     );
   }
 
   if (error) {
     return (
-      <section style={styles.container}>
-        <p>{error}</p>
+      <section className={compact ? "notices notices-compact" : "notices"} role="status">
+        <p className="error">{error}</p>
       </section>
     );
   }
 
   if (notices.length === 0) {
-    return null;
+    if (compact) return null;
+    return (
+      <section className="notices home-section" aria-labelledby="announcements-heading">
+        <h2 id="announcements-heading">Hospital announcements</h2>
+        <p className="muted">There are no hospital announcements right now.</p>
+      </section>
+    );
   }
 
   return (
-    <section style={styles.container}>
-      <h2 style={styles.heading}>📢 Hospital Announcements</h2>
+    <section
+      className={compact ? "notices notices-compact home-section" : "notices home-section"}
+      aria-labelledby="announcements-heading"
+    >
+      <h2 id="announcements-heading">Hospital announcements</h2>
 
-      <div style={styles.noticeList}>
-        {notices.map((notice) => (
-          <article key={notice.id} style={styles.notice}>
-            <h3 style={styles.title}>{notice.title}</h3>
-
-            <p style={styles.body}>{notice.body}</p>
-
-            <small style={styles.date}>
+      <div className="notice-list">
+        {visibleNotices.map((notice) => (
+          <article key={notice.id} className="notice-card">
+            <h3>{notice.title}</h3>
+            <p>{notice.body}</p>
+            <small className="muted">
               Published:{" "}
               {new Date(notice.publishedAt).toLocaleDateString("en-LK")}
             </small>
@@ -73,47 +82,3 @@ export default function NoticeBanner() {
     </section>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    width: "100%",
-    maxWidth: "1100px",
-    margin: "30px auto",
-    padding: "20px",
-    boxSizing: "border-box",
-  },
-  heading: {
-    fontSize: "26px",
-    fontWeight: "bold",
-    color: "#0f172a",
-    marginBottom: "20px",
-  },
-  noticeList: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-    gap: "16px",
-  },
-  notice: {
-    backgroundColor: "#eff6ff",
-    borderLeft: "5px solid #0284c7",
-    borderRadius: "10px",
-    padding: "20px",
-    boxShadow: "0 3px 10px rgba(0,0,0,0.06)",
-  },
-  title: {
-    color: "#075985",
-    fontSize: "18px",
-    marginTop: 0,
-    marginBottom: "10px",
-  },
-  body: {
-    color: "#334155",
-    lineHeight: 1.6,
-    whiteSpace: "pre-wrap",
-  },
-  date: {
-    color: "#64748b",
-    display: "block",
-    marginTop: "12px",
-  },
-};
