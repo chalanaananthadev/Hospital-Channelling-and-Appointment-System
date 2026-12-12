@@ -186,9 +186,9 @@ Verify: sign in as demo admin → `/admin` → create manager, deactivate, audit
 | Portal | Improvements |
 |--------|----------------|
 | **Doctor** (`/doctor`) | Today/upcoming session groups, default-select live clinic, confirm before call-next/complete/no-show, shared session cards, payment/status labels |
-| **Manager** (`/manager`) | Tabs: Reception desk, Live monitor, Sessions, catalog (doctors/rooms/specialisations), Notices & reports; privacy banners; jump from reception to today’s sessions |
+| **Manager** (`/manager`) | 9-section nav (`Overview`, `Sessions`, `Doctors`, `Rooms`, `Specialisations`, `Reception`, `Hospital Notices`, `Feedback Moderation`, `Analytics & Reports` at `/manager/analytics`); privacy banners; reception check-in/payment/walk-in at `/manager/reception` |
 
-**Preserved:** realtime `useSessionRefresh`, queue monitor, session CRUD/delay/cancel, doctor profiles, `ConsultationPad` + chat. **Not in this repo yet:** full reception check-in/payment/walk-in APIs, feedback moderation UI, SQL analytics reports (called out honestly in manager UI).
+**Preserved:** realtime `useSessionRefresh`, `OperationalQueueMonitor`, session CRUD/delay/cancel, doctor profiles, `ConsultationPad` + chat. See [manager-analytics-and-reports.md](manager-analytics-and-reports.md) for analytics APIs, metric definitions, and verification status.
 
 ## Section 13 (patient portal)
 

@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,6 +28,9 @@ public interface DoctorRepository extends JpaRepository<Doctor, UUID> {
 
     @EntityGraph(attributePaths = {"user", "specialisation"})
     List<Doctor> findAllByOrderByCreatedAtDesc();
+
+    @EntityGraph(attributePaths = {"user", "specialisation"})
+    List<Doctor> findWithDetailsByIdIn(Collection<UUID> ids);
 
     @EntityGraph(attributePaths = {"user", "specialisation"})
     Optional<Doctor> findWithDetailsById(UUID id);

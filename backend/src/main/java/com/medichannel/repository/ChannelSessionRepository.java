@@ -1,6 +1,7 @@
 package com.medichannel.repository;
 
 import com.medichannel.entity.ChannelSession;
+import com.medichannel.enums.SessionStatus;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -31,6 +33,13 @@ public interface ChannelSessionRepository extends JpaRepository<ChannelSession, 
 
     @EntityGraph(attributePaths = {"doctor", "doctor.user", "doctor.specialisation", "room"})
     List<ChannelSession> findBySessionDateGreaterThanEqualOrderBySessionDateAscStartTimeAsc(LocalDate fromDate);
+
+    @EntityGraph(attributePaths = {"doctor", "doctor.user", "doctor.specialisation", "room"})
+    List<ChannelSession> findBySessionDateOrderByStartTimeAsc(LocalDate sessionDate);
+
+    long countBySessionDateAndStatusNot(LocalDate sessionDate, SessionStatus status);
+
+    long countBySessionDateAndStatusIn(LocalDate sessionDate, Collection<SessionStatus> statuses);
 
     @EntityGraph(attributePaths = {"doctor", "doctor.user", "doctor.specialisation", "room"})
     List<ChannelSession> findByDoctorIdOrderBySessionDateDescStartTimeAsc(UUID doctorId);

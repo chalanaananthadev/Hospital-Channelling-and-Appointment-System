@@ -10,6 +10,7 @@ import {
 import { Modal } from "@/components/portal/Modal";
 import { PaginationBar } from "@/components/portal/PaginationBar";
 import { StatusBadge } from "@/components/portal/StatusBadge";
+import { ManagerNav } from "@/components/manager/ManagerNav";
 import {
 	buildQuery,
 	formatLkr,
@@ -259,6 +260,8 @@ export default function ReceptionDeskPage() {
 					</button>
 				</div>
 			</header>
+
+			<ManagerNav active="reception" />
 
 			{/* Main Workspace Panel */}
 			<section className="mc-panel">
