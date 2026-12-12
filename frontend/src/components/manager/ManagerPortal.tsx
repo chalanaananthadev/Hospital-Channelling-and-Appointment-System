@@ -1,15 +1,17 @@
 "use client";
 
 import "@/styles/portal.css";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { DoctorsTab } from "@/components/manager/DoctorsTab";
+import { ManagerNav } from "@/components/manager/ManagerNav";
 import { RoomsTab } from "@/components/manager/RoomsTab";
 import { SessionsTab } from "@/components/manager/SessionsTab";
 import { SpecialisationsTab } from "@/components/manager/SpecialisationsTab";
-import { ReceptionDeskTab } from "@/components/manager/ReceptionDeskTab";
-import { HospitalServicesTab } from "@/components/manager/HospitalServicesTab";
+import { FeedbackModerationTab } from "@/components/admin/FeedbackModerationTab";
+import { NoticesTab } from "@/components/admin/NoticesTab";
 import { OperationalQueueMonitor } from "@/components/realtime";
-import { AlertBanner } from "@/components/portal/FeedbackStates";
 import { portalRequest } from "@/lib/portalClient";
 import type {
   ChannelSession,
@@ -24,7 +26,19 @@ type ManagerTabKey =
   | "sessions"
   | "doctors"
   | "rooms"
-  | "specialisations";
+  | "specialisations"
+  | "notices"
+  | "feedback";
+
+const VALID_TABS = new Set<ManagerTabKey>([
+  "monitor",
+  "sessions",
+  "doctors",
+  "rooms",
+  "specialisations",
+  "notices",
+  "feedback"
+]);
 
 interface PortalSummary {
   sessions: number;
@@ -34,7 +48,12 @@ interface PortalSummary {
 }
 
 export function ManagerPortal() {
-  const [activeTab, setActiveTab] = useState<ManagerTabKey>("monitor");
+  const searchParams = useSearchParams();
+  const requestedTab = searchParams.get("tab") as ManagerTabKey | null;
+  const initialTab: ManagerTabKey =
+    requestedTab && VALID_TABS.has(requestedTab) ? requestedTab : "monitor";
+
+  const [activeTab, setActiveTab] = useState<ManagerTabKey>(initialTab);
   const [colomboTime, setColomboTime] = useState("");
   const [summary, setSummary] = useState<PortalSummary>({
     sessions: 0,
@@ -42,6 +61,12 @@ export function ManagerPortal() {
     rooms: 0,
     specialisations: 0
   });
+
+  useEffect(() => {
+    if (requestedTab && VALID_TABS.has(requestedTab)) {
+      setActiveTab(requestedTab);
+    }
+  }, [requestedTab]);
 
   const refreshSummary = useCallback(async () => {
     try {
@@ -90,7 +115,7 @@ export function ManagerPortal() {
   }, []);
 
   return (
-    <main className="mc-shell">
+    <main id="main-content" className="mc-shell">
       <header className="mc-hero">
         <div>
           <span className="mc-hero-kicker">
@@ -98,7 +123,7 @@ export function ManagerPortal() {
           </span>
           <h1>Manager Operations Portal</h1>
           <p>
-            Monitor live session progress and configure clinical departments, physical rooms, consultant profiles with SLMC validation, and clash-free channelling sessions. Clinical consultation notes remain strictly restricted to doctors and patients.
+            Monitor live session progress, operate reception check-in, manage hospital notices and feedback moderation, review analytics reports, and configure clinical schedules. Clinical consultation notes remain strictly restricted to doctors and patients.
           </p>
         </div>
         <div className="mc-hero-meta">
@@ -107,6 +132,9 @@ export function ManagerPortal() {
             <span>·</span>
             <span>{colomboTime || "Loading time..."}</span>
           </div>
+          <Link href="/manager/analytics" className="mc-btn mc-btn-primary mc-btn-sm">
+            Analytics &amp; Reports
+          </Link>
         </div>
       </header>
 
@@ -133,45 +161,7 @@ export function ManagerPortal() {
         </div>
       </section>
 
-      <nav className="mc-tabs" aria-label="Manager sections">
-        <button
-          type="button"
-          className={`mc-tab${activeTab === "monitor" ? " mc-tab-active" : ""}`}
-          onClick={() => setActiveTab("monitor")}
-        >
-          Live Session Monitor
-        </button>
-        <button
-          type="button"
-          className={`mc-tab${activeTab === "sessions" ? " mc-tab-active" : ""}`}
-          onClick={() => setActiveTab("sessions")}
-        >
-          Channelling Sessions
-        </button>
-        <button
-          type="button"
-          className={`mc-tab${activeTab === "doctors" ? " mc-tab-active" : ""}`}
-          onClick={() => setActiveTab("doctors")}
-        >
-          Doctor Profiles
-        </button>
-        <button
-          type="button"
-          className={`mc-tab${activeTab === "rooms" ? " mc-tab-active" : ""}`}
-          onClick={() => setActiveTab("rooms")}
-        >
-          Rooms
-        </button>
-        <button
-          type="button"
-          className={`mc-tab${
-            activeTab === "specialisations" ? " mc-tab-active" : ""
-          }`}
-          onClick={() => setActiveTab("specialisations")}
-        >
-          Specialisations
-        </button>
-      </nav>
+      <ManagerNav active={activeTab} onSelectTab={setActiveTab} />
 
       {activeTab === "monitor" && (
         <OperationalQueueMonitor title="Live Session Monitor" />
@@ -182,6 +172,8 @@ export function ManagerPortal() {
       {activeTab === "specialisations" && (
         <SpecialisationsTab onChanged={refreshSummary} />
       )}
+      {activeTab === "notices" && <NoticesTab apiPrefix="/manager" />}
+      {activeTab === "feedback" && <FeedbackModerationTab apiPrefix="/manager" />}
     </main>
   );
 }

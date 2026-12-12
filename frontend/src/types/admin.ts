@@ -77,6 +77,8 @@ export interface AdminNotice {
 	updatedAt: string;
 }
 
+import type { SessionStatus, SessionType } from "./portal";
+
 export interface AnalyticsTypeBreakdown {
 	type: "PHYSICAL" | "ONLINE";
 	count: number;
@@ -90,12 +92,30 @@ export interface AnalyticsTopDoctor {
 	totalAppointments: number;
 	completedAppointments: number;
 	revenue: number;
+	averageRating: number | null;
+	ratingCount: number;
 }
 
 export interface AnalyticsDailyTrend {
 	date: string;
 	appointments: number;
 	revenue: number;
+}
+
+export interface AnalyticsTodaySession {
+	sessionId: string;
+	doctorName: string;
+	specialisationName: string;
+	sessionType: SessionType;
+	startTime: string;
+	endTime: string;
+	roomName: string;
+	status: SessionStatus;
+	totalBookings: number;
+	maxPatients: number;
+	nowServing: number | null;
+	numbersLeft: number;
+	delayMinutes: number;
 }
 
 export interface AnalyticsSummary {
@@ -108,7 +128,33 @@ export interface AnalyticsSummary {
 	noShowRatePercent: number;
 	totalRevenue: number;
 	pendingRevenue: number;
+	todaySessionsCount: number;
+	activeSessionsCount: number;
 	consultationTypeBreakdown: AnalyticsTypeBreakdown[];
 	topDoctors: AnalyticsTopDoctor[];
 	dailyTrend: AnalyticsDailyTrend[];
+	todaySessions: AnalyticsTodaySession[];
+}
+
+export interface AnalyticsDailyRevenuePoint {
+	date: string;
+	collectedRevenue: number;
+	pendingRevenue: number;
+}
+
+export interface RevenueAnalytics {
+	fromDate: string;
+	toDate: string;
+	collectedRevenue: number;
+	pendingRevenue: number;
+	revenueByType: AnalyticsTypeBreakdown[];
+	dailyRevenue: AnalyticsDailyRevenuePoint[];
+}
+
+export interface DoctorPerformance {
+	fromDate: string;
+	toDate: string;
+	rankingMethod: string;
+	ratingEligibility: string;
+	doctors: AnalyticsTopDoctor[];
 }

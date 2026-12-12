@@ -25,7 +25,11 @@ function formatDateTime(iso: string | null): string {
 	});
 }
 
-export function NoticesTab() {
+export function NoticesTab({
+	apiPrefix = "/admin",
+}: {
+	apiPrefix?: "/admin" | "/manager";
+} = {}) {
 	const [data, setData] = useState<PageResponse<AdminNotice> | null>(null);
 	const [page, setPage] = useState(0);
 
@@ -53,7 +57,7 @@ export function NoticesTab() {
 		try {
 			const qs = buildQuery({ page, size: 10 });
 			const res = await portalRequest<PageResponse<AdminNotice>>(
-				`/admin/notices${qs}`
+				`${apiPrefix}/notices${qs}`
 			);
 			setData(res);
 		} catch (err) {
@@ -65,7 +69,7 @@ export function NoticesTab() {
 		} finally {
 			setLoading(false);
 		}
-	}, [page]);
+	}, [apiPrefix, page]);
 
 	useEffect(() => {
 		void loadNotices();
@@ -112,7 +116,7 @@ export function NoticesTab() {
 			};
 			if (editing) {
 				await portalRequest<AdminNotice>(
-					`/admin/notices/${editing.id}`,
+					`${apiPrefix}/notices/${editing.id}`,
 					{
 						method: "PUT",
 						body: JSON.stringify(payload),
@@ -120,7 +124,7 @@ export function NoticesTab() {
 				);
 				setFeedback("Hospital notice updated.");
 			} else {
-				await portalRequest<AdminNotice>("/admin/notices", {
+				await portalRequest<AdminNotice>(`${apiPrefix}/notices`, {
 					method: "POST",
 					body: JSON.stringify(payload),
 				});
@@ -151,7 +155,7 @@ export function NoticesTab() {
 		setError(null);
 		try {
 			await portalRequest<AdminNotice>(
-				`/admin/notices/${notice.id}/publish`,
+				`${apiPrefix}/notices/${notice.id}/publish`,
 				{
 					method: "PATCH",
 					body: JSON.stringify({ published: !notice.published }),
@@ -179,7 +183,7 @@ export function NoticesTab() {
 		setBusyId(deleteTarget.id);
 		setError(null);
 		try {
-			await portalRequest<void>(`/admin/notices/${deleteTarget.id}`, {
+			await portalRequest<void>(`${apiPrefix}/notices/${deleteTarget.id}`, {
 				method: "DELETE",
 			});
 			setFeedback(`Notice "${deleteTarget.title}" deleted.`);

@@ -41,7 +41,11 @@ function renderStars(rating: number): string {
 	return "★".repeat(rating) + "☆".repeat(Math.max(0, 5 - rating));
 }
 
-export function FeedbackModerationTab() {
+export function FeedbackModerationTab({
+	apiPrefix = "/admin",
+}: {
+	apiPrefix?: "/admin" | "/manager";
+} = {}) {
 	const [data, setData] = useState<PageResponse<AdminFeedback> | null>(null);
 	const [filterStatus, setFilterStatus] = useState<"" | FeedbackStatus>("");
 	const [page, setPage] = useState(0);
@@ -65,7 +69,7 @@ export function FeedbackModerationTab() {
 				size: 15,
 			});
 			const res = await portalRequest<PageResponse<AdminFeedback>>(
-				`/admin/feedback${qs}`
+				`${apiPrefix}/feedback${qs}`
 			);
 			setData(res);
 		} catch (err) {
@@ -77,7 +81,7 @@ export function FeedbackModerationTab() {
 		} finally {
 			setLoading(false);
 		}
-	}, [filterStatus, page]);
+	}, [apiPrefix, filterStatus, page]);
 
 	useEffect(() => {
 		void loadFeedback();
@@ -88,7 +92,7 @@ export function FeedbackModerationTab() {
 		setError(null);
 		try {
 			await portalRequest<AdminFeedback>(
-				`/admin/feedback/${item.id}/status`,
+				`${apiPrefix}/feedback/${item.id}/status`,
 				{
 					method: "PATCH",
 					body: JSON.stringify({ status }),

@@ -147,6 +147,13 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
                 LocalDate getDate();
                 long getAppointments();
                 BigDecimal getRevenue();
+                BigDecimal getPendingRevenue();
+        }
+
+        interface SessionBookingStatProjection {
+                UUID getSessionId();
+                long getActiveBookings();
+                int getMaxNumber();
         }
 
         @Query("""
@@ -189,7 +196,9 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
                           AND a.session.sessionDate <= :toDate
                           AND a.status <> com.medichannel.enums.AppointmentStatus.CANCELLED
                         GROUP BY a.session.doctor.id
-                        ORDER BY COUNT(a) DESC
+                        ORDER BY COALESCE(SUM(CASE WHEN a.status = com.medichannel.enums.AppointmentStatus.COMPLETED THEN 1 ELSE 0 END), 0) DESC,
+                                 COUNT(a) DESC,
+                                 COALESCE(SUM(CASE WHEN a.paymentStatus = com.medichannel.enums.PaymentStatus.PAID AND a.status <> com.medichannel.enums.AppointmentStatus.CANCELLED THEN a.session.fee ELSE 0 END), 0) DESC
                         """)
         List<TopDoctorProjection> getTopDoctorAnalytics(
                         @Param("fromDate") LocalDate fromDate,
@@ -200,7 +209,8 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
         @Query("""
                         SELECT a.session.sessionDate AS date,
                                COUNT(a) AS appointments,
-                               COALESCE(SUM(CASE WHEN a.paymentStatus = com.medichannel.enums.PaymentStatus.PAID AND a.status <> com.medichannel.enums.AppointmentStatus.CANCELLED THEN a.session.fee ELSE 0 END), 0) AS revenue
+                               COALESCE(SUM(CASE WHEN a.paymentStatus = com.medichannel.enums.PaymentStatus.PAID AND a.status <> com.medichannel.enums.AppointmentStatus.CANCELLED THEN a.session.fee ELSE 0 END), 0) AS revenue,
+                               COALESCE(SUM(CASE WHEN a.paymentStatus = com.medichannel.enums.PaymentStatus.PENDING AND a.status <> com.medichannel.enums.AppointmentStatus.CANCELLED THEN a.session.fee ELSE 0 END), 0) AS pendingRevenue
                         FROM Appointment a
                         WHERE a.session.sessionDate >= :fromDate
                           AND a.session.sessionDate <= :toDate
@@ -211,6 +221,18 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID> 
         List<DailyTrendProjection> getDailyTrend(
                         @Param("fromDate") LocalDate fromDate,
                         @Param("toDate") LocalDate toDate
+        );
+
+        @Query("""
+                        SELECT a.session.id AS sessionId,
+                               COALESCE(SUM(CASE WHEN a.status <> com.medichannel.enums.AppointmentStatus.CANCELLED THEN 1 ELSE 0 END), 0) AS activeBookings,
+                               COALESCE(MAX(a.appointmentNumber), 0) AS maxNumber
+                        FROM Appointment a
+                        WHERE a.session.id IN :sessionIds
+                        GROUP BY a.session.id
+                        """)
+        List<SessionBookingStatProjection> findSessionBookingStats(
+                        @Param("sessionIds") Collection<UUID> sessionIds
         );
 
 }
