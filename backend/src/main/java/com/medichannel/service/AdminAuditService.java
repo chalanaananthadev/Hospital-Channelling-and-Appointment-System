@@ -66,15 +66,14 @@ public class AdminAuditService {
         UserAccount user = log.getUser();
         return new AuditLogResponse(
                 log.getId(),
-                user == null ? null : user.getId(),
-                user == null ? "System" : user.getFullName(),
-                user == null ? null : user.getEmail(),
-                user == null ? null : user.getRole(),
                 log.getAction(),
                 log.getEntityType(),
                 log.getEntityId(),
                 log.getIpAddress(),
-                log.getCreatedAt()
+                log.getCreatedAt(),
+                user == null ? null : user.getId(),
+                user == null ? "System" : user.getFullName(),
+                user == null ? null : user.getRole()
         );
     }
 }

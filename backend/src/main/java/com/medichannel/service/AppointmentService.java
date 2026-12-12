@@ -8,6 +8,7 @@ import com.medichannel.entity.Appointment;
 import com.medichannel.entity.ChannelSession;
 import com.medichannel.entity.Patient;
 import com.medichannel.enums.AppointmentStatus;
+import com.medichannel.enums.PaymentMethod;
 import com.medichannel.enums.PaymentStatus;
 import com.medichannel.enums.SessionStatus;
 import com.medichannel.enums.SessionType;
@@ -212,6 +213,124 @@ public class AppointmentService {
                 saved.getStatus(),
                 saved.getPaymentStatus()
         );
+    }
+
+    @Transactional
+    public Appointment createWalkInAppointment(
+            UUID sessionId,
+            Patient patient,
+            PaymentStatus paymentStatus,
+            PaymentMethod paymentMethod
+    ) {
+        // 1. Lock session (BR-03 concurrency lock).
+        ChannelSession session = sessionRepository
+                .findByIdForUpdate(sessionId)
+                .orElseThrow(() -> new ApiException(
+                        HttpStatus.NOT_FOUND,
+                        "Session not found"
+                ));
+
+        // 2. Check session status (allow OPEN or IN_PROGRESS for reception walk-ins).
+        if (session.getStatus() != SessionStatus.OPEN
+                && session.getStatus() != SessionStatus.IN_PROGRESS) {
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    "This session is not open for walk-in booking"
+            );
+        }
+
+        // 3. BR-04: Single active appointment per patient per session.
+        List<Appointment> existingAppointments =
+                appointmentRepository.findBySessionIdOrderByAppointmentNumberAsc(
+                        session.getId()
+                );
+
+        boolean alreadyBooked = existingAppointments.stream()
+                .anyMatch(a ->
+                        a.getPatient().getId().equals(patient.getId())
+                                && a.getStatus() != AppointmentStatus.CANCELLED
+                );
+
+        if (alreadyBooked) {
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    "Patient already has an active appointment in this session"
+            );
+        }
+
+        // 4. Check available capacity.
+        long activeAppointments =
+                appointmentRepository.countActiveBySessionId(
+                        session.getId()
+                );
+
+        if (activeAppointments >= session.getMaxPatients()) {
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    "This session is fully booked"
+            );
+        }
+
+        // 5. BR-03: Generate next sequential appointment number.
+        int appointmentNumber =
+                appointmentRepository.findMaxNumberBySessionId(
+                        session.getId()
+                ) + 1;
+
+        if (appointmentNumber > session.getMaxPatients()) {
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    "No appointment numbers are available"
+            );
+        }
+
+        // 6. BR-06: Calculate estimated consultation time.
+        long estimatedMinutes =
+                (long) (appointmentNumber - 1)
+                        * session.getMinutesPerPatient()
+                        + session.getDelayMinutes();
+
+        var estimatedTime = session.getStartTime()
+                .plusMinutes(estimatedMinutes);
+
+        // 7. Build appointment (physical walk-ins start as ARRIVED).
+        Appointment appointment = new Appointment();
+        appointment.setSession(session);
+        appointment.setPatient(patient);
+        appointment.setAppointmentNumber(appointmentNumber);
+        appointment.setAppointmentType(session.getSessionType());
+        appointment.setReasonForVisit("Walk-in");
+        appointment.setEstimatedTime(estimatedTime);
+        appointment.setStatus(
+                session.getSessionType() == SessionType.PHYSICAL
+                        ? AppointmentStatus.ARRIVED
+                        : AppointmentStatus.BOOKED
+        );
+        appointment.setPaymentStatus(
+                paymentStatus != null ? paymentStatus : PaymentStatus.PENDING
+        );
+        appointment.setPaymentMethod(paymentMethod);
+        appointment.setBookingReference(generateBookingReference());
+
+        // 8. Save appointment.
+        Appointment saved = appointmentRepository.saveAndFlush(appointment);
+
+        // 9. Recalculate remaining slots and publish RT-02 real-time update.
+        int numbersLeft = session.getMaxPatients()
+                - (int) appointmentRepository.countActiveBySessionId(
+                session.getId()
+        );
+
+        eventPublisher.publishEvent(new SessionChangedEvent(
+                session.getId(),
+                SessionChangedEvent.ChangeType.UPDATED,
+                session.getStatus(),
+                session.getDelayMinutes(),
+                numbersLeft,
+                List.of()
+        ));
+
+        return saved;
     }
 
     // Generate booking reference.
