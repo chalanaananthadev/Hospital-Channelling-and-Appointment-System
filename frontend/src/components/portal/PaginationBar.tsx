@@ -23,12 +23,12 @@ export function PaginationBar({
   const end = Math.min((page + 1) * size, totalElements);
 
   return (
-    <div className="mc-pagination">
+    <div className="ds-pagination mc-pagination">
       <span>
         Showing <strong>{start}</strong>–<strong>{end}</strong> of{" "}
         <strong>{totalElements}</strong> records
       </span>
-      <div className="mc-pagination-controls">
+      <div className="ds-pagination-controls mc-pagination-controls">
         <button
           type="button"
           className="mc-btn mc-btn-ghost mc-btn-sm"

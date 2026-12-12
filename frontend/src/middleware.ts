@@ -34,9 +34,12 @@ export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const token = request.cookies.get(ACCESS_COOKIE)?.value;
 
-  // 1. If no cookie exists, redirect to login with next query parameter
+  const staffArea = pathname.startsWith("/doctor") || pathname.startsWith("/manager") || pathname.startsWith("/admin");
+  const loginPath = staffArea ? "/staff/login" : "/login";
+
+  // 1. If no cookie exists, redirect to the matching login with next query parameter
   if (!token) {
-    const loginUrl = new URL("/login", request.url);
+    const loginUrl = new URL(loginPath, request.url);
     loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
   }
@@ -46,7 +49,7 @@ export function middleware(request: NextRequest) {
 
   // If token is malformed or expired, clear cookie and redirect to login
   if (!payload || !payload.exp || payload.exp * 1000 < Date.now()) {
-    const loginUrl = new URL("/login", request.url);
+    const loginUrl = new URL(loginPath, request.url);
     loginUrl.searchParams.set("next", pathname);
     const response = NextResponse.redirect(loginUrl);
     response.cookies.delete(ACCESS_COOKIE);

@@ -4,9 +4,29 @@ import { cookieOptions, ACCESS_COOKIE } from "@/lib/cookies";
 
 export const runtime = "nodejs";
 
+const PATIENT_REGISTER_FIELDS = new Set([
+  "fullName",
+  "email",
+  "nic",
+  "dateOfBirth",
+  "gender",
+  "phone",
+  "address",
+  "password"
+]);
+
+/** Public registration always creates CUSTOMER accounts — never forward role/portal hints. */
+function sanitizePatientRegistration(body: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const key of PATIENT_REGISTER_FIELDS) {
+    if (key in body) out[key] = body[key];
+  }
+  return out;
+}
+
 export async function POST(request: NextRequest) {
   try {
-    const payload = await request.json();
+    const payload = sanitizePatientRegistration((await request.json()) as Record<string, unknown>);
     const clientIp = extractClientIp(request);
     const extraHeaders: Record<string, string> = {};
     if (clientIp) {

@@ -31,9 +31,10 @@ import type {
 
 interface SessionsTabProps {
   onChanged?: () => void;
+  focusDate?: string;
 }
 
-export function SessionsTab({ onChanged }: SessionsTabProps) {
+export function SessionsTab({ onChanged, focusDate }: SessionsTabProps) {
   const [data, setData] = useState<PageResponse<ChannelSession> | null>(null);
   const [doctors, setDoctors] = useState<DoctorProfile[]>([]);
   const [rooms, setRooms] = useState<Room[]>([]);
@@ -124,6 +125,13 @@ export function SessionsTab({ onChanged }: SessionsTabProps) {
   useEffect(() => {
     void loadSessions();
   }, [loadSessions]);
+
+  useEffect(() => {
+    if (focusDate) {
+      setFilterDate(focusDate);
+      setPage(0);
+    }
+  }, [focusDate]);
 
   useEffect(() => {
     void loadLookups();

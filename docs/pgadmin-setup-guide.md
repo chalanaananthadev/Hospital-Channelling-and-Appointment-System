@@ -4,7 +4,30 @@ This guide walks you through connecting **pgAdmin 4**, creating the `medichannel
 
 ---
 
+## Quick verify (tables + foreign keys + API)
+
+From the project root (PostgreSQL and backend on `:8080` running):
+
+```bash
+./scripts/verify-database.sh
+```
+
+This confirms **13 tables**, **19 foreign keys**, **no orphan rows** on core relationships, row counts, and `GET /api/public/*` returns **200**.
+
+---
+
 ## 1. Ensure the PostgreSQL Service Is Running
+
+### macOS (Homebrew)
+
+```bash
+brew services start postgresql@17   # or your installed version
+pg_isready -h 127.0.0.1 -p 5432
+```
+
+Default superuser is often your macOS account name (not `postgres`). Use that username in pgAdmin and in `.env` as `DATABASE_USERNAME`.
+
+### Windows
 
 On Windows, PostgreSQL runs as a background service named `postgresql-x64-18` (or your version number).
 

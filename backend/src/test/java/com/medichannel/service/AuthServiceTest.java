@@ -3,6 +3,8 @@ package com.medichannel.service;
 import com.medichannel.dto.auth.AuthResponse;
 import com.medichannel.dto.auth.ChangePasswordRequest;
 import com.medichannel.dto.auth.LoginRequest;
+import com.medichannel.dto.auth.RegisterPatientRequest;
+import com.medichannel.enums.Gender;
 import com.medichannel.entity.UserAccount;
 import com.medichannel.enums.AuditAction;
 import com.medichannel.enums.Role;
@@ -95,7 +97,7 @@ class AuthServiceTest {
         when(passwordEncoder.matches(rawPassword, user.getPasswordHash())).thenReturn(true);
         when(jwtService.issueToken(user)).thenReturn("mock.jwt.token");
 
-        AuthResponse response = authService.login(new LoginRequest(email, rawPassword), "127.0.0.1");
+        AuthResponse response = authService.login(new LoginRequest(email, rawPassword, "patient"), "127.0.0.1");
 
         assertNotNull(response);
         assertEquals("mock.jwt.token", response.accessToken());
@@ -123,7 +125,7 @@ class AuthServiceTest {
         when(passwordEncoder.matches("WrongPassword#", user.getPasswordHash())).thenReturn(false);
 
         ApiException ex = assertThrows(ApiException.class, () ->
-                authService.login(new LoginRequest(email, "WrongPassword#"), "127.0.0.1")
+                authService.login(new LoginRequest(email, "WrongPassword#", "patient"), "127.0.0.1")
         );
 
         assertEquals(HttpStatus.UNAUTHORIZED, ex.getStatus());
@@ -151,7 +153,7 @@ class AuthServiceTest {
         when(passwordEncoder.matches("WrongPassword#", user.getPasswordHash())).thenReturn(false);
 
         ApiException ex = assertThrows(ApiException.class, () ->
-                authService.login(new LoginRequest(email, "WrongPassword#"), "127.0.0.1")
+                authService.login(new LoginRequest(email, "WrongPassword#", "patient"), "127.0.0.1")
         );
 
         assertEquals(HttpStatus.UNAUTHORIZED, ex.getStatus());
@@ -179,7 +181,7 @@ class AuthServiceTest {
         when(userAccountRepository.findByEmailHmac(emailHmac)).thenReturn(Optional.of(user));
 
         ApiException ex = assertThrows(ApiException.class, () ->
-                authService.login(new LoginRequest(email, "AnyPassword#"), "127.0.0.1")
+                authService.login(new LoginRequest(email, "AnyPassword#", "patient"), "127.0.0.1")
         );
 
         assertEquals(HttpStatus.UNAUTHORIZED, ex.getStatus());
@@ -197,12 +199,117 @@ class AuthServiceTest {
         when(userAccountRepository.findByEmailHmac(emailHmac)).thenReturn(Optional.empty());
 
         ApiException ex = assertThrows(ApiException.class, () ->
-                authService.login(new LoginRequest(email, "SecretPassword#1"), "127.0.0.1")
+                authService.login(new LoginRequest(email, "SecretPassword#1", "patient"), "127.0.0.1")
         );
 
         assertEquals(HttpStatus.UNAUTHORIZED, ex.getStatus());
         assertEquals("Invalid email or password", ex.getMessage());
         verify(passwordEncoder).matches(eq("SecretPassword#1"), anyString());
+    }
+
+    @Test
+    @DisplayName("Public registration always assigns CUSTOMER role")
+    void testRegisterPatientAssignsCustomer() {
+        when(hmacSha256Hasher.hashEmail(anyString())).thenReturn("email-hmac");
+        when(hmacSha256Hasher.hashNic(anyString())).thenReturn("nic-hmac");
+        when(userAccountRepository.existsByEmailHmac("email-hmac")).thenReturn(false);
+        when(patientRepository.existsByNicHmac("nic-hmac")).thenReturn(false);
+        when(passwordEncoder.encode(anyString())).thenReturn("encoded");
+
+        when(userAccountRepository.save(any(UserAccount.class))).thenAnswer(invocation -> {
+            UserAccount saved = invocation.getArgument(0);
+            saved.setId(UUID.randomUUID());
+            return saved;
+        });
+
+        RegisterPatientRequest request = new RegisterPatientRequest(
+                "Amaya Silva",
+                "patient@lankacare.lk",
+                "901234567V",
+                java.time.LocalDate.of(1995, 5, 20),
+                Gender.FEMALE,
+                "0712345678",
+                "Colombo",
+                "DemoPassword#2026"
+        );
+
+        AuthResponse response = authService.registerPatient(request, "127.0.0.1");
+        assertEquals(Role.CUSTOMER, response.role());
+        verify(userAccountRepository).save(org.mockito.ArgumentMatchers.argThat(
+                user -> user.getRole() == Role.CUSTOMER
+        ));
+    }
+
+    @Test
+    @DisplayName("Staff portal rejects patient accounts after password verification")
+    void testStaffPortalRejectsPatient() {
+        String email = "nimal@lankacare.lk";
+        String emailHmac = "mock-hmac-1234567890";
+        UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
+        user.setEmail(email);
+        user.setEmailHmac(emailHmac);
+        user.setPasswordHash("$2a$10$hashedPasswordHere");
+        user.setRole(Role.CUSTOMER);
+        user.setActive(true);
+
+        when(hmacSha256Hasher.hashEmail(email)).thenReturn(emailHmac);
+        when(userAccountRepository.findByEmailHmac(emailHmac)).thenReturn(Optional.of(user));
+        when(passwordEncoder.matches("ValidPassword123#", user.getPasswordHash())).thenReturn(true);
+
+        ApiException ex = assertThrows(ApiException.class, () ->
+                authService.login(new LoginRequest(email, "ValidPassword123#", "staff"), "127.0.0.1"));
+
+        assertEquals(HttpStatus.UNAUTHORIZED, ex.getStatus());
+        verify(jwtService, never()).issueToken(any());
+    }
+
+    @Test
+    @DisplayName("Patient portal rejects staff accounts after password verification")
+    void testPatientPortalRejectsDoctor() {
+        String email = "doctor@lankacare.lk";
+        String emailHmac = "mock-hmac-doc";
+        UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
+        user.setEmail(email);
+        user.setEmailHmac(emailHmac);
+        user.setPasswordHash("$2a$10$hashedPasswordHere");
+        user.setRole(Role.DOCTOR);
+        user.setActive(true);
+
+        when(hmacSha256Hasher.hashEmail(email)).thenReturn(emailHmac);
+        when(userAccountRepository.findByEmailHmac(emailHmac)).thenReturn(Optional.of(user));
+        when(passwordEncoder.matches("ValidPassword123#", user.getPasswordHash())).thenReturn(true);
+
+        ApiException ex = assertThrows(ApiException.class, () ->
+                authService.login(new LoginRequest(email, "ValidPassword123#", "patient"), "127.0.0.1"));
+
+        assertEquals(HttpStatus.UNAUTHORIZED, ex.getStatus());
+        verify(jwtService, never()).issueToken(any());
+    }
+
+    @Test
+    @DisplayName("Login without portal is rejected after password verification")
+    void testMissingPortalRejected() {
+        String email = "nimal@lankacare.lk";
+        String emailHmac = "mock-hmac-1234567890";
+        UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
+        user.setEmail(email);
+        user.setEmailHmac(emailHmac);
+        user.setPasswordHash("$2a$10$hashedPasswordHere");
+        user.setRole(Role.CUSTOMER);
+        user.setActive(true);
+
+        when(hmacSha256Hasher.hashEmail(email)).thenReturn(emailHmac);
+        when(userAccountRepository.findByEmailHmac(emailHmac)).thenReturn(Optional.of(user));
+        when(passwordEncoder.matches("ValidPassword123#", user.getPasswordHash())).thenReturn(true);
+
+        ApiException ex = assertThrows(ApiException.class, () ->
+                authService.login(new LoginRequest(email, "ValidPassword123#", " "), "127.0.0.1"));
+
+        assertEquals(HttpStatus.UNAUTHORIZED, ex.getStatus());
+        verify(jwtService, never()).issueToken(any());
     }
 
     @Test

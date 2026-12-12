@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { portalRequest, formatTime12h } from "@/lib/portalClient";
+import { appointmentStatusLabel } from "@/lib/appointmentStatusLabels";
 
 type Consultation = {
   id: string;

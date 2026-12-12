@@ -142,7 +142,7 @@ public class DataSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         seedSpecialisations();
         seedRooms();
-        UserAccount admin = ensureUser(adminEmail, adminName, adminPassword, Role.ADMIN, false);
+        UserAccount admin = bootstrapAdministrator();
 
         if (seedDemo) {
             seedRichDemoDataset(admin);
@@ -516,6 +516,20 @@ public class DataSeeder implements ApplicationRunner {
                 roomRepository.save(room);
             }
         });
+    }
+
+    /**
+     * First administrator from secure startup configuration ({@code ADMIN_PASSWORD} in environment).
+     * Does not create a second ADMIN account if one already exists in the database.
+     */
+    private UserAccount bootstrapAdministrator() {
+        if (userAccountRepository.existsByRole(Role.ADMIN)) {
+            String hmac = hmacSha256Hasher.hashEmail(adminEmail);
+            return userAccountRepository.findByEmailHmac(hmac).orElseThrow(() ->
+                    new IllegalStateException(
+                            "An ADMIN account already exists. Use the configured ADMIN email or sign in with the existing administrator."));
+        }
+        return ensureUser(adminEmail, adminName, adminPassword, Role.ADMIN, false);
     }
 
     private UserAccount ensureUser(String email, String fullName, String rawPassword, Role role, boolean mustChange) {

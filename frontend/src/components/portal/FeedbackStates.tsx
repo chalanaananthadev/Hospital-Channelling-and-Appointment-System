@@ -7,12 +7,12 @@ export function AlertBanner({
   message,
   onDismiss
 }: {
-  tone: "error" | "success" | "info";
+  tone: "error" | "success" | "info" | "warning";
   message: string;
   onDismiss?: () => void;
 }) {
   return (
-    <div className={`mc-banner mc-banner-${tone}`} role="status">
+    <div className={`ds-banner ds-banner-${tone} mc-banner mc-banner-${tone}`} role="status">
       <span>{message}</span>
       {onDismiss && (
         <button
@@ -29,9 +29,9 @@ export function AlertBanner({
 
 export function TableSkeleton({ rows = 5 }: { rows?: number }) {
   return (
-    <div className="mc-skeleton-list" aria-busy="true" aria-label="Loading data">
+    <div className="ds-skeleton-list mc-skeleton-list" aria-busy="true" aria-label="Loading data">
       {Array.from({ length: rows }).map((_, index) => (
-        <div key={index} className="mc-skeleton-row" />
+        <div key={index} className="ds-skeleton ds-skeleton-row mc-skeleton-row" />
       ))}
     </div>
   );
@@ -47,7 +47,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="mc-empty">
+    <div className="ds-empty mc-empty">
       <h3>{title}</h3>
       <p>{description}</p>
       {action}
