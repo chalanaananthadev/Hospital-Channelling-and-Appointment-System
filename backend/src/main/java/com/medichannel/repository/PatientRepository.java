@@ -11,4 +11,6 @@ public interface PatientRepository extends JpaRepository<Patient, UUID> {
     boolean existsByNicHmac(String nicHmac);
 
     Optional<Patient> findByUserId(UUID userId);
+
+    Optional<Patient> findByNicHmac(String nicHmac); // match the exact field name in Patient.java
 }
