@@ -74,6 +74,45 @@ export interface DoctorUserOption {
   email: string;
 }
 
+export type StaffRole = "DOCTOR" | "MANAGER" | "ADMIN";
+
+export interface AdminDashboardSummary {
+  activeDoctors: number;
+  inactiveDoctors: number;
+  activeManagers: number;
+  inactiveManagers: number;
+  adminAccounts: number;
+  auditEventsLast24Hours: number;
+  lockedStaffAccounts: number;
+}
+
+export interface StaffAccount {
+  id: string;
+  fullName: string;
+  email: string;
+  role: StaffRole;
+  active: boolean;
+  mustChangePassword: boolean;
+  locked: boolean;
+  lockedUntil: string | null;
+  failedLoginAttempts: number;
+  lastLoginAt: string | null;
+  createdAt: string;
+  doctorProfileLinked: boolean;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  action: string;
+  entityType: string;
+  entityId: string | null;
+  ipAddress: string | null;
+  createdAt: string;
+  actorId: string | null;
+  actorName: string;
+  actorRole: StaffRole | "CUSTOMER" | null;
+}
+
 export interface ChannelSession {
   id: string;
   doctorId: string;

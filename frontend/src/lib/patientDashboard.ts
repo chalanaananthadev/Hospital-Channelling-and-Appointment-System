@@ -3,11 +3,18 @@ import type { UserNotification } from "../types/realtime";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Member 4 UI: eligibility comes from owned appointments, never alert text. */
+/** Visits currently in consultation (online chat or hospital). */
+export function activeConsultationsNow(appointments: PatientAppointment[]) {
+  return appointments
+    .filter((row) => row.status === "IN_CONSULTATION" && UUID.test(row.appointmentId))
+    .sort((a, b) =>
+      `${a.sessionDate}T${a.estimatedTime}`.localeCompare(`${b.sessionDate}T${b.estimatedTime}`)
+    );
+}
+
+/** @deprecated use activeConsultationsNow */
 export function activeOnlineConsultations(appointments: PatientAppointment[]) {
-  return appointments.filter(row => row.sessionType === "ONLINE" && row.status === "IN_CONSULTATION"
-    && UUID.test(row.appointmentId))
-    .sort((a, b) => `${a.sessionDate}T${a.estimatedTime}`.localeCompare(`${b.sessionDate}T${b.estimatedTime}`));
+  return activeConsultationsNow(appointments).filter((row) => row.sessionType === "ONLINE");
 }
 
 export function consultationHref(appointmentId: string) {

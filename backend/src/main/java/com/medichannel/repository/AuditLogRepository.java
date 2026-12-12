@@ -32,4 +32,6 @@ public interface AuditLogRepository extends JpaRepository<AuditLog, UUID> {
             @Param("ipPattern") String ipPattern,
             Pageable pageable
     );
+
+    long countByCreatedAtAfter(Instant since);
 }

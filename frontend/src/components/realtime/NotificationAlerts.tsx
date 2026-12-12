@@ -22,8 +22,9 @@ export function RecentAlerts() {
   const alerts = useNotifications();
   const recent = recentNotifications(alerts.items);
   return <section className={dashboardStyles.panel} aria-label="Recent alerts">
-    <div className={dashboardStyles.panelHeading}><div><span className={dashboardStyles.eyebrow}>APPOINTMENT UPDATES</span><h2>Recent alerts</h2></div>
-      <button className={dashboardStyles.textButton} type="button" onClick={alerts.openDrawer}>View all notifications</button></div>
+    <div className={dashboardStyles.panelHeading}><div><span className={dashboardStyles.eyebrow}>Appointment updates</span><h2>Recent alerts</h2></div>
+      <button className={dashboardStyles.textButton} type="button" onClick={alerts.openDrawer}>View all</button></div>
+    <div className={dashboardStyles.panelBody}>
     {alerts.error && <p role="alert" className={dashboardStyles.error}>{alerts.error} {recent.length > 0 && "Showing last saved alerts."}</p>}
     {!alerts.hasLoaded && !alerts.error ? <p role="status">Loading recent alerts…</p>
       : !recent.length ? <p className={dashboardStyles.empty}>{alerts.error ? "Alerts are temporarily unavailable." : "No alerts yet. Appointment updates will appear here."}</p>
@@ -32,6 +33,10 @@ export function RecentAlerts() {
         <p>{item.body}</p><time dateTime={item.createdAt}>{alertDate(item.createdAt)} · Asia/Colombo</time>
         <Link className={dashboardStyles.alertLink} href={notificationHref(item)}>View appointment →</Link>
       </li>)}</ul>}
+    </div>
+    <p className={`${dashboardStyles.panelFooter} ${dashboardStyles.hint}`}>
+      Use the bell icon in the header for the full notification list.
+    </p>
   </section>;
 }
 export function AppointmentAlerts({ appointmentId, sessionId, appointmentStatus }: { appointmentId: string; sessionId: string; appointmentStatus?: string }) {

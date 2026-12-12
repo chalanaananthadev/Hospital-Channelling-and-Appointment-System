@@ -86,6 +86,11 @@ public class AuthService {
             throw invalidLogin();
         }
 
+        if (!portalAllows(user.getRole(), request.portal())) {
+            auditService.record(user, AuditAction.LOGIN_FAILURE, "USER", user.getId(), ipAddress);
+            throw invalidLogin();
+        }
+
         user.setFailedLoginAttempts(0);
         user.setLockedUntil(null);
         user.setLastLoginAt(now);
@@ -168,6 +173,17 @@ public class AuthService {
                 user.getRole(),
                 user.getFullName(),
                 user.isMustChangePassword());
+    }
+
+    private static boolean portalAllows(Role role, String portal) {
+        if (portal == null || portal.isBlank()) {
+            return false;
+        }
+        return switch (portal) {
+            case "patient" -> role == Role.CUSTOMER;
+            case "staff" -> role == Role.DOCTOR || role == Role.MANAGER || role == Role.ADMIN;
+            default -> false;
+        };
     }
 
     private ApiException invalidLogin() {

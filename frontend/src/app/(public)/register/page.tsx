@@ -1,8 +1,10 @@
 
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { PasswordInput } from "@/components/auth/PasswordInput";
 
 interface FieldErrors {
   [key: string]: string;
@@ -14,8 +16,6 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -36,7 +36,6 @@ export default function RegisterPage() {
       password: String(form.get("password") ?? ""),
     };
 
-    // Frontend validation
     const errors: FieldErrors = {};
 
     if (payload.fullName.length < 2) {
@@ -104,7 +103,6 @@ export default function RegisterPage() {
         return;
       }
 
-      // Registration automatically creates a login session
       router.push("/patient");
       router.refresh();
     } catch (err) {
@@ -116,48 +114,53 @@ export default function RegisterPage() {
   }
 
   return (
-    <main style={styles.page}>
-      <section style={styles.card}>
-        <div style={styles.header}>
-          <h1 style={styles.heading}>Create Patient Account</h1>
-          <p style={styles.subtitle}>
-            Register with MediChannel to manage your hospital appointments.
-          </p>
-        </div>
+    <main id="main-content" className="auth-main">
+      <section className="card auth-card-wide auth-card-elevated">
+        <p className="auth-portal-kicker">Patient registration</p>
+        <h1>Create patient account</h1>
+        <p className="muted">
+          Create a <strong>patient account</strong> to book visits and manage appointments. Hospital staff accounts are created by your administrator — not on this page.
+        </p>
 
-        <form onSubmit={onSubmit} style={styles.form}>
-          <label style={styles.label}>
-            Full Name
+        <form onSubmit={onSubmit} className="auth-form auth-form-wide">
+          <label>
+            Full name
             <input
               name="fullName"
               type="text"
-              placeholder="Enter your full name"
+              placeholder="Your full name"
               autoComplete="name"
               required
               maxLength={120}
-              style={styles.input}
+              aria-invalid={Boolean(fieldErrors.fullName)}
+              aria-describedby={fieldErrors.fullName ? "err-fullName" : undefined}
             />
             {fieldErrors.fullName && (
-              <span style={styles.error}>{fieldErrors.fullName}</span>
+              <span id="err-fullName" className="ds-field-error" role="alert">
+                {fieldErrors.fullName}
+              </span>
             )}
           </label>
 
-          <label style={styles.label}>
-            Email Address
+          <label>
+            Email address
             <input
               name="email"
               type="email"
-              placeholder="example@gmail.com"
+              placeholder="you@example.com"
               autoComplete="email"
               required
-              style={styles.input}
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? "err-email" : undefined}
             />
             {fieldErrors.email && (
-              <span style={styles.error}>{fieldErrors.email}</span>
+              <span id="err-email" className="ds-field-error" role="alert">
+                {fieldErrors.email}
+              </span>
             )}
           </label>
 
-          <label style={styles.label}>
+          <label>
             Sri Lankan NIC
             <input
               name="nic"
@@ -165,15 +168,18 @@ export default function RegisterPage() {
               placeholder="199012345678 or 901234567V"
               required
               maxLength={12}
-              style={styles.input}
+              aria-invalid={Boolean(fieldErrors.nic)}
+              aria-describedby={fieldErrors.nic ? "err-nic" : undefined}
             />
             {fieldErrors.nic && (
-              <span style={styles.error}>{fieldErrors.nic}</span>
+              <span id="err-nic" className="ds-field-error" role="alert">
+                {fieldErrors.nic}
+              </span>
             )}
           </label>
 
-          <label style={styles.label}>
-            Date of Birth
+          <label>
+            Date of birth
             <input
               name="dateOfBirth"
               type="date"
@@ -181,23 +187,19 @@ export default function RegisterPage() {
                 timeZone: "Asia/Colombo",
               })}
               required
-              style={styles.input}
+              aria-invalid={Boolean(fieldErrors.dateOfBirth)}
+              aria-describedby={fieldErrors.dateOfBirth ? "err-dob" : undefined}
             />
             {fieldErrors.dateOfBirth && (
-              <span style={styles.error}>
+              <span id="err-dob" className="ds-field-error" role="alert">
                 {fieldErrors.dateOfBirth}
               </span>
             )}
           </label>
 
-          <label style={styles.label}>
+          <label>
             Gender
-            <select
-              name="gender"
-              required
-              defaultValue=""
-              style={styles.input}
-            >
+            <select name="gender" required defaultValue="">
               <option value="" disabled>
                 Select gender
               </option>
@@ -207,8 +209,8 @@ export default function RegisterPage() {
             </select>
           </label>
 
-          <label style={styles.label}>
-            Phone Number
+          <label>
+            Phone number
             <input
               name="phone"
               type="tel"
@@ -216,189 +218,70 @@ export default function RegisterPage() {
               maxLength={10}
               autoComplete="tel"
               required
-              style={styles.input}
+              aria-invalid={Boolean(fieldErrors.phone)}
+              aria-describedby={fieldErrors.phone ? "err-phone" : undefined}
             />
             {fieldErrors.phone && (
-              <span style={styles.error}>{fieldErrors.phone}</span>
+              <span id="err-phone" className="ds-field-error" role="alert">
+                {fieldErrors.phone}
+              </span>
             )}
           </label>
 
-          <label style={styles.label}>
-            Home Address
+          <label>
+            Home address
             <textarea
               name="address"
-              placeholder="Enter your residential address"
+              placeholder="Your residential address"
               required
               maxLength={250}
               rows={3}
-              style={{ ...styles.input, resize: "vertical" }}
+              style={{ resize: "vertical" }}
+              aria-invalid={Boolean(fieldErrors.address)}
+              aria-describedby={fieldErrors.address ? "err-address" : undefined}
             />
             {fieldErrors.address && (
-              <span style={styles.error}>{fieldErrors.address}</span>
+              <span id="err-address" className="ds-field-error" role="alert">
+                {fieldErrors.address}
+              </span>
             )}
           </label>
 
-          <label style={styles.label}>
-            Password
-            <div style={styles.passwordWrapper}>
-              <input
-                name="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Create a strong password"
-                autoComplete="new-password"
-                required
-                maxLength={72}
-                style={{ ...styles.input, flex: 1 }}
-              />
-
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                style={styles.showButton}
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
-            </div>
-
-            <small style={styles.hint}>
-              Minimum 8 characters, including a letter, number and special
-              character.
-            </small>
-
-            {fieldErrors.password && (
-              <span style={styles.error}>{fieldErrors.password}</span>
-            )}
-          </label>
+          <PasswordInput
+            name="password"
+            label="Password"
+            placeholder="Create a strong password"
+            autoComplete="new-password"
+            required
+            maxLength={72}
+            hintId="password-hint"
+            error={fieldErrors.password}
+            hint={
+              <small id="password-hint" className="ds-hint">
+                Minimum 8 characters, including a letter, number and special character.
+              </small>
+            }
+          />
 
           {error && (
-            <div role="alert" style={styles.errorBox}>
+            <div role="alert" className="auth-error-banner state-error">
               {error}
             </div>
           )}
 
           <button
             type="submit"
+            className="ds-btn ds-btn-primary ds-btn-block"
             disabled={loading}
-            style={{
-              ...styles.submitButton,
-              opacity: loading ? 0.6 : 1,
-            }}
           >
-            {loading ? "Creating Account..." : "Create Account"}
+            {loading ? "Creating account…" : "Create account"}
           </button>
 
-          <p style={styles.footer}>
-            Already have an account?{" "}
-            <a href="/login" style={styles.link}>
-              Sign in
-            </a>
+          <p className="auth-footer-text">
+            Already have an account? <Link href="/login">Sign in</Link>
           </p>
         </form>
       </section>
     </main>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  page: {
-    minHeight: "100vh",
-    background: "#f1f5f9",
-    padding: "40px 16px",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "flex-start",
-  },
-  card: {
-    width: "100%",
-    maxWidth: "550px",
-    background: "#ffffff",
-    padding: "32px",
-    borderRadius: "14px",
-    boxShadow: "0 8px 30px rgba(0,0,0,0.07)",
-  },
-  header: {
-    textAlign: "center",
-    marginBottom: "28px",
-  },
-  heading: {
-    color: "#075985",
-    fontSize: "28px",
-    fontWeight: 700,
-    marginBottom: "10px",
-  },
-  subtitle: {
-    color: "#64748b",
-    lineHeight: 1.6,
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "18px",
-  },
-  label: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "7px",
-    color: "#334155",
-    fontWeight: 600,
-  },
-  input: {
-    width: "100%",
-    boxSizing: "border-box",
-    padding: "12px",
-    border: "1px solid #cbd5e1",
-    borderRadius: "7px",
-    fontSize: "15px",
-    background: "#ffffff",
-    color: "#0f172a",
-  },
-  passwordWrapper: {
-    display: "flex",
-    gap: "8px",
-  },
-  showButton: {
-    border: "1px solid #cbd5e1",
-    background: "#f1f5f9",
-    borderRadius: "7px",
-    padding: "0 14px",
-    cursor: "pointer",
-  },
-  hint: {
-    color: "#64748b",
-    fontWeight: 400,
-    lineHeight: 1.5,
-  },
-  error: {
-    color: "#dc2626",
-    fontSize: "13px",
-    fontWeight: 400,
-  },
-  errorBox: {
-    background: "#fee2e2",
-    color: "#b91c1c",
-    padding: "12px",
-    borderRadius: "7px",
-    fontSize: "14px",
-  },
-  submitButton: {
-    width: "100%",
-    padding: "14px",
-    background: "#0284c7",
-    color: "#ffffff",
-    border: "none",
-    borderRadius: "7px",
-    fontSize: "16px",
-    fontWeight: 700,
-    cursor: "pointer",
-  },
-  footer: {
-    textAlign: "center",
-    color: "#64748b",
-    fontSize: "14px",
-  },
-  link: {
-    color: "#0284c7",
-    fontWeight: 700,
-    textDecoration: "none",
-  },
-};

@@ -1,0 +1,96 @@
+/*
+ * MediChannel design tokens
+ * WCAG 2.1 contrast (normal text ≥ 4.5:1) validated for core pairs — see comments per group.
+ */
+:root {
+  /* Brand */
+  --color-primary: #0f766e;        /* 5.47:1 on #fff — AA */
+  --color-primary-dark: #134e4a;   /* 9.48:1 on #fff — AA */
+
+  /* Neutrals */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;           /* 17.06:1 on --color-bg — AA */
+  --color-text-secondary: #475569; /* 7.24:1 on --color-bg — AA */
+  --color-text-disabled: #64748b;  /* ~4.6:1 on --color-surface — AA */
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+
+  /* Semantic — text */
+  --color-success: #166534;        /* on --surface-success — AA */
+  --color-warning: #92400e;        /* on --surface-warning — AA */
+  --color-error: #b42318;          /* on --surface-error — AA */
+  --color-info: #134e4a;           /* on --surface-info — AA */
+
+  /* Semantic — surfaces & borders */
+  --surface-success: #ecfdf5;
+  --border-success: #a7f3d0;
+  --surface-warning: #fffbeb;
+  --border-warning: #fde68a;
+  --surface-error: #fef2f2;
+  --border-error: #fecaca;
+  --surface-info: #f0fdfa;
+  --border-info: #99f6e4;
+
+  /* Interactive */
+  --color-focus: #0f766e;
+  --focus-ring: 2px solid var(--color-focus);
+  --focus-offset: 2px;
+  --surface-disabled: #f1f5f9;
+  --border-disabled: #e2e8f0;
+
+  /* Typography — Inter applied on <body> via next/font */
+  --font-sans: var(--font-inter, Inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.75rem;    /* captions, metadata only */
+  --text-sm: 0.875rem;   /* minimum for supporting text */
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --heading-1: clamp(1.5rem, 2.5vw, 1.75rem);
+  --heading-2: 1.125rem;
+  --heading-3: 1rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-page: 24px;
+  --space-page-top: 28px;
+  --space-section: 20px;
+
+  /* Breakpoints (for reference in CSS; use in @media) */
+  --bp-sm: 600px;
+  --bp-md: 720px;
+  --bp-lg: 900px;
+  --bp-xl: 1100px;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --surface-muted: #f1f5f9;
+
+  /* Legacy aliases */
+  --bg: var(--color-bg);
+  --card: var(--color-surface);
+  --ink: var(--color-text);
+  --muted: var(--color-text-secondary);
+  --line: var(--color-border);
+  --brand: var(--color-primary);
+  --brand-dark: var(--color-primary-dark);
+  --accent: var(--color-primary);
+  --danger: var(--color-error);
+  --ok: var(--color-success);
+  --warn: var(--color-warning);
+  --info: var(--color-info);
+  --focus: var(--color-focus);
+}

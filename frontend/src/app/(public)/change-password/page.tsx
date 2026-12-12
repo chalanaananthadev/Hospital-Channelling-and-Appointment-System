@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRealtime } from "@/components/realtime/RealtimeProvider";
+import { PasswordInput } from "@/components/auth/PasswordInput";
 
 export default function ChangePasswordPage() {
   const [error, setError] = useState("");
@@ -57,72 +58,64 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <main>
-      <section className="card" style={{ maxWidth: 440, margin: "2rem auto" }}>
-        <h1>Change Password</h1>
+    <main id="main-content" className="auth-main">
+      <section className="card auth-card auth-card-elevated">
+        <p className="auth-portal-kicker">Account security</p>
+        <h1>Change password</h1>
         <p className="muted">
           Required for initial logins and accounts with temporary passwords.
         </p>
 
-        {error && <div className="banner error">{error}</div>}
+        {error && (
+          <div role="alert" className="auth-error-banner state-error">
+            {error}
+          </div>
+        )}
         {success && (
-          <div
-            className="banner success"
-            style={{
-              background: "#e6ffed",
-              color: "#1a7f37",
-              padding: "0.75rem",
-              borderRadius: "6px",
-              marginBottom: "1rem"
-            }}
-          >
+          <div role="status" className="auth-error-banner state-success">
             Password updated successfully.
           </div>
         )}
 
-        <form onSubmit={onSubmit}>
-          <label>
-            Current Password
-            <input
-              name="currentPassword"
-              type="password"
-              required
-              autoComplete="current-password"
-            />
-          </label>
+        <form className="auth-form" onSubmit={onSubmit}>
+          <PasswordInput
+            name="currentPassword"
+            label="Current password"
+            required
+            autoComplete="current-password"
+            disabled={pending}
+          />
 
-          <label>
-            New Password
-            <input
-              name="newPassword"
-              type="password"
-              required
-              minLength={8}
-              maxLength={72}
-              autoComplete="new-password"
-            />
-            <small className="muted">At least 8 characters, with letters, numbers, and symbols.</small>
-          </label>
+          <PasswordInput
+            name="newPassword"
+            label="New password"
+            required
+            minLength={8}
+            maxLength={72}
+            autoComplete="new-password"
+            disabled={pending}
+            hint={
+              <small className="ds-hint">At least 8 characters, with letters, numbers, and symbols.</small>
+            }
+          />
 
-          <label>
-            Confirm New Password
-            <input
-              name="confirmPassword"
-              type="password"
-              required
-              minLength={8}
-              maxLength={72}
-              autoComplete="new-password"
-            />
-          </label>
+          <PasswordInput
+            name="confirmPassword"
+            label="Confirm new password"
+            required
+            minLength={8}
+            maxLength={72}
+            autoComplete="new-password"
+            disabled={pending}
+          />
 
-          <button type="submit" disabled={pending} style={{ marginTop: "1rem" }}>
-            {pending ? "Updating..." : "Update Password"}
+          <button type="submit" className="ds-btn ds-btn-primary ds-btn-block" disabled={pending}>
+            {pending ? "Updating…" : "Update password"}
           </button>
         </form>
 
-        <p className="muted" style={{ marginTop: "1.5rem" }}>
-          Return to <Link href="/login">Login</Link>
+        <p className="auth-footer-text">
+          Return to <Link href="/login">login</Link>
         </p>
       </section>
     </main>

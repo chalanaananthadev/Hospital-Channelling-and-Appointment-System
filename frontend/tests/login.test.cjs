@@ -22,8 +22,16 @@ function load(relative, dependencies) {
 }
 
 test("initial login HTML uses POST and disables credential controls before hydration", () => {
+  const navigation = { useRouter: () => ({}), useSearchParams: () => new URLSearchParams() };
+  const passwordInput = load("src/components/auth/PasswordInput.tsx", {});
+  const loginForm = load("src/components/auth/PortalLoginForm.tsx", {
+    "next/navigation": navigation,
+    "next/link": { __esModule: true, default: (props) => React.createElement("a", props) },
+    "@/components/auth/PasswordInput": passwordInput
+  });
   const { default: LoginPage } = load("src/app/(public)/login/page.tsx", {
-    "next/navigation": { useRouter: () => ({}), useSearchParams: () => new URLSearchParams() }
+    "next/navigation": navigation,
+    "@/components/auth/PortalLoginForm": loginForm
   });
   const html = renderToStaticMarkup(React.createElement(LoginPage));
   const form = html.match(/<form\b[^>]*>/)?.[0];
@@ -34,7 +42,8 @@ test("initial login HTML uses POST and disables credential controls before hydra
     const input = html.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))?.[0];
     assert.ok(input); assert.match(input, /disabled=""/);
   }
-  assert.match(html, /<button[^>]*disabled=""[^>]*>Preparing sign in/);
+  assert.match(html, /class="auth-show-password"/);
+  assert.match(html, /<button[^>]*class="ds-btn[^"]*"[^>]*disabled=""[^>]*>Preparing sign in/);
   assert.match(html, /<noscript>.*Enable JavaScript to sign in/);
 });
 
@@ -63,11 +72,61 @@ test("native or missing content types are rejected without reading credentials o
   }
 });
 
-test("JSON login with charset still reaches existing backend authentication", async () => {
+test("JSON login without portal is rejected without calling backend", async () => {
   const route = loginRoute();
   const result = await route.POST({ headers: { get: () => "application/json; charset=UTF-8" },
     json: async () => ({ email: "synthetic@example.test", password: "synthetic" }) });
+  assert.equal(route.calls(), 0);
+  assert.equal(result.status, 415);
+});
+
+test("JSON login with charset still reaches existing backend authentication", async () => {
+  const route = loginRoute();
+  const result = await route.POST({ headers: { get: () => "application/json; charset=UTF-8" },
+    json: async () => ({ email: "synthetic@example.test", password: "synthetic", portal: "patient" }) });
   assert.equal(route.calls(), 1);
   assert.equal(result.status, 401);
   assert.equal(result.body.message, "Invalid email or password");
+});
+
+test("BFF rejects staff role for patient portal without setting session cookie", async () => {
+  const cookieCalls = [];
+  const { POST } = load("src/app/api/auth/login/route.ts", {
+    "next/server": {
+      NextResponse: {
+        json: (body, options) => ({
+          body,
+          cookies: { set: (...args) => { cookieCalls.push(args); } },
+          headers: { set() {} },
+          ...options
+        })
+      }
+    },
+    "@/lib/api": {
+      backendFetch: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          accessToken: "should-not-set",
+          role: "DOCTOR",
+          userId: "id",
+          fullName: "Doc",
+          mustChangePassword: false
+        })
+      }),
+      extractClientIp: () => null
+    },
+    "@/lib/cookies": { ACCESS_COOKIE: "mc_access", cookieOptions: async () => ({}) }
+  });
+  const result = await POST({
+    headers: { get: () => "application/json" },
+    json: async () => ({
+      email: "doctor@lankacare.lk",
+      password: "secret",
+      portal: "patient"
+    })
+  });
+  assert.equal(result.status, 401);
+  assert.equal(result.body.message, "Invalid email or password");
+  assert.ok(cookieCalls.some((args) => args[1] === "" && args[2]?.maxAge === 0));
 });

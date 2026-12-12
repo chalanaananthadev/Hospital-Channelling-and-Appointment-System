@@ -1,8 +1,11 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { buildQuery, portalRequest } from "@/lib/portalClient";
+import { SpecialisationPicker } from "@/components/SpecialisationPicker";
+import { familiarLabel } from "@/lib/specialities";
 import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
 
 import { StatusPill } from "@/components/realtime/StatusPill";
@@ -63,6 +66,8 @@ interface BookingResponse {
 }
 
 export default function PublicDoctorSearch() {
+  const searchParams = useSearchParams();
+  const specLabelId = useId();
   const { userId, identityVersion } = useRealtime();
   const ownerKey = `${userId}:${identityVersion}`;
   const owner = useRef(ownerKey); owner.current = ownerKey;
@@ -131,27 +136,27 @@ export default function PublicDoctorSearch() {
     loadInitialData();
   }, []);
 
-  // Search doctors and available sessions.
-  async function handleSearch(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
-    event.preventDefault();
-
+  async function executeSearch(filters: {
+    name: string;
+    specialisationId: string;
+    date: string;
+    sessionType: string;
+  }) {
     setLoading(true);
     setError("");
     setSearched(true);
 
     try {
       const doctorQuery = buildQuery({
-        name: doctorName.trim(),
-        specialisationId,
+        name: filters.name.trim(),
+        specialisationId: filters.specialisationId,
       });
 
       const sessionQuery = buildQuery({
-        doctorName: doctorName.trim(),
-        specialisationId,
-        date,
-        sessionType,
+        doctorName: filters.name.trim(),
+        specialisationId: filters.specialisationId,
+        date: filters.date,
+        sessionType: filters.sessionType,
       });
       setSearchQuery(sessionQuery);
       const availabilityRequest = ++availabilityRevision.current;
@@ -173,6 +178,30 @@ export default function PublicDoctorSearch() {
       setLoading(false);
     }
   }
+
+  async function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    await executeSearch({ name: doctorName, specialisationId, date, sessionType });
+  }
+
+  const urlApplied = useRef(false);
+  useEffect(() => {
+    if (urlApplied.current) return;
+    urlApplied.current = true;
+    const name = searchParams.get("name") ?? "";
+    const spec = searchParams.get("specialisationId") ?? "";
+    const day = searchParams.get("date") ?? "";
+    const rawType = searchParams.get("sessionType") ?? "";
+    const type = rawType === "PHYSICAL" || rawType === "ONLINE" ? rawType : "";
+    if (!name && !spec && !day && !type) return;
+    setDoctorName(name);
+    setSpecialisationId(spec);
+    setDate(day);
+    setSessionType(type);
+    void executeSearch({ name, specialisationId: spec, date: day, sessionType: type });
+    // Apply homepage filters once when the results page opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   // Book an appointment.
   async function handleBookAppointment(session: Session) {
@@ -273,86 +302,94 @@ export default function PublicDoctorSearch() {
   }
 
   return (
-    <main className={ui.page}>
+    <main id="main-content" className={ui.page}>
       <section className={ui.hero}>
-        <span className={ui.eyebrow}>LANKA CARE · FIND YOUR DOCTOR</span>
-        <h1>Find Your Doctor</h1>
+        <span className={ui.eyebrow}>Lanka Care Hospital · Find a doctor</span>
+        <h1>Find a doctor</h1>
 
         <p className="muted">
-          Search for qualified doctors and find the right
-          appointment for your healthcare needs.
+          Search by name, specialty, date, or consultation type. Results show live session availability when you are signed in.
         </p>
 
-        {searched && <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />}
-        {live.error && <p role="alert">Live availability refresh failed. Displayed values may be outdated.</p>}
-        <form onSubmit={handleSearch} className={ui.searchForm}>
-          <label>
-            Doctor name
-
+        {searched && (
+          <div className={ui.heroLive}>
+            <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
+          </div>
+        )}
+        {live.error && (
+          <p className={`state-warning ${ui.heroAlert}`} role="alert">
+            Live availability refresh failed. Displayed values may be outdated.
+          </p>
+        )}
+        <form onSubmit={handleSearch} className={ui.searchForm} aria-label="Doctor search filters">
+          <div className={`ds-field ${ui.searchField}`}>
+            <label className="ds-label" htmlFor="doctor-search-name">
+              Doctor name
+            </label>
             <input
+              id="doctor-search-name"
+              className="ds-input"
               type="text"
-              placeholder="Enter doctor name"
+              placeholder="e.g. Dr. Silva"
               value={doctorName}
               onChange={(event) => setDoctorName(event.target.value)}
+              autoComplete="off"
             />
-          </label>
+          </div>
 
-          <label>
-            Medical specialisation
-
-            <select
+          <div className={`ds-field ${ui.searchField}`}>
+            <span className="ds-label" id={specLabelId}>
+              Type of specialist
+            </span>
+            <SpecialisationPicker
+              options={specialisations}
               value={specialisationId}
-              onChange={(event) =>
-                setSpecialisationId(event.target.value)
-              }
-            >
-              <option value="">All specialisations</option>
+              onChange={setSpecialisationId}
+              labelledBy={specLabelId}
+            />
+          </div>
 
-              {specialisations.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            Appointment date
-
+          <div className={`ds-field ${ui.searchField}`}>
+            <label className="ds-label" htmlFor="doctor-search-date">
+              Appointment date
+            </label>
             <input
+              id="doctor-search-date"
+              className="ds-input"
               type="date"
               value={date}
               onChange={(event) => setDate(event.target.value)}
             />
-          </label>
+          </div>
 
-          <label>
-            Session type
-
+          <div className={`ds-field ${ui.searchField}`}>
+            <label className="ds-label" htmlFor="doctor-search-session-type">
+              Consultation type
+            </label>
             <select
+              id="doctor-search-session-type"
+              className="ds-select"
               value={sessionType}
-              onChange={(event) =>
-                setSessionType(event.target.value)
-              }
+              onChange={(event) => setSessionType(event.target.value)}
             >
-              <option value="">All session types</option>
-              <option value="PHYSICAL">Physical</option>
-              <option value="ONLINE">Online</option>
+              <option value="">Any — hospital or online</option>
+              <option value="PHYSICAL">Hospital visit</option>
+              <option value="ONLINE">Online consultation</option>
             </select>
-          </label>
+          </div>
 
           <div className={ui.searchActions}>
-            <button type="submit" disabled={loading}>
-              {loading ? "Searching..." : "Search Doctors"}
+            <button type="submit" className="ds-btn ds-btn-primary" disabled={loading}>
+              {loading ? "Searching…" : "Search doctors"}
             </button>
 
             <button
               type="button"
+              className="ds-btn ds-btn-secondary"
               onClick={clearFilters}
               disabled={loading}
-              style={{ background: "#64748b" }}
             >
-              Clear Filters
+              Clear filters
             </button>
           </div>
         </form>
@@ -365,30 +402,53 @@ export default function PublicDoctorSearch() {
       )}
 
       {/* Doctor results */}
-      <section style={{ marginTop: 28 }}>
-        <h2>Available Doctors</h2>
+      <section className={ui.resultsSection}>
+        <h2>Available doctors</h2>
 
         {loading && (
           <p className="muted">Loading doctors...</p>
         )}
 
         {!loading && doctors.length === 0 && (
-          <p className="muted">No doctors found.</p>
+          <section className="ds-card" role="status" aria-live="polite">
+            <h3 className="ds-card-title">No doctors match your search</h3>
+            <p className="muted">Try a different name, specialty, or date — or clear filters to see all available doctors.</p>
+          </section>
         )}
 
         <div className={ui.doctorList}>
           {doctors.map((doctor) => (
             <article className={ui.card} key={doctor.id}>
-              <div className={ui.cardHeader}><div><h3>{doctor.fullName}</h3><p className={ui.sub}>{doctor.specialisation}</p></div><span className={ui.avatar}><UiIcon name="users" /></span></div>
-              <p className={ui.sub}>{doctor.qualifications}</p>
-              {doctor.bio && <p className={ui.sub}>{doctor.bio}</p>}
-              <p className={ui.fee}>LKR {Number(doctor.consultationFee).toLocaleString("en-LK")} <small className={ui.sub}>/ consultation</small></p>
-              <button
-                type="button"
-                onClick={() => selectDoctor(doctor.fullName)}
-              >
-                Select Doctor
-              </button>
+              <div className={ui.cardHeader}>
+                <div>
+                  <h3>{doctor.fullName}</h3>
+                  <p className={ui.sub}>
+                    {familiarLabel(doctor.specialisation)
+                      ? `${familiarLabel(doctor.specialisation)} · ${doctor.specialisation}`
+                      : doctor.specialisation}
+                  </p>
+                </div>
+                <span className={ui.avatar} aria-hidden="true">
+                  <UiIcon name="users" />
+                </span>
+              </div>
+              <div className={ui.cardBody}>
+                <p className={ui.sub}>{doctor.qualifications}</p>
+                {doctor.bio && <p className={`${ui.sub} ${ui.bioText}`}>{doctor.bio}</p>}
+              </div>
+              <div className={ui.cardFooter}>
+                <p className={ui.fee}>
+                  LKR {Number(doctor.consultationFee).toLocaleString("en-LK")}{" "}
+                  <small>/ consultation</small>
+                </p>
+                <button
+                  type="button"
+                  className="ds-btn ds-btn-primary"
+                  onClick={() => selectDoctor(doctor.fullName)}
+                >
+                  Select doctor
+                </button>
+              </div>
             </article>
           ))}
         </div>
@@ -396,8 +456,8 @@ export default function PublicDoctorSearch() {
 
       {/* Session results */}
       {searched && (
-        <section style={{ marginTop: 32 }}>
-          <h2>Available Sessions</h2>
+        <section className={ui.resultsSection}>
+          <h2>Available sessions</h2>
 
           {!loading && sessions.length === 0 && (
             <p className="muted">
@@ -408,15 +468,27 @@ export default function PublicDoctorSearch() {
           <div className={ui.cards}>
             {sessions.map((session) => (
               <article className={ui.card} key={session.id}>
-                <div className={ui.cardHeader}><div><h3>{session.doctorName}</h3><p className={ui.sub}>{session.specialisationName}</p></div><StatusPill value={session.status} /></div>
-                <div className={ui.badges}><StatusPill value={session.sessionType} /></div>
-                <dl className={ui.details}>
-                  <div className={ui.detail}><UiIcon name="calendar" /><div><dt>Date</dt><dd>{session.sessionDate}</dd></div></div>
-                  <div className={ui.detail}><UiIcon name="clock" /><div><dt>Time</dt><dd>{session.startTime} - {session.endTime}</dd></div></div>
-                  <div className={ui.detail}><UiIcon name="pin" /><div><dt>Room</dt><dd>{session.roomName || "Online"}</dd></div></div>
-                  <div className={ui.detail}><UiIcon name="wallet" /><div><dt>Fee</dt><dd>LKR {Number(session.fee).toLocaleString("en-LK")}</dd></div></div>
-                </dl>
-                <div className={ui.slots}><span>Remaining slots</span><strong aria-live="polite">{session.numbersLeft}</strong></div>
+                <div className={ui.cardHeader}>
+                  <div>
+                    <h3>{session.doctorName}</h3>
+                    <p className={ui.sub}>{session.specialisationName}</p>
+                  </div>
+                  <StatusPill value={session.status} />
+                </div>
+                <div className={ui.cardBody}>
+                  <div className={ui.badges}>
+                    <StatusPill value={session.sessionType} />
+                  </div>
+                  <dl className={ui.details}>
+                    <div className={ui.detail}><UiIcon name="calendar" /><div><dt>Date</dt><dd>{session.sessionDate}</dd></div></div>
+                    <div className={ui.detail}><UiIcon name="clock" /><div><dt>Time</dt><dd>{session.startTime} - {session.endTime}</dd></div></div>
+                    <div className={ui.detail}><UiIcon name="pin" /><div><dt>Room</dt><dd>{session.roomName || "Online"}</dd></div></div>
+                    <div className={ui.detail}><UiIcon name="wallet" /><div><dt>Fee</dt><dd>LKR {Number(session.fee).toLocaleString("en-LK")}</dd></div></div>
+                  </dl>
+                  <div className={ui.slots}>
+                    <span>Remaining slots</span>
+                    <strong aria-live="polite">{session.numbersLeft}</strong>
+                  </div>
 
                 {/* Appointment booking */}
                 {bookingResults[session.id] ? (
@@ -453,32 +525,38 @@ export default function PublicDoctorSearch() {
                     </p>
                   </div>
                 ) : (
-                  <>
-                    <label>
+                  <div className="ds-field">
+                    <label className="ds-label" htmlFor={`reason-${session.id}`}>
                       Reason for visit
-
-                      <textarea
-                        value={reasons[session.id] ?? ""}
-                        onChange={(event) =>
-                          setReasons((prev) => ({
-                            ...prev,
-                            [session.id]: event.target.value,
-                          }))
-                        }
-                        placeholder="Enter reason for your appointment"
-                        maxLength={1000}
-                        rows={3}
-                      />
                     </label>
+                    <textarea
+                      id={`reason-${session.id}`}
+                      className="ds-textarea"
+                      value={reasons[session.id] ?? ""}
+                      onChange={(event) =>
+                        setReasons((prev) => ({
+                          ...prev,
+                          [session.id]: event.target.value,
+                        }))
+                      }
+                      placeholder="Brief reason for your appointment"
+                      maxLength={1000}
+                      rows={3}
+                    />
+                  </div>
+                )}
+                </div>
 
+                {!bookingResults[session.id] && (
+                  <div className={ui.cardFooter}>
                     {bookingErrors[session.id] && (
-                      <p className="error" role="alert">
+                      <p className="ds-field-error" role="alert">
                         {bookingErrors[session.id]}
                       </p>
                     )}
-
                     <button
                       type="button"
+                      className="ds-btn ds-btn-primary"
                       disabled={
                         bookingSessionId !== null ||
                         session.status !== "OPEN" ||
@@ -487,10 +565,10 @@ export default function PublicDoctorSearch() {
                       onClick={() => handleBookAppointment(session)}
                     >
                       {bookingSessionId === session.id
-                        ? "Booking..."
-                        : "Book Appointment"}
+                        ? "Booking…"
+                        : "Book appointment"}
                     </button>
-                  </>
+                  </div>
                 )}
               </article>
             ))}
