@@ -1,13 +1,11 @@
 package com.medichannel.service;
 
 import com.medichannel.dto.admin.AdminDashboardResponse;
-import com.medichannel.dto.admin.AuditLogResponse;
 import com.medichannel.dto.admin.CreateStaffAccountRequest;
 import com.medichannel.dto.admin.StaffAccountResponse;
 import com.medichannel.dto.admin.StaffPasswordResetRequest;
 import com.medichannel.dto.admin.StaffStatusRequest;
 import com.medichannel.dto.common.PageResponse;
-import com.medichannel.entity.AuditLog;
 import com.medichannel.entity.UserAccount;
 import com.medichannel.enums.AuditAction;
 import com.medichannel.enums.Role;
@@ -186,22 +184,6 @@ public class AdminService {
         return toStaffResponse(target);
     }
 
-    @Transactional(readOnly = true)
-    public PageResponse<AuditLogResponse> listAuditLogs(AuditAction action, int page, int size) {
-        Pageable pageable = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 100));
-        var springPage = auditLogRepository.listRecent(action, pageable);
-        List<AuditLogResponse> items = springPage.getContent().stream()
-                .map(this::toAuditResponse)
-                .toList();
-        return new PageResponse<>(
-                items,
-                springPage.getNumber(),
-                springPage.getSize(),
-                springPage.getTotalElements(),
-                springPage.getTotalPages()
-        );
-    }
-
     private UserAccount loadManageableStaff(UUID staffId) {
         UserAccount target = userAccountRepository.findById(staffId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Staff account not found"));
@@ -237,18 +219,4 @@ public class AdminService {
         );
     }
 
-    private AuditLogResponse toAuditResponse(AuditLog log) {
-        UserAccount actor = log.getUser();
-        return new AuditLogResponse(
-                log.getId(),
-                log.getAction(),
-                log.getEntityType(),
-                log.getEntityId(),
-                log.getIpAddress(),
-                log.getCreatedAt(),
-                actor != null ? actor.getId() : null,
-                actor != null ? actor.getFullName() : "System",
-                actor != null ? actor.getRole() : null
-        );
-    }
 }

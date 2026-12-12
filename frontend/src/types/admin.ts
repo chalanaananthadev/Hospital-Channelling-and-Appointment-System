@@ -41,10 +41,10 @@ export type AuditAction =
 
 export interface AuditLogEntry {
 	id: string;
-	userId: string | null;
-	userFullName: string;
-	userEmail: string | null;
-	userRole: UserRole | null;
+	actorId: string | null;
+	actorName: string;
+	actorEmail: string | null;
+	actorRole: UserRole | null;
 	action: AuditAction;
 	entityType: string;
 	entityId: string | null;

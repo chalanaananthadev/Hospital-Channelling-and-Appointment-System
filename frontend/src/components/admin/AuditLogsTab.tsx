@@ -236,13 +236,13 @@ export function AuditLogsTab() {
 										</td>
 										<td>
 											<div className="mc-cell-main">
-												{log.userFullName}
+												{log.actorName}
 											</div>
 											<div className="mc-cell-sub">
-												{log.userEmail ??
+												{log.actorEmail ??
 													"System Event"}
-												{log.userRole
-													? ` · ${log.userRole}`
+												{log.actorRole
+													? ` · ${log.actorRole}`
 													: ""}
 											</div>
 										</td>

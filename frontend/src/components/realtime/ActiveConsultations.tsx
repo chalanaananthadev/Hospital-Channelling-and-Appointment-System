@@ -9,7 +9,7 @@ import styles from "./patient-dashboard.module.css";
 export function ActiveConsultations({ appointments, loading, unavailable = false }: {
   appointments: PatientAppointment[]; loading: boolean; unavailable?: boolean;
 }) {
-  const active = activeOnlineConsultations(appointments);
+  const active = activeConsultationsNow(appointments);
   return <section className={styles.panel} aria-label="Active consultations">
     <div className={styles.panelHeading}><div><span className={styles.eyebrow}>Your consultation</span><h2>Current visit</h2></div>
       <span className={styles.count}>{loading ? "…" : active.length}</span></div>
@@ -30,3 +30,5 @@ export function ActiveConsultations({ appointments, loading, unavailable = false
       })}</ul>}
     </div>
     <p className={`${styles.panelFooter} ${styles.hint}`}>Online visits include private chat. Hospital visits show your queue on the appointment screen.</p>
+  </section>;
+}

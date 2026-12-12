@@ -15,6 +15,7 @@ public record AuditLogResponse(
         Instant createdAt,
         UUID actorId,
         String actorName,
+        String actorEmail,
         Role actorRole
 ) {
 }

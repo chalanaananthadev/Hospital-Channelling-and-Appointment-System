@@ -1,13 +1,11 @@
 package com.medichannel.controller;
 
 import com.medichannel.dto.admin.AdminDashboardResponse;
-import com.medichannel.dto.admin.AuditLogResponse;
 import com.medichannel.dto.admin.CreateStaffAccountRequest;
 import com.medichannel.dto.admin.StaffAccountResponse;
 import com.medichannel.dto.admin.StaffPasswordResetRequest;
 import com.medichannel.dto.admin.StaffStatusRequest;
 import com.medichannel.dto.common.PageResponse;
-import com.medichannel.enums.AuditAction;
 import com.medichannel.enums.Role;
 import com.medichannel.security.AuthenticatedUser;
 import com.medichannel.service.AdminService;
@@ -99,14 +97,4 @@ public class AdminController {
                 .body(adminService.resetStaffPassword(principal.getUser(), id, request, http.getRemoteAddr()));
     }
 
-    @GetMapping("/audit-logs")
-    public ResponseEntity<PageResponse<AuditLogResponse>> auditLogs(
-            @RequestParam(required = false) AuditAction action,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size
-    ) {
-        return ResponseEntity.ok()
-                .cacheControl(CacheControl.noStore())
-                .body(adminService.listAuditLogs(action, page, size));
-    }
 }
