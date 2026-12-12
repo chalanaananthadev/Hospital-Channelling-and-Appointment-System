@@ -118,7 +118,7 @@
 
 .mc-stat-sub {
   font-size: 0.8rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary, #64748b);
   margin-top: 4px;
 }
 
@@ -426,6 +426,7 @@
   border-radius: 50%;
   background: currentColor;
 }
+
 .mc-badge-emerald { background: var(--surface-success); color: var(--color-success); }
 .mc-badge-sky     { background: var(--surface-info); color: var(--color-info); }
 .mc-badge-indigo  { background: var(--surface-info); color: var(--color-info); }
