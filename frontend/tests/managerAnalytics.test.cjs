@@ -35,10 +35,11 @@ const helpers = load("src/lib/analyticsHelpers.ts");
 
 test("preset date ranges calculate Today, Last 7 Days, Last 30 Days, and This Month", () => {
   const today = "2026-12-12";
-  assert.deepEqual(helpers.buildPresetRange("today", today), { fromDate: "2026-12-12", toDate: "2026-12-12" });
-  assert.deepEqual(helpers.buildPresetRange("7d", today), { fromDate: "2026-12-06", toDate: "2026-12-12" });
-  assert.deepEqual(helpers.buildPresetRange("30d", today), { fromDate: "2026-11-13", toDate: "2026-12-12" });
-  assert.deepEqual(helpers.buildPresetRange("month", today), { fromDate: "2026-12-01", toDate: "2026-12-12" });
+  const range = preset => ({ ...helpers.buildPresetRange(preset, today) });
+  assert.deepEqual(range("today"), { fromDate: "2026-12-12", toDate: "2026-12-12" });
+  assert.deepEqual(range("7d"), { fromDate: "2026-12-06", toDate: "2026-12-12" });
+  assert.deepEqual(range("30d"), { fromDate: "2026-11-13", toDate: "2026-12-12" });
+  assert.deepEqual(range("month"), { fromDate: "2026-12-01", toDate: "2026-12-12" });
 });
 
 test("date range validator rejects empty, malformed, and inverted date ranges", () => {

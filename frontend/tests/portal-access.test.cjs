@@ -1,6 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
+const ts = require("typescript");
 
 function loadPortalAccess() {
   const target = path.join(__dirname, "../src/lib/portalAccess.ts");
@@ -10,11 +11,9 @@ function loadPortalAccess() {
   const fn = new Function(
     "exports",
     "module",
-    source
-      .replace(/^import .+$/gm, "")
-      .replace(/export const /g, "const ")
-      .replace(/export function /g, "function ")
-      .replace(/ as const/g, "")
+    ts.transpileModule(source, {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
+    }).outputText
   );
   fn(exports, module);
   return module.exports;

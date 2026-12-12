@@ -113,7 +113,8 @@ class GlobalExceptionHandlerTest {
         String validBody = """
                 {
                   "email": "test@lankacare.lk",
-                  "password": "Password123#"
+                  "password": "Password123#",
+                  "portal": "patient"
                 }
                 """;
 

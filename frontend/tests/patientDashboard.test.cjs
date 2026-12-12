@@ -20,6 +20,7 @@ function load(relative, dependencies = {}) {
   return module.exports;
 }
 const helpers = load("src/lib/patientDashboard.ts");
+const statusLabels = load("src/lib/appointmentStatusLabels.ts");
 const ID = "11111111-1111-1111-1111-111111111111";
 const SECOND = "22222222-2222-2222-2222-222222222222";
 const appointment = (extra = {}) => ({ appointmentId: ID, sessionType: "ONLINE", status: "IN_CONSULTATION",
@@ -59,7 +60,8 @@ test("alert dates use Asia/Colombo rather than the execution timezone", () => {
   assert.match(helpers.alertDate("2026-12-05T00:00:00Z"), /05:30|5:30/);
 });
 const { ActiveConsultations } = load("src/components/realtime/ActiveConsultations.tsx", {
-  "next/link": Link, "@/lib/patientDashboard": helpers, "./patient-dashboard.module.css": css
+  "next/link": Link, "@/lib/patientDashboard": helpers,
+  "@/lib/appointmentStatusLabels": statusLabels, "./patient-dashboard.module.css": css
 });
 test("active panel links to actual appointment, escapes names, and does not infer eligibility from alerts", () => {
   const html = renderToStaticMarkup(React.createElement(ActiveConsultations, {
@@ -72,8 +74,8 @@ test("active panel links to actual appointment, escapes names, and does not infe
 test("active panel distinguishes loading, empty and failed refresh states", () => {
   const render = props => renderToStaticMarkup(React.createElement(ActiveConsultations, { appointments: [], loading: false, ...props }));
   assert.match(render({ loading: true }), /Checking your consultations/);
-  assert.match(render({}), /No active online consultation/);
-  assert.match(render({ unavailable: true }), /Consultation status is unavailable/);
+  assert.match(render({}), /You are not in a consultation right now/);
+  assert.match(render({ unavailable: true }), /Visit status is unavailable/);
   assert.ok(!render({ unavailable: true }).includes("Open consultation"));
 });
 let alertState;
@@ -93,7 +95,7 @@ test("recent alert view displays three timestamps, read labels and appointment l
   assert.ok(!html.includes("Alert 1")); assert.ok(html.indexOf("Alert 4") < html.indexOf("Alert 3"));
   assert.equal((html.match(/<time /g) || []).length, 3);
   assert.match(html, />Read</); assert.match(html, />Unread</);
-  assert.match(html, /View all notifications/); assert.ok(html.includes(`#appointment-${ID}`));
+  assert.match(html, />View all<\/button>/); assert.ok(html.includes(`#appointment-${ID}`));
 });
 test("recent alert view has distinct loading, empty and error states without hiding saved history", () => {
   assert.match(renderAlerts({ hasLoaded: false }), /Loading recent alerts/);

@@ -65,10 +65,13 @@ test("all terminal appointments are historical and notifications use distinct to
   assert.equal(presentation.notificationTone("THREE_AWAY"), "info");
 });
 const css = new Proxy({}, { get: (_, key) => key === "__esModule" ? false : String(key) });
-const { StatusPill } = load("src/components/realtime/StatusPill.tsx", { "./proposal-ui.module.css": css });
+const { appointmentStatusLabel } = load("src/lib/appointmentStatusLabels.ts");
+const { StatusPill } = load("src/components/realtime/StatusPill.tsx", {
+  "./proposal-ui.module.css": css, "@/lib/appointmentStatusLabels": { appointmentStatusLabel }
+});
 test("status pills retain readable labels rather than relying on color", () => {
   for (const status of ["BOOKED", "ARRIVED", "IN_CONSULTATION", "COMPLETED", "NO_SHOW", "CANCELLED", "SCHEDULED", "OPEN", "IN_PROGRESS", "PAID", "PENDING"])
-    assert.ok(renderToStaticMarkup(React.createElement(StatusPill, { value: status })).includes(status.replaceAll("_", " ")));
+    assert.ok(renderToStaticMarkup(React.createElement(StatusPill, { value: status })).includes(appointmentStatusLabel(status)));
 });
 const ID = "11111111-1111-1111-1111-111111111111", OTHER = "22222222-2222-2222-2222-222222222222";
 test("closed-card alerts label their historical meaning and preserve the read action", () => {

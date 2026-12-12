@@ -5,6 +5,10 @@ import com.medichannel.enums.*;
 import com.medichannel.event.*;
 import com.medichannel.repository.*;
 import com.medichannel.security.JwtService;
+import com.medichannel.security.HmacSha256Hasher;
+import com.medichannel.dto.reception.RecordPaymentRequest;
+import com.medichannel.service.AppointmentService;
+import com.medichannel.service.ReceptionService;
 import com.medichannel.exception.GlobalExceptionHandler;
 import org.junit.jupiter.api.*;
 import org.springframework.context.annotation.*;
@@ -148,6 +152,30 @@ class SessionRealtimeIntegrationTest {
                 context.getBean(RealtimeSessionEvents.class).refreshAfterCommit(UUID.randomUUID())));
         assertTrue(data.messages.isEmpty());
     }
+    @Test void receptionArrivalBroadcastsTheCommittedReadyQueue() {
+        data.session.setSessionType(SessionType.PHYSICAL);
+        transaction.executeWithoutResult(status -> {
+            context.getBean(ReceptionService.class).markArrived(data.queue.getFirst().getId());
+            assertTrue(data.messages.isEmpty(), "Reception must not broadcast before commit");
+        });
+        assertPublicBroadcast();
+        assertEquals(2, context.getBean(RealtimeService.class).monitor(data.day).getFirst().waiting());
+    }
+    @Test void receptionPaymentBroadcastsAfterCommitAndNotOnRollback() {
+        var reception = context.getBean(ReceptionService.class);
+        var request = new RecordPaymentRequest(PaymentStatus.PAID, PaymentMethod.CASH);
+        transaction.executeWithoutResult(status -> {
+            reception.recordPayment(data.queue.getFirst().getId(), request);
+            assertTrue(data.messages.isEmpty());
+            status.setRollbackOnly();
+        });
+        assertTrue(data.messages.isEmpty(), "Rolled-back payments must not broadcast");
+        transaction.executeWithoutResult(status -> {
+            reception.recordPayment(data.queue.getFirst().getId(), request);
+            assertTrue(data.messages.isEmpty());
+        });
+        assertPublicBroadcast();
+    }
     private void assertPublicBroadcast() {
         assertEquals(3, data.messages.size());
         assertEquals(Set.of("/topic/sessions", "/topic/session." + data.id + ".queue",
@@ -165,6 +193,11 @@ class SessionRealtimeIntegrationTest {
         @Bean PlatformTransactionManager transactionManager() { return new MemoryTransactions(); }
         @Bean RealtimeService realtime(Data data) { return new RealtimeService(data.sessions(), data.appointments()); }
         @Bean RealtimeSessionEvents events(org.springframework.context.ApplicationEventPublisher publisher) { return new RealtimeSessionEvents(publisher); }
+        @Bean ReceptionService reception(Data data, RealtimeSessionEvents events) {
+            return new ReceptionService(data.appointments(), org.mockito.Mockito.mock(PatientRepository.class),
+                    org.mockito.Mockito.mock(HmacSha256Hasher.class), org.mockito.Mockito.mock(AppointmentService.class),
+                    new ConsultationChatLock(data.sessions(), data.appointments()), events);
+        }
         @Bean SimpMessagingTemplate broker(Data data) {
             var channel = new ExecutorSubscribableChannel(); channel.subscribe(data.messages::add);
             return new SimpMessagingTemplate(channel);
@@ -196,17 +229,24 @@ class SessionRealtimeIntegrationTest {
             session.setMaxPatients(20); session.setStatus(SessionStatus.IN_PROGRESS); session.setSessionType(SessionType.ONLINE);
             session.setNowServing(4); session.setDelayMinutes(0);
             for (var status : List.of(AppointmentStatus.BOOKED, AppointmentStatus.BOOKED, AppointmentStatus.ARRIVED, AppointmentStatus.COMPLETED)) {
-                Appointment appointment = new Appointment(); appointment.setStatus(status); queue.add(appointment);
+                UserAccount patientUser = new UserAccount(); patientUser.setFullName("Synthetic patient");
+                Patient patient = new Patient(); patient.setId(UUID.randomUUID()); patient.setUser(patientUser);
+                Appointment appointment = new Appointment(); appointment.setId(UUID.randomUUID());
+                appointment.setPatient(patient); appointment.setSession(session);
+                appointment.setStatus(status); queue.add(appointment);
             }
         }
         ChannelSessionRepository sessions() { return proxy(ChannelSessionRepository.class, (name, args) -> switch (name) {
-            case "findById" -> Optional.ofNullable(id.equals(args[0]) ? session : null);
+            case "findById", "findByIdForUpdate" -> Optional.ofNullable(id.equals(args[0]) ? session : null);
             case "findBySessionDateGreaterThanEqualOrderBySessionDateAscStartTimeAsc" -> List.of(session);
             default -> throw new UnsupportedOperationException(name);
         }); }
         AppointmentRepository appointments() { return proxy(AppointmentRepository.class, (name, args) -> switch (name) {
             case "findMaxNumberBySessionId" -> highest;
             case "findBySessionIdOrderByAppointmentNumberAsc" -> queue;
+            case "findById", "findByIdForUpdate" -> queue.stream().filter(a -> a.getId().equals(args[0])).findFirst();
+            case "findSessionIdById" -> queue.stream().filter(a -> a.getId().equals(args[0])).map(a -> a.getSession().getId()).findFirst();
+            case "saveAndFlush" -> args[0];
             default -> throw new UnsupportedOperationException(name);
         }); }
         interface Call { Object invoke(String name, Object[] args); }

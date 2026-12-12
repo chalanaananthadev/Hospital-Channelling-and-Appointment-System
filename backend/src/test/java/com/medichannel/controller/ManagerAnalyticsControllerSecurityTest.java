@@ -102,7 +102,7 @@ class ManagerAnalyticsControllerSecurityTest {
         user.setFullName(role.name() + " User");
         user.setEmail(role.name().toLowerCase() + "@lankacare.lk");
 
-        when(jwtService.parseUserId(token)).thenReturn(id);
+        when(jwtService.extractUserId(token)).thenReturn(id);
         when(userAccountRepository.findById(id)).thenReturn(Optional.of(user));
     }
 

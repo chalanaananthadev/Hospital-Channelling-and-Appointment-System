@@ -20,7 +20,7 @@ ENV NODE_ENV=production
 ARG NEXT_PUBLIC_WS_URL
 ENV NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL
 
-RUN test -n "$NEXT_PUBLIC_WS_URL" && npm run build
+RUN mkdir -p public && test -n "$NEXT_PUBLIC_WS_URL" && npm run build
 
 # Runner stage
 FROM node:22-alpine AS runner

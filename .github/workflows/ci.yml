@@ -54,9 +54,9 @@ jobs:
         working-directory: ./frontend
         run: npm ci
 
-      - name: Test Realtime Features
+      - name: Test Frontend Features
         working-directory: ./frontend
-        run: npm run test:realtime
+        run: npm test
 
       - name: Test Local and Hosted Verification Tool
         run: node --test scripts/member4/verify-hosted-realtime.test.mjs

@@ -7,11 +7,14 @@ import com.medichannel.dto.reception.WalkInBookingRequest;
 import com.medichannel.entity.Appointment;
 import com.medichannel.entity.Patient;
 import com.medichannel.enums.AppointmentStatus;
+import com.medichannel.enums.SessionStatus;
 import com.medichannel.enums.SessionType;
 import com.medichannel.exception.ApiException;
 import com.medichannel.repository.AppointmentRepository;
 import com.medichannel.repository.PatientRepository;
 import com.medichannel.security.HmacSha256Hasher;
+import com.medichannel.realtime.ConsultationChatLock;
+import com.medichannel.realtime.RealtimeSessionEvents;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -31,17 +34,23 @@ public class ReceptionService {
     private final PatientRepository patientRepository;
     private final HmacSha256Hasher hmacHasher;
     private final AppointmentService appointmentService;
+    private final ConsultationChatLock lifecycleLock;
+    private final RealtimeSessionEvents realtimeEvents;
 
     public ReceptionService(
             AppointmentRepository appointmentRepository,
             PatientRepository patientRepository,
             HmacSha256Hasher hmacHasher,
-            AppointmentService appointmentService
+            AppointmentService appointmentService,
+            ConsultationChatLock lifecycleLock,
+            RealtimeSessionEvents realtimeEvents
     ) {
         this.appointmentRepository = appointmentRepository;
         this.patientRepository = patientRepository;
         this.hmacHasher = hmacHasher;
         this.appointmentService = appointmentService;
+        this.lifecycleLock = lifecycleLock;
+        this.realtimeEvents = realtimeEvents;
     }
 
     @Transactional(readOnly = true)
@@ -67,6 +76,8 @@ public class ReceptionService {
 
     @Transactional
     public ReceptionAppointmentResponse markArrived(UUID appointmentId) {
+        // Member 4 integration: lock before reading so a concurrent close cannot be overwritten.
+        lifecycleLock.appointment(appointmentId);
         Appointment appointment = appointmentRepository.findById(appointmentId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Appointment not found"));
 
@@ -79,12 +90,18 @@ public class ReceptionService {
             throw new ApiException(HttpStatus.CONFLICT, "Only BOOKED appointments can be marked as ARRIVED");
         }
 
+        if (appointment.getSession().getStatus() == SessionStatus.COMPLETED
+                || appointment.getSession().getStatus() == SessionStatus.CANCELLED) {
+            throw new ApiException(HttpStatus.CONFLICT, "Cannot check in to a closed session");
+        }
+
         appointment.setStatus(AppointmentStatus.ARRIVED);
-        return toResponse(appointmentRepository.save(appointment));
+        return saveAndRefresh(appointment);
     }
 
     @Transactional
     public ReceptionAppointmentResponse recordPayment(UUID appointmentId, RecordPaymentRequest request) {
+        lifecycleLock.appointment(appointmentId);
         Appointment appointment = appointmentRepository.findById(appointmentId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Appointment not found"));
 
@@ -94,7 +111,14 @@ public class ReceptionService {
 
         appointment.setPaymentStatus(request.paymentStatus());
         appointment.setPaymentMethod(request.paymentMethod());
-        return toResponse(appointmentRepository.save(appointment));
+        return saveAndRefresh(appointment);
+    }
+
+    private ReceptionAppointmentResponse saveAndRefresh(Appointment appointment) {
+        Appointment saved = appointmentRepository.saveAndFlush(appointment);
+        // Delivery occurs after commit; rollbacks never expose an uncommitted queue/payment state.
+        realtimeEvents.refreshAfterCommit(saved.getSession().getId());
+        return toResponse(saved);
     }
 
     @Transactional
