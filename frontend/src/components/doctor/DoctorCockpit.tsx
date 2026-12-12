@@ -2,11 +2,7 @@
 
 import "@/styles/portal.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  defaultDoctorSessionId,
-  partitionDoctorSessions
-} from "@/lib/doctorSessions";
-import { appointmentStatusLabel } from "@/lib/appointmentStatusLabels";
+import { partitionDoctorSessions } from "@/lib/doctorSessions";
 import { ConnectionIndicator, useRealtime, useSessionRefresh } from "@/components/realtime";
 import { ConsultationChat } from "@/components/realtime";
 import chatStyles from "@/components/realtime/consultation-chat.module.css";
@@ -216,15 +212,19 @@ export function DoctorCockpit() {
     (a) => a.status === readyStatus
   ).length;
   const servingNumber = doctorServingNumber(activeSession?.status ?? "SCHEDULED", inConsultationAppt);
+  const groupDay = showAllSessions ? todayColomboIso() : selectedDate;
+  const sessionGroups = useMemo(
+    () => partitionDoctorSessions(sessions, groupDay),
+    [sessions, groupDay]
+  );
 
   return (
     <main className={`mc-shell ${proposalStyles.doctor}`}>
       <ConnectionIndicator syncing={live.syncing} error={Boolean(live.error)} lastSyncedAt={live.lastSyncedAt} />
       <header className="mc-hero mc-no-print">
-  const groupDay = showAllSessions ? todayColomboIso() : selectedDate;
-  const sessionGroups = useMemo(
-    () => partitionDoctorSessions(sessions, groupDay),
-    [sessions, groupDay]
+        <div>
+          <span className="mc-hero-kicker">
+            Lanka Care Hospital · Consultant Clinical Cockpit
           </span>
           <h1>Doctor Workspace &amp; Live Queue</h1>
           <p>
@@ -250,7 +250,7 @@ export function DoctorCockpit() {
         </div>
       )}
       {error && (
-          {s.sessionDate === groupDay && groupDay === todayColomboIso() ? "Today · " : ""}
+        <div className="mc-no-print">
           <AlertBanner
             tone="error"
             message={error}
@@ -377,6 +377,7 @@ export function DoctorCockpit() {
                     <StatusBadge value={s.sessionType} />
                   </div>
                   <div className="mc-cell-main">
+                    {s.sessionDate === groupDay && groupDay === todayColomboIso() ? "Today · " : ""}
                     {s.sessionDate} · {formatTime12h(s.startTime)} –{" "}
                     {formatTime12h(s.endTime)}
                   </div>
@@ -766,55 +767,6 @@ export function DoctorCockpit() {
             </button>
           </>
         }
-        open={queueConfirm !== null}
-        title={
-          queueConfirm?.kind === "call-next"
-            ? "Call next patient?"
-            : queueConfirm?.kind === "complete"
-              ? `Complete consultation #${queueConfirm.item.appointmentNumber}?`
-              : queueConfirm?.kind === "no-show"
-                ? `Mark #${queueConfirm.item.appointmentNumber} as no-show?`
-                : "Confirm action"
-        }
-        subtitle={
-          queueConfirm?.kind === "complete"
-            ? "This locks the consultation record for this appointment."
-            : queueConfirm?.kind === "no-show"
-              ? "The patient will be recorded as absent for this session."
-              : undefined
-        }
-        onClose={() => !actionBusy && setQueueConfirm(null)}
-        footer={
-          <>
-            <button
-              type="button"
-              className="mc-btn mc-btn-ghost"
-              disabled={actionBusy}
-              onClick={() => setQueueConfirm(null)}
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              className={`mc-btn ${
-                queueConfirm?.kind === "no-show" ? "mc-btn-danger-solid" : "mc-btn-primary"
-              }`}
-              disabled={actionBusy}
-              onClick={() => void confirmQueueAction()}
-            >
-              {actionBusy ? "Working…" : "Confirm"}
-            </button>
-          </>
-        }
-      >
-        {queueConfirm?.kind === "call-next" && (
-          <p className="muted">
-            The next ready patient in queue will move to <strong>in consultation</strong> and the clinical pad will open.
-          </p>
-        )}
-      </Modal>
-
-      <Modal
       >
         <AlertBanner
           tone="info"
